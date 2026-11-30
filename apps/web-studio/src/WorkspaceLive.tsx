@@ -836,7 +836,7 @@ export default function WorkspaceLive({
           <div className="glass" style={{ borderRadius: 10, overflow: 'hidden' }}>
             <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+                <tr style={{ background: 'var(--bg-element)', borderBottom: '1px solid var(--border-main)' }}>
                   <th style={{ padding: 10 }}>Member</th>
                   <th style={{ padding: 10 }}>Role</th>
                   <th style={{ padding: 10 }}>Assigned</th>
@@ -845,7 +845,7 @@ export default function WorkspaceLive({
               </thead>
               <tbody>
                 {members.map((m) => (
-                  <tr key={m.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                  <tr key={m.id} style={{ borderBottom: '1px solid var(--border-main)' }}>
                     <td style={{ padding: 10 }}>
                       <strong>{m.display_name || 'User'}</strong>
                       <div style={{ fontSize: 11, opacity: 0.6 }}>{m.user_id}</div>
@@ -995,13 +995,13 @@ export default function WorkspaceLive({
 
             {/* Overrides editor modal/box */}
             {editBindingEnv && (
-              <div style={{ background: 'rgba(0,0,0,0.3)', padding: 14, borderRadius: 8, marginBottom: 20, border: '1px solid rgba(255,255,255,0.1)' }}>
+              <div style={{ background: 'rgba(0,0,0,0.3)', padding: 14, borderRadius: 8, marginBottom: 20, border: '1px solid var(--border-main)' }}>
                 <h4>Edit Overrides ({bindings.find((b) => b.environment_id === editBindingEnv)?.environment_name})</h4>
                 <textarea
                   value={editBindingConfig}
                   onChange={(e) => setEditBindingConfig(e.target.value)}
                   rows={4}
-                  style={{ width: '100%', fontFamily: 'monospace', fontSize: 12, borderRadius: 4, padding: 8, background: '#111', color: '#fff', border: '1px solid #333' }}
+                  style={{ width: '100%', fontFamily: 'var(--font-mono)', fontSize: 12, borderRadius: 4, padding: 8, background: 'var(--bg-input)', color: 'var(--text-primary)', border: '1px solid var(--border-main)' }}
                 />
                 <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                   <button
@@ -1024,7 +1024,7 @@ export default function WorkspaceLive({
             )}
 
             {/* Request Promotion Section */}
-            <div style={{ background: 'rgba(255,255,255,0.03)', padding: 16, borderRadius: 8, marginBottom: 24, border: '1px solid rgba(255,255,255,0.08)' }}>
+            <div style={{ background: 'var(--bg-element)', padding: 16, borderRadius: 8, marginBottom: 24, border: '1px solid var(--border-main)' }}>
               <h4 style={{ margin: '0 0 10px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <GitPullRequest size={16} /> Request Environment Promotion
               </h4>
@@ -1521,7 +1521,7 @@ export default function WorkspaceLive({
                 alignItems: 'center',
                 gap: 8,
                 fontSize: 12,
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
+                borderBottom: '1px solid var(--border-main)',
                 marginBottom: 8,
               }}
             >
@@ -1740,21 +1740,21 @@ export default function WorkspaceLive({
                           >
                             STATUS: {projectMeta.lifecycle_status}
                           </span>
-                          <span style={{ padding: '4px 10px', borderRadius: 4, fontSize: 12, background: 'rgba(255,255,255,0.08)' }}>
+                          <span style={{ padding: '4px 10px', borderRadius: 4, fontSize: 12, background: 'var(--interactive-active)' }}>
                             Criticality: <strong>{projectMeta.criticality}</strong>
                           </span>
-                          <span style={{ padding: '4px 10px', borderRadius: 4, fontSize: 12, background: 'rgba(255,255,255,0.08)' }}>
+                          <span style={{ padding: '4px 10px', borderRadius: 4, fontSize: 12, background: 'var(--interactive-active)' }}>
                             Classification: <strong>{projectMeta.data_classification}</strong>
                           </span>
                           {projectMeta.cost_center && (
-                            <span style={{ padding: '4px 10px', borderRadius: 4, fontSize: 12, background: 'rgba(255,255,255,0.08)' }}>
+                            <span style={{ padding: '4px 10px', borderRadius: 4, fontSize: 12, background: 'var(--interactive-active)' }}>
                               Cost Center: <strong>{projectMeta.cost_center}</strong>
                             </span>
                           )}
                         </div>
 
                         {projectMeta.description && (
-                          <div style={{ margin: '12px 0', padding: 12, background: 'rgba(255,255,255,0.04)', borderRadius: 6 }}>
+                          <div style={{ margin: '12px 0', padding: 12, background: 'var(--bg-element)', borderRadius: 6 }}>
                             <small style={{ color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: 4 }}>Description</small>
                             <p style={{ margin: 0, fontSize: 14 }}>{projectMeta.description}</p>
                           </div>
@@ -1780,7 +1780,7 @@ export default function WorkspaceLive({
                           </div>
                         )}
 
-                        <div style={{ display: 'flex', gap: 12, marginTop: 18, borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 14 }}>
+                        <div style={{ display: 'flex', gap: 12, marginTop: 18, borderTop: '1px solid var(--border-main)', paddingTop: 14 }}>
                           {projectMeta.lifecycle_status === 'ACTIVE' ? (
                             <button
                               className="danger-button"
@@ -1859,7 +1859,7 @@ export default function WorkspaceLive({
                             value={metaDesc}
                             onChange={(e) => setMetaDesc(e.target.value)}
                             rows={3}
-                            style={{ width: '100%', borderRadius: 6, padding: 8, background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
+                            style={{ width: '100%', borderRadius: 6, padding: 8, background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border-main)', color: '#fff' }}
                             placeholder="Brief purpose and scope of this automation project..."
                           />
                         </label>

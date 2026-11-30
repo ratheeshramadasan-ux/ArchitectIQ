@@ -1,20 +1,19 @@
 import WorkspaceLive from './WorkspaceLive'
 import ManageFoldersStudio from './ManageFoldersStudio'
-import FlowStudio from './FlowStudio'
 import JobsMonitor from './JobsMonitor'
 import ApprovalsInbox from './ApprovalsInbox'
-import AgentStudio from './AgentStudio'
-import DocumentStudio from './DocumentStudio'
 import ObservabilityConsole from './ObservabilityConsole'
 import GovernanceConsole from './GovernanceConsole'
 import ActivityAuditViewer from './ActivityAuditViewer'
 import LoginScreen from './LoginScreen'
 import ThemeAppearanceStudio from './ThemeAppearanceStudio'
-import type { ThemeConfig, FontName, TextSize } from './ThemeAppearanceStudio'
+import type { ThemeConfig } from './ThemeAppearanceStudio'
+import { resolveUnifiedTheme, applyResolvedThemeToDocument } from './theme/themeRuntime'
 import IamRolesStudio from './IamRolesStudio'
 import AccessDirectoryStudio from './AccessDirectoryStudio'
 import TenantApplicationsStudio from './TenantApplicationsStudio'
 import TenantIntegrationsStudio from './TenantIntegrationsStudio'
+import AssetManagementStudio from './AssetManagementStudio'
 import EnvironmentTenantModal from './EnvironmentTenantModal'
 import ArtifactsRegistryStudio from './ArtifactsRegistryStudio'
 import KnowledgeStudio from './KnowledgeStudio'
@@ -22,98 +21,65 @@ import TestStudio from './TestStudio'
 import DeploymentReleasesStudio from './DeploymentReleasesStudio'
 import PlatformControlCenterStudio from './PlatformControlCenterStudio'
 import OrganizationTenantStudio from './OrganizationTenantStudio'
-import ProcessCaptureStudio from './ProcessCaptureStudio'
 import ProcessCaptureAdmin from './ProcessCaptureAdmin'
-import { Video as VideoIcon } from 'lucide-react'
+import UniversalDesignerShell from './components/designer-framework/UniversalDesignerShell'
+import {
+  readStudioFromUrl,
+  syncStudioUrl,
+  studioIdToSidebarName,
+  sidebarNameToStudioId,
+} from './components/designer-framework/StudioRouter'
 import GuideModal from './GuideModal'
 import FooterInfoModal, { type FooterModalTab } from './FooterInfoModal'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import ApplicationRegistry from './components/application-registry/ApplicationRegistry'
+import DataServiceStudio from './components/DataServiceStudio'
+import MailManagementStudio from './components/MailManagementStudio'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
-  AlertTriangle,
   AppWindow,
   ArrowRight,
-  BarChart3,
   Bell,
   BookOpen,
   Bot,
-  Boxes,
   Building2,
-  CalendarClock,
-  CheckSquare,
+  Check,
   ChevronDown,
   ChevronRight,
   ClipboardCheck,
   Command,
-  Cpu,
-  CreditCard,
   Database,
   FileText,
-  FlaskConical,
   Folder,
   FolderClosed,
   FolderKanban,
-  FolderTree,
-  Gauge,
-  GitBranch,
-  GitMerge,
-  HardDrive,
-  HeartPulse,
+  Globe,
   KeyRound,
   Layers3,
-  LayoutDashboard,
   ListTodo,
-  LockKeyhole,
   LogOut,
   MoreHorizontal,
-  Network,
-  PackageCheck,
   Palette,
   PanelLeftClose,
   PanelLeftOpen,
   Play,
-  RefreshCw,
-  Rocket,
   Search,
-  Server,
-  Settings2,
-  ShieldAlert,
   ShieldCheck,
   Sparkles,
-  Terminal,
-  Users,
   Workflow,
+  X,
   Zap
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  CANONICAL_NAVIGATION_GROUPS,
+  ALL_CANONICAL_DESTINATIONS,
+  resolveCanonicalDestination,
+  searchCanonicalDestinations,
+} from './navigation/navigationRegistry'
 import './App.css'
 
 
-const fontFamilies: Record<FontName, string> = {
-  'Inter': "'Inter', sans-serif",
-  'Roboto': "'Roboto', sans-serif",
-  'Open Sans': "'Open Sans', sans-serif",
-  'Lato': "'Lato', sans-serif",
-  'Montserrat': "'Montserrat', sans-serif",
-  'Helvetica': "'Helvetica', 'Arial', sans-serif",
-  'Avenir': "'Avenir Next', 'Segoe UI', sans-serif",
-  'Playfair Display': "'Playfair Display', serif",
-  'Cambria': "'Cambria', 'Georgia', serif",
-  'JetBrains Mono': "'JetBrains Mono', monospace",
-  'Plus Jakarta Sans': "'Plus Jakarta Sans', sans-serif",
-}
-
-const textSizeScales: Record<TextSize, string> = {
-  'Tiny': '0.85rem',
-  'Small': '0.92rem',
-  'Regular': '1rem',
-  'Large': '1.08rem',
-  'Extra Large': '1.18rem',
-  'Gigantic': '1.3rem',
-}
-
 const themeStorageKey = 'nextgen.theme.config.v2'
-const GLASS_THEMES = ['Aurora Glass', 'Frosted Glass', 'Obsidian Glass', 'Silk Glass', 'Horizon Glass', 'Lavender Mist', 'Champagne Glass']
 const DARK_THEMES = ['Woodland', 'Midnight Aurora', 'Wraith', 'Next Gen Ultra', 'Deep Space', 'Cyberpunk Neon', 'Emerald Empire', 'Crimson Velvet', 'Oceanic Depth', 'Jet Black', 'Obsidian Glass', 'Aurora Glass']
 
 export function isLuminanceDark(hexColor?: string): boolean {
@@ -156,119 +122,11 @@ function loadThemeConfig(): ThemeConfig {
   }
 }
 
-type TenantOption = {id:string;name:string;slug:string}
+type TenantOption = {id:string;name:string;slug:string;organization_id?:string|null}
 type TreeNode = { id: string; name: string; kind: 'org'|'folder'|'project'|'environment'; children?: TreeNode[] }
 
-interface NavItem {
-  name: string
-  icon: LucideIcon
-}
-
-interface NavSubSection {
-  id: string
-  title: string
-  icon: LucideIcon
-  links: NavItem[]
-}
-
-interface NavGroup {
-  title: string
-  links?: NavItem[]
-  subSections?: NavSubSection[]
-}
-
-const groups: NavGroup[] = [
-  {
-    title: 'HOME & WORKSPACE',
-    links: [
-      { name: 'Dashboard', icon: LayoutDashboard },
-      { name: 'Workspaces & Folders', icon: FolderTree },
-      { name: 'Artifacts Registry', icon: Boxes },
-      { name: 'My Tasks', icon: ListTodo },
-    ],
-  },
-  {
-    title: 'DESIGN STUDIOS',
-    links: [
-      { name: 'Flow Studio', icon: Workflow },
-      { name: 'Process Capture Studio', icon: VideoIcon },
-      { name: 'Agent Studio', icon: Bot },
-      { name: 'App Studio', icon: AppWindow },
-      { name: 'Document Studio', icon: FileText },
-      { name: 'Knowledge Studio', icon: Database },
-      { name: 'Test Studio', icon: FlaskConical },
-    ],
-  },
-  {
-    title: 'DEPLOYMENT & RELEASES',
-    links: [
-      { name: 'Release Manager', icon: Rocket },
-      { name: 'Deployment Pipelines', icon: GitBranch },
-      { name: 'Packages & Versions', icon: PackageCheck },
-    ],
-  },
-  {
-    title: 'OPERATIONS & ORCHESTRATION',
-    links: [
-      { name: 'Execution Center', icon: Play },
-      { name: 'Queues & Transactions', icon: Layers3 },
-      { name: 'Schedules & Triggers', icon: CalendarClock },
-      { name: 'Human Tasks & Approvals', icon: CheckSquare },
-      { name: 'Runners & Workers', icon: Cpu },
-    ],
-  },
-  {
-    title: 'MONITORING & SUPPORT',
-    links: [
-      { name: 'Observability Dashboard', icon: Activity },
-      { name: 'SLA & Performance', icon: Gauge },
-      { name: 'Incidents & Alerts', icon: AlertTriangle },
-      { name: 'Support & Runbooks', icon: BookOpen },
-      { name: 'Analytics & Reports', icon: BarChart3 },
-    ],
-  },
-  {
-    title: 'ADMINISTRATION',
-    links: [
-      { name: 'Organization & Tenants', icon: Building2 },
-      { name: 'Process Capture Administration', icon: ShieldCheck },
-      { name: 'Environments', icon: GitMerge },
-      { name: 'Users, Groups & Teams', icon: Users },
-      { name: 'Roles & Permissions', icon: LockKeyhole },
-      { name: 'Identity & SSO', icon: Network },
-      { name: 'Integrations & MCP', icon: Database },
-      { name: 'Repositories & APIs', icon: Terminal },
-      { name: 'Compute & Capacity', icon: Server },
-      { name: 'Licensing & Usage', icon: CreditCard },
-    ],
-  },
-  {
-    title: 'SECURITY & GOVERNANCE',
-    links: [
-      { name: 'Governance Console', icon: ShieldCheck },
-      { name: 'Activity Audit Logs', icon: FileText },
-      { name: 'Security Policies & MFA', icon: KeyRound },
-      { name: 'Data Protection & PII', icon: ShieldAlert },
-      { name: 'AI Model Governance', icon: Sparkles },
-      { name: 'Compliance & Attestation', icon: ClipboardCheck },
-    ],
-  },
-  {
-    title: 'PLATFORM MANAGEMENT',
-    links: [
-      { name: 'Platform Control Center', icon: HeartPulse },
-      { name: 'Platform Overview & Health', icon: Activity },
-      { name: 'Infrastructure Inventory', icon: HardDrive },
-      { name: 'Background Jobs & Maintenance', icon: RefreshCw },
-      { name: 'Platform Configuration & Flags', icon: Settings2 },
-    ],
-  },
-]
-
-const flatLinks = groups.flatMap(g => [
-  ...(g.links || []),
-  ...((g.subSections || []).flatMap(s => s.links)),
-])
+export const groups = CANONICAL_NAVIGATION_GROUPS
+export const flatLinks = ALL_CANONICAL_DESTINATIONS
 const authStorage='architectiq.native.session.v1'
 type SavedSession={token:string;tenant:string}
 function readSession():SavedSession|null {
@@ -306,36 +164,182 @@ function App(){
  const [summaryData,setSummaryData]=useState<{organizations:number;folders:number;projects:number;active_projects:number;archived_projects:number}|null>(null);
  const [overviewData,setOverviewData]=useState<{throughput_24h?:number;open_incidents?:Record<string,number>;sla_health_pct?:number;service_health?:string}|null>(null);
  const [active,setActive]=useState(() => {
+   const routeInfo = readStudioFromUrl()
+   if (routeInfo.studioId) {
+     const sidebar = studioIdToSidebarName(routeInfo.studioId)
+     if (sidebar) return sidebar
+   }
    try {
      const saved = sessionStorage.getItem('architectiq.active_view')
      if (saved) return saved
    } catch {}
    return 'Folders & Hierarchy'
- });const [currentEnv,setCurrentEnv]=useState<'DEV'|'TEST'|'UAT'|'CANARY'|'PROD'>('DEV');const [search,setSearch]=useState(false);const [query,setQuery]=useState('');const [collapsed,setCollapsed]=useState(false);const [mobile,setMobile]=useState(false);const [treeOpen,setTreeOpen]=useState<Set<string>>(new Set());const [selected,setSelected]=useState<TreeNode|null>(null);const [notification,setNotification]=useState(false);
+ });
+
+ useEffect(() => {
+   const handlePopState = () => {
+     const routeInfo = readStudioFromUrl()
+     if (routeInfo.studioId) {
+       const sidebarName = studioIdToSidebarName(routeInfo.studioId)
+       if (sidebarName) {
+         setActive(sidebarName)
+       }
+     }
+   }
+   window.addEventListener('popstate', handlePopState)
+   return () => window.removeEventListener('popstate', handlePopState)
+ }, []);
+ const [currentEnv,setCurrentEnv]=useState<'DEV'|'TEST'|'UAT'|'CANARY'|'PROD'>('DEV');
+ const [search,setSearch]=useState(false);
+ const [query,setQuery]=useState('');
+ const [collapsed,setCollapsed]=useState<boolean>(() => {
+   try {
+     const raw = localStorage.getItem('architectiq:nav_preferences')
+     if (raw) {
+       const parsed = JSON.parse(raw)
+       if (typeof parsed.collapsed === 'boolean') return parsed.collapsed
+     }
+   } catch {}
+   return false
+ });
+ const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => {
+   try {
+     const raw = localStorage.getItem('architectiq:nav_preferences')
+     if (raw) {
+       const parsed = JSON.parse(raw)
+       if (Array.isArray(parsed.expandedGroups)) return new Set(parsed.expandedGroups)
+     }
+   } catch {}
+   return new Set(CANONICAL_NAVIGATION_GROUPS.map(g => g.title))
+ });
+ const [navSearchQuery, setNavSearchQuery] = useState('');
+ const [collapsedFlyoutGroup, setCollapsedFlyoutGroup] = useState<string | null>(null);
+ const [pinnedFlyoutGroup, setPinnedFlyoutGroup] = useState<string | null>(null);
+ const flyoutTimerRef = useRef<any>(null);
+
+ const clearFlyoutTimer = useCallback(() => {
+  if (flyoutTimerRef.current) {
+   clearTimeout(flyoutTimerRef.current);
+   flyoutTimerRef.current = null;
+  }
+ }, []);
+
+ const openFlyoutGroup = useCallback((groupId: string) => {
+  clearFlyoutTimer();
+  setCollapsedFlyoutGroup(groupId);
+ }, [clearFlyoutTimer]);
+
+ const scheduleCloseFlyoutGroup = useCallback((_groupId?: string) => {
+  clearFlyoutTimer();
+  flyoutTimerRef.current = setTimeout(() => {
+   setPinnedFlyoutGroup(currentPinned => {
+    if (!currentPinned) {
+     setCollapsedFlyoutGroup(null);
+    }
+    return currentPinned;
+   });
+  }, 450);
+ }, [clearFlyoutTimer]);
+
+ useEffect(() => {
+    return () => {
+      if (flyoutTimerRef.current) {
+        clearTimeout(flyoutTimerRef.current);
+        flyoutTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+   if (!collapsedFlyoutGroup && !pinnedFlyoutGroup) return;
+   const handleClickOutside = (e: MouseEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (target && !target.closest('.collapsed-nav-group-wrapper') && !target.closest('.sidebar-collapsed-flyout-popover')) {
+     setPinnedFlyoutGroup(null);
+     setCollapsedFlyoutGroup(null);
+    }
+   };
+   const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+     setPinnedFlyoutGroup(null);
+     setCollapsedFlyoutGroup(null);
+    }
+   };
+   document.addEventListener('pointerdown', handleClickOutside);
+   document.addEventListener('keydown', handleKeyDown);
+   return () => {
+    document.removeEventListener('pointerdown', handleClickOutside);
+    document.removeEventListener('keydown', handleKeyDown);
+   };
+  }, [collapsedFlyoutGroup, pinnedFlyoutGroup]);
+
+ useEffect(() => {
+   try {
+     localStorage.setItem('architectiq:nav_preferences', JSON.stringify({
+       collapsed,
+       expandedGroups: Array.from(expandedGroups)
+     }))
+   } catch {}
+ }, [collapsed, expandedGroups]);
+
+ const [mobile,setMobile]=useState(false);
+ const [treeOpen,setTreeOpen]=useState<Set<string>>(new Set());
+ const [selected,setSelected]=useState<TreeNode|null>(null);
+ const [notification,setNotification]=useState(false);
  const [newTenantModal,setNewTenantModal]=useState(false);const [newTenantName,setNewTenantName]=useState('');const [tenantCreating,setTenantCreating]=useState(false);const [tenantCreateError,setTenantCreateError]=useState('');
  const [currentUserRole, setCurrentUserRole] = useState('Tenant Admin');
+ const [deviceActivationCode, setDeviceActivationCode] = useState<string>(() => {
+   try {
+     const p = new URLSearchParams(window.location.search)
+     return p.get('code') || p.get('activate_code') || ''
+   } catch {
+     return ''
+   }
+ });
+ const [showDeviceActivateModal, setShowDeviceActivateModal] = useState<boolean>(() => {
+   try {
+     const p = new URLSearchParams(window.location.search)
+     return !!(p.get('code') || p.get('activate_code'))
+   } catch {
+     return false
+   }
+ });
+ const [activatingDevice, setActivatingDevice] = useState<boolean>(false);
+ const [activateSuccessMsg, setActivateSuccessMsg] = useState<string>('');
+ const [activateErrorMsg, setActivateErrorMsg] = useState<string>('');
  const [envModalOpen, setEnvModalOpen] = useState(false);
+ const [envDropdownOpen, setEnvDropdownOpen] = useState(false);
+ const envDropdownRef = useRef<HTMLDivElement>(null);
+
+ useEffect(() => {
+   const handleClickOutside = (e: MouseEvent) => {
+     if (envDropdownRef.current && !envDropdownRef.current.contains(e.target as Node)) {
+       setEnvDropdownOpen(false);
+     }
+   };
+   const handleKeyDown = (e: KeyboardEvent) => {
+     if (e.key === 'Escape') {
+       setEnvDropdownOpen(false);
+     }
+   };
+   if (envDropdownOpen) {
+     document.addEventListener('mousedown', handleClickOutside);
+     document.addEventListener('keydown', handleKeyDown);
+   }
+   return () => {
+     document.removeEventListener('mousedown', handleClickOutside);
+     document.removeEventListener('keydown', handleKeyDown);
+   };
+ }, [envDropdownOpen]);
  const [guideModalOpen, setGuideModalOpen] = useState(false);
  const [footerModalTab, setFooterModalTab] = useState<FooterModalTab | null>(null);
- const [expandedSubSections, setExpandedSubSections] = useState<Set<string>>(
-   new Set(['tenant-envs', '2-roles', '3-groups', '4-sso', '5-users', '6-integrations'])
- );
- const toggleSubSection = (id: string) => {
-   setExpandedSubSections(prev => {
+ const toggleGroup = (title: string) => {
+   setExpandedGroups(prev => {
      const next = new Set(prev)
-     if (next.has(id)) next.delete(id)
-     else next.add(id)
+     if (next.has(title)) next.delete(title)
+     else next.add(title)
      return next
    })
- };
- const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
- const toggleGroup = (title: string) => {
-   setCollapsedGroups(prev => {
-     const next = new Set(prev);
-     if (next.has(title)) next.delete(title);
-     else next.add(title);
-     return next;
-   });
  };
  useEffect(()=>{if(!token)return;let cancelled=false;fetch(`/api/v1/tenants/${tenant}/workspace/tree`,{headers:{Authorization:`Bearer ${token}`}}).then(async r=>{if(r.status===401){clearSession();setToken('');throw new Error('Session expired')}if(!r.ok)throw new Error(`Workspace HTTP ${r.status}`);return r.json()}).then(data=>{if(!cancelled){setLiveNodes(data);setWorkspaceError('');if(data.length>0){setSelected(prev=>prev||data[0])}}}).catch(e=>{if(!cancelled)setWorkspaceError(String(e))});return()=>{cancelled=true}},[token,tenant]);
  useEffect(()=>{
@@ -378,6 +382,19 @@ function App(){
     } catch {}
     return { name: 'Citibank Global', logo_url: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/Citi.svg' }
   })
+  const visibleTenants = useMemo(
+    () => activeOrg.id ? tenants.filter(t => t.organization_id === activeOrg.id) : tenants,
+    [activeOrg.id, tenants]
+  )
+  useEffect(() => {
+    if (!activeOrg.id || visibleTenants.length === 0) return
+    if (visibleTenants.some(t => t.id === tenant)) return
+    const nextTenant = visibleTenants[0].id
+    setTenant(nextTenant)
+    setLiveNodes([])
+    setSelected(null)
+    sessionStorage.setItem(authStorage, JSON.stringify({ token, tenant: nextTenant }))
+  }, [activeOrg.id, tenant, token, visibleTenants])
   useEffect(() => {
     const handleOrgUpdate = (e: Event) => {
       const detail = (e as CustomEvent).detail
@@ -393,14 +410,14 @@ function App(){
   }, [])
   useEffect(() => {
     if (!token) return
-    fetch('/api/v1/platform/organizations', {
+    fetch('/api/v1/control-plane/organizations', {
       headers: { Authorization: `Bearer ${token}` }
     })
-      .then(r => r.ok ? r.json() : null)
+      .then(r => r.ok ? r.json() : fetch('/api/v1/platform/organizations', { headers: { Authorization: `Bearer ${token}` } }).then(x => x.json()))
       .then((list: Array<{ id: string; name: string; slug: string; logo_url?: string }>) => {
         if (Array.isArray(list) && list.length > 0) {
           setPlatformOrganizations(list)
-          const current = list.find(o => o.slug === 'citibank-global' || o.name.toLowerCase().includes('citibank')) || list[0]
+          const current = list.find(o => o.id === activeOrg.id || o.slug === 'citibank-global' || o.name.toLowerCase().includes('citibank')) || list[0]
           setActiveOrg({ id: current.id, name: current.name, logo_url: current.logo_url || undefined })
           try {
             localStorage.setItem('architectiq.active_org', JSON.stringify({ id: current.id, name: current.name, logo_url: current.logo_url }))
@@ -435,6 +452,46 @@ function App(){
    setTenantCreating(false);
   }
  }
+
+ async function handleAuthorizeEndpoint(e: React.FormEvent) {
+  e.preventDefault();
+  if (!deviceActivationCode || !token) return;
+  setActivatingDevice(true);
+  setActivateErrorMsg('');
+  setActivateSuccessMsg('');
+  try {
+   const res = await fetch('/api/v1/capture/agents/enroll/authorize', {
+    method: 'POST',
+    headers: {
+     'Content-Type': 'application/json',
+     Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+     user_code: deviceActivationCode.trim().toUpperCase(),
+     tenant_id: tenant || '242c817b-d701-4583-8e29-c22c99b381e6'
+    })
+   });
+   if (res.ok) {
+    const data = await res.json();
+    setActivateSuccessMsg(`Workstation '${data.agent_hostname}' authorized successfully!`);
+    setTimeout(() => {
+     setShowDeviceActivateModal(false);
+     setActivateSuccessMsg('');
+     setActive('Process Capture Studio');
+     try {
+      window.history.replaceState({}, document.title, window.location.pathname.replace(/\/activate\/?/, '') || '/');
+     } catch {}
+    }, 1200);
+   } else {
+    const err = await res.json();
+    setActivateErrorMsg(err.detail || 'Failed to authorize workstation code.');
+   }
+  } catch (err: any) {
+   setActivateErrorMsg(err.message || 'Network error authorizing workstation.');
+  } finally {
+   setActivatingDevice(false);
+  }
+ }
  const [themeConfig, setThemeConfig] = useState<ThemeConfig>(loadThemeConfig)
  const updateTheme = (updated: Partial<ThemeConfig>) => {
   setThemeConfig(prev => {
@@ -443,69 +500,14 @@ function App(){
    return next
   })
  }
- const themeClass = `theme-${themeConfig.activeTheme.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
- const isGlass = GLASS_THEMES.includes(themeConfig.activeTheme)
- const dark = DARK_THEMES.includes(themeConfig.activeTheme)
+ const resolvedTheme = useMemo(() => resolveUnifiedTheme(themeConfig), [themeConfig])
+ const themeClass = resolvedTheme.themeClass
+ const isGlass = resolvedTheme.isGlass
+ const dark = resolvedTheme.isDark
 
  useEffect(() => {
-  document.documentElement.style.setProperty('--panel-opacity', themeConfig.panelOpacity.toString())
- }, [themeConfig.panelOpacity])
-
- useEffect(() => {
-  const rootScaleMap: Record<TextSize, string> = {
-    'Tiny': '13px',
-    'Small': '14.5px',
-    'Regular': '16px',
-    'Large': '17.5px',
-    'Extra Large': '19.5px',
-    'Gigantic': '22px',
-  }
-  const targetPx = rootScaleMap[themeConfig.activeTextSize] || '14.5px'
-  document.documentElement.style.fontSize = targetPx
-  document.documentElement.style.setProperty('--app-font-size', targetPx)
- }, [themeConfig.activeTextSize])
-
- useEffect(() => {
-  const root = document.documentElement
-  const classes = Array.from(root.classList).filter(c => !c.startsWith('theme-') && c !== 'dark' && c !== 'glass-mode')
-  classes.push(themeClass)
-  if (dark) classes.push('dark')
-  if (isGlass) classes.push('glass-mode')
-  root.className = classes.join(' ')
-  document.body.className = root.className
-
-  if (themeConfig.primaryColor) root.style.setProperty('--primary', themeConfig.primaryColor)
-  else root.style.removeProperty('--primary')
-
-  if (themeConfig.primaryFg) root.style.setProperty('--primary-foreground', themeConfig.primaryFg)
-  else root.style.removeProperty('--primary-foreground')
-
-  if (themeConfig.accentColor) root.style.setProperty('--accent', themeConfig.accentColor)
-  else root.style.removeProperty('--accent')
-
-  if (themeConfig.accentFg) root.style.setProperty('--accent-foreground', themeConfig.accentFg)
-  else root.style.removeProperty('--accent-foreground')
-
-  if (themeConfig.backgroundColor) root.style.setProperty('--background', themeConfig.backgroundColor)
-  else root.style.removeProperty('--background')
-
-  if (themeConfig.foregroundColor) root.style.setProperty('--foreground', themeConfig.foregroundColor)
-  else root.style.removeProperty('--foreground')
-
-  if (themeConfig.cardColor) {
-    root.style.setProperty('--card', themeConfig.cardColor)
-    root.style.setProperty('--card-custom', themeConfig.cardColor)
-  } else {
-    root.style.removeProperty('--card')
-    root.style.removeProperty('--card-custom')
-  }
-
-  if (themeConfig.cardFg) root.style.setProperty('--card-foreground', themeConfig.cardFg)
-  else root.style.removeProperty('--card-foreground')
-
-  if (themeConfig.borderColor) root.style.setProperty('--border', themeConfig.borderColor)
-  else root.style.removeProperty('--border')
- }, [themeClass, dark, isGlass, themeConfig])
+  applyResolvedThemeToDocument(resolvedTheme)
+ }, [resolvedTheme])
 
  const matches = useMemo(() => flatLinks.filter(x => x.name.toLowerCase().includes(query.toLowerCase())), [query])
 
@@ -527,23 +529,10 @@ function App(){
 
  const hasWallpaper = Boolean(themeConfig.activeBackground)
  const rootStyle = {
-  '--panel-opacity': themeConfig.panelOpacity,
-  fontFamily: fontFamilies[themeConfig.activeFont] || "'Plus Jakarta Sans', sans-serif",
-  fontSize: textSizeScales[themeConfig.activeTextSize] || '0.92rem',
-  '--wallpaper-url': themeConfig.activeBackground ? `url('${themeConfig.activeBackground}')` : 'none',
-  backgroundImage: themeConfig.activeBackground ? `url('${themeConfig.activeBackground}')` : undefined,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-  backgroundAttachment: 'fixed',
-  ...(themeConfig.primaryColor ? { '--primary': themeConfig.primaryColor } : {}),
-  ...(themeConfig.primaryFg ? { '--primary-foreground': themeConfig.primaryFg } : {}),
-  ...(themeConfig.accentColor ? { '--accent': themeConfig.accentColor } : {}),
-  ...(themeConfig.accentFg ? { '--accent-foreground': themeConfig.accentFg } : {}),
-  ...(themeConfig.backgroundColor ? { '--background': themeConfig.backgroundColor } : {}),
-  ...(themeConfig.foregroundColor ? { '--foreground': themeConfig.foregroundColor } : {}),
-  ...(themeConfig.cardColor ? { '--card': themeConfig.cardColor, '--card-custom': themeConfig.cardColor } : {}),
-  ...(themeConfig.cardFg ? { '--card-foreground': themeConfig.cardFg } : {}),
-  ...(themeConfig.borderColor ? { '--border': themeConfig.borderColor } : {}),
+  ...resolvedTheme.cssVariables,
+  '--card-custom': resolvedTheme.cssVariables['--card'],
+  fontFamily: resolvedTheme.fontFamily,
+  fontSize: resolvedTheme.textScaleRem,
  } as React.CSSProperties
 
  const isDark = dark || (themeConfig.cardColor ? isLuminanceDark(themeConfig.cardColor) : false)
@@ -580,12 +569,21 @@ function App(){
  }
 
  const navigate = (name: string) => {
-   setActive(name)
+   const canonical = resolveCanonicalDestination(name)
+   const targetName = canonical ? canonical.name : name
+   setActive(targetName)
    setSearch(false)
    setMobile(false)
    setQuery('')
+   setNavSearchQuery('')
+   setCollapsedFlyoutGroup(null)
+   setPinnedFlyoutGroup(null)
+   const studioId = sidebarNameToStudioId(targetName) || (canonical ? sidebarNameToStudioId(canonical.route) : null)
+   if (studioId) {
+     syncStudioUrl(studioId)
+   }
    try {
-     sessionStorage.setItem('architectiq.active_view', name)
+     sessionStorage.setItem('architectiq.active_view', targetName)
    } catch {}
  }
  const toggle = (id: string) => setTreeOpen(old => { const n = new Set(old); if (n.has(id)) n.delete(id); else n.add(id); return n })
@@ -594,8 +592,21 @@ function App(){
  const isDashboard = active === 'Dashboard'
  const isFoldersStudio = (active === 'Folders & Hierarchy' || active === 'Explorer' || active === 'Workspaces & Folders' || active === 'Workspace Management') && !isDashboard
  const isArtifactsStudio = active === 'Artifacts Registry'
- const isKnowledgeStudio = active === 'Knowledge Studio'
- const isTestStudio = active === 'Test Studio'
+ const isKnowledgeStudio = false
+ const isTestStudio = false
+ const isDataService = active === 'Data Service' || active === 'Data Manager'
+ const isMailManagement = active === 'Mail Management' || active === 'Mail Manager'
+ const isDesignStudio =
+   active === 'Universal Designer' ||
+   active === 'Flow Studio' ||
+   active === 'Agent Studio' ||
+   active === 'Agent Builder' ||
+   active === 'Document Studio' ||
+   active === 'Knowledge Studio' ||
+   active === 'App Studio' ||
+   active === 'Process Capture Studio' ||
+   active === 'Skills Studio' ||
+   active === 'Test Studio'
  const isDeploymentReleasesStudio = active === 'Release Manager' || active === 'Deployment Pipelines' || active === 'Packages & Versions'
  const isAdministration =
    active === 'Organization & Tenants' ||
@@ -618,10 +629,11 @@ function App(){
     active === 'Audit & Log'
  const isTenantEnvs = !isAdministration && (active === 'Environment Settings' || active === 'Tenant Environments')
  const isExplorer = active === 'Projects'
- const isTenantAppsStudio = active === 'Applications' || active === 'General Settings' || active === 'App Studio'
+ const isTenantAppsStudio = active === 'Applications' || active === 'General Settings'
  const isIamStudio = !isAdministration && (active === 'Role Catalog' || active === 'Build Custom Role' || active === 'Permission Matrix' || active === 'Segregation of Duties')
  const isAccessDirectoryStudio = !isAdministration && (active === 'Access Groups' || active === 'Identity Providers' || active === 'Map IdP Groups' || active === 'User Directory' || active === 'Pending Approvals' || active === 'Groups & Teams' || active === 'SSO & Mapping' || active === 'Users & Access' || active === 'Users & Approvals')
- const isTenantIntegrationsStudio = !isAdministration && (active === 'Bot Agents' || active === 'Connected Systems & MCP' || active === 'Connected Systems' || active === 'Code Repositories' || active === 'API & Webhooks' || active === 'Assets & Credentials' || active === '6. Integrations')
+ const isTenantIntegrationsStudio = !isAdministration && (active === 'Bot Agents' || active === 'Connected Systems & MCP' || active === 'Connected Systems' || active === 'Code Repositories' || active === 'API & Webhooks' || active === '6. Integrations')
+ const isAssetManagement = !isAdministration && (active === 'Asset Management' || active === 'Assets & Credentials' || active === 'Assets')
  const isJobsOperations = active === 'Execution Center' || active === 'Queues & Transactions' || active === 'Schedules & Triggers' || active === 'Runners & Workers' || active === 'Jobs & Executions' || active === 'Run & Operate' || active === 'Schedules' || active === 'Queues & Approvals'
  const isApprovalsInbox = active === 'My Tasks' || active === 'Human Tasks & Approvals' || active === 'Approvals'
  const isObservability = active === 'Observability Dashboard' || active === 'SLA & Performance' || active === 'Incidents & Alerts' || active === 'Support & Runbooks' || active === 'Analytics & Reports' || active === 'Monitoring' || active === 'Monitor & Analyse' || active === 'Observability Console'
@@ -631,6 +643,7 @@ function App(){
    active === 'Platform Control Center' ||
    active === 'Platform Overview & Health' ||
    active === 'Infrastructure Inventory' ||
+   active === 'Background Jobs & Maintenance' ||
    active === 'Platform Configuration & Flags' ||
    active === 'Platform Administration' ||
    active === 'Tenant Fleet'
@@ -658,125 +671,243 @@ function App(){
     {mobile && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobile(false)} />}
     <aside className={`nextgen-sidebar ${collapsed ? 'collapsed' : ''} ${mobile ? 'mobile-open' : ''}`}>
      <div className="sidebar-top-header">
-      <button className="sidebar-brand-btn" onClick={() => navigate('Folders & Hierarchy')} title="ArchitectIQ Home">
-      {collapsed ? (
-       <img key={brandShield} src={brandShield} alt="ArchitectIQ" style={{ width: 28, height: 32, objectFit: 'contain' }} />
-      ) : (
-       <img key={brandLogo} src={brandLogo} alt="ArchitectIQ" style={{ height: 34, maxWidth: 175, objectFit: 'contain', display: 'block' }} />
-      )}
-     </button>
-     <button
-      type="button"
-      className="sidebar-collapse-toggle-btn"
-      onClick={() => setCollapsed(v => !v)}
-      title={collapsed ? "Expand Menu Bar" : "Collapse Menu Bar into Icons"}
-      aria-label={collapsed ? "Expand Menu Bar" : "Collapse Menu Bar into Icons"}
-     >
-      {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-     </button>
-    </div>
+      <button className="sidebar-brand-btn" onClick={() => navigate('Workspaces & Folders')} title="ArchitectIQ Home">
+       {collapsed ? (
+        <img key={brandShield} src={brandShield} alt="ArchitectIQ" style={{ width: 28, height: 30, objectFit: 'contain' }} />
+       ) : (
+        <img key={brandLogo} src={brandLogo} alt="ArchitectIQ" style={{ height: 32, maxWidth: 175, objectFit: 'contain', display: 'block' }} />
+       )}
+      </button>
+      <button
+       type="button"
+       className="sidebar-collapse-toggle-btn"
+       onClick={() => setCollapsed(v => !v)}
+       title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+       aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+      >
+       {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+      </button>
+     </div>
+
+     {!collapsed && (
+      <div className="sidebar-search-box">
+       <Search size={13} className="sidebar-search-icon" />
+       <input
+        type="text"
+        className="sidebar-search-input"
+        placeholder="Search 51 destinations..."
+        value={navSearchQuery}
+        onChange={e => setNavSearchQuery(e.target.value)}
+        aria-label="Search navigation destinations"
+       />
+       {navSearchQuery && (
+        <button
+         type="button"
+         className="sidebar-search-clear-btn"
+         onClick={() => setNavSearchQuery('')}
+         title="Clear search"
+         aria-label="Clear search"
+        >
+         <X size={12} />
+        </button>
+       )}
+      </div>
+     )}
 
      <nav aria-label="Main navigation" className="sidebar-nav-scroll">
-      {groups.map(group => {
-       const isGroupCollapsed = collapsedGroups.has(group.title)
-       return (
-        <div key={group.title} className={`nav-group-section ${isGroupCollapsed ? 'is-collapsed' : ''}`}>
-         {!collapsed ? (
+      {!collapsed && navSearchQuery.trim() ? (
+       <div className="sidebar-search-results">
+        <div className="sidebar-search-results-header">
+         <span>RESULTS ({searchCanonicalDestinations(navSearchQuery).length})</span>
+        </div>
+        {searchCanonicalDestinations(navSearchQuery).length === 0 ? (
+         <div className="sidebar-search-empty">
+          No destinations match "{navSearchQuery}"
+         </div>
+        ) : (
+         searchCanonicalDestinations(navSearchQuery).map(dest => {
+          const DestIcon = dest.icon
+          const isActive = active === dest.name || dest.aliases?.includes(active)
+          return (
+           <button
+            key={dest.id}
+            type="button"
+            className={`nextgen-nav-item search-result-item ${isActive ? 'active' : ''}`}
+            onClick={() => {
+             navigate(dest.name)
+             setNavSearchQuery('')
+            }}
+            title={`${dest.name} (${dest.group})`}
+           >
+            <DestIcon size={14} />
+            <div className="nav-item-text-wrap">
+             <span className="nav-item-title">{dest.name}</span>
+             <span className="nav-item-group-tag">{dest.group}</span>
+            </div>
+            {isActive && <span className="nav-active-dot" />}
+           </button>
+          )
+         })
+        )}
+       </div>
+      ) : (
+       CANONICAL_NAVIGATION_GROUPS.map(group => {
+        const isGroupExpanded = expandedGroups.has(group.title)
+        const isAnyActiveInGroup = group.items.some(
+         item => active === item.name || item.aliases?.includes(active)
+        )
+        const GroupIcon = group.items[0]?.icon || Workflow
+
+        if (collapsed) {
+         const isFlyoutOpen = collapsedFlyoutGroup === group.id || pinnedFlyoutGroup === group.id
+         return (
+          <div
+           key={group.id}
+           className="collapsed-nav-group-wrapper"
+           onMouseEnter={() => openFlyoutGroup(group.id)}
+           onMouseLeave={() => scheduleCloseFlyoutGroup(group.id)}
+          >
+           <button
+            type="button"
+            className={`collapsed-nav-group-btn ${isAnyActiveInGroup ? 'active' : ''} ${isFlyoutOpen ? 'flyout-active' : ''}`}
+            onClick={(e) => {
+             e.stopPropagation()
+             if (pinnedFlyoutGroup === group.id) {
+              setPinnedFlyoutGroup(null)
+              setCollapsedFlyoutGroup(null)
+             } else {
+              setPinnedFlyoutGroup(group.id)
+              setCollapsedFlyoutGroup(group.id)
+             }
+            }}
+            onKeyDown={(e) => {
+             if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              e.stopPropagation()
+              if (pinnedFlyoutGroup === group.id) {
+               setPinnedFlyoutGroup(null)
+               setCollapsedFlyoutGroup(null)
+              } else {
+               setPinnedFlyoutGroup(group.id)
+               setCollapsedFlyoutGroup(group.id)
+              }
+             } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+              e.preventDefault()
+              setCollapsedFlyoutGroup(group.id)
+              setTimeout(() => {
+               const firstItem = document.querySelector('.sidebar-collapsed-flyout-popover .flyout-popover-item') as HTMLButtonElement | null
+               firstItem?.focus()
+              }, 50)
+             } else if (e.key === 'Escape') {
+              e.preventDefault()
+              setPinnedFlyoutGroup(null)
+              setCollapsedFlyoutGroup(null)
+             }
+            }}
+            aria-label={group.title}
+            aria-expanded={isFlyoutOpen}
+           >
+            <GroupIcon size={16} />
+            {isAnyActiveInGroup && <span className="collapsed-active-indicator" />}
+           </button>
+
+           {isFlyoutOpen && (
+            <div
+             className="sidebar-collapsed-flyout-popover"
+             role="menu"
+             onMouseEnter={clearFlyoutTimer}
+             onMouseLeave={() => scheduleCloseFlyoutGroup(group.id)}
+            >
+             <div className="flyout-popover-header">
+              <span className="flyout-popover-title">{group.title}</span>
+              <span className="flyout-popover-count">{group.items.length}</span>
+             </div>
+             <div className="flyout-popover-items">
+              {group.items.map(item => {
+               const ItemIcon = item.icon
+               const isActive = active === item.name || item.aliases?.includes(active)
+               return (
+                <button
+                 key={item.id}
+                 type="button"
+                 className={`flyout-popover-item ${isActive ? 'active' : ''}`}
+                 onClick={() => {
+                  navigate(item.name)
+                  setPinnedFlyoutGroup(null)
+                  setCollapsedFlyoutGroup(null)
+                 }}
+                 title={item.description || item.name}
+                >
+                 <ItemIcon size={14} />
+                 <span>{item.name}</span>
+                 {isActive && <span className="nav-active-dot" />}
+                </button>
+               )
+              })}
+             </div>
+            </div>
+           )}
+          </div>
+         )
+        }
+
+        return (
+         <div
+          key={group.id}
+          className={`nav-group-section ${!isGroupExpanded ? 'is-collapsed' : ''} ${isAnyActiveInGroup ? 'has-active-child' : ''}`}
+         >
           <button
            type="button"
            className="nav-group-header-btn"
            onClick={() => toggleGroup(group.title)}
-           title={isGroupCollapsed ? `Expand ${group.title}` : `Collapse ${group.title}`}
-           aria-expanded={!isGroupCollapsed}
+           title={isGroupExpanded ? `Collapse ${group.title}` : `Expand ${group.title}`}
+           aria-expanded={isGroupExpanded}
           >
            <span className="nav-group-chevron">
-            {isGroupCollapsed ? <ChevronRight size={12} /> : <ChevronDown size={12} />}
+            {isGroupExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
            </span>
            <span className="nav-group-title-text">{group.title}</span>
+           <span className="nav-group-count">{group.items.length}</span>
           </button>
-         ) : (
-          <div className="nav-group-collapsed-divider" title={group.title} />
-         )}
 
-         {(!isGroupCollapsed || collapsed) && (
-          <>
-           {group.links && (
-            <div className="nav-links-list">
-             {group.links.map(({ name, icon: Icon }) => (
+          {isGroupExpanded && (
+           <div className="nav-links-list">
+            {group.items.map(item => {
+             const ItemIcon = item.icon
+             const isActive = active === item.name || item.aliases?.includes(active)
+             return (
               <button
-               key={name}
-               title={name}
-               className={`nextgen-nav-item ${active === name ? 'active' : ''}`}
-               onClick={() => navigate(name)}
+               key={item.id}
+               title={item.description || item.name}
+               className={`nextgen-nav-item ${isActive ? 'active' : ''}`}
+               onClick={() => navigate(item.name)}
               >
-               <Icon size={16} />
-               {!collapsed && <span>{name}</span>}
-               {active === name && <span className="nav-active-dot" />}
+               <ItemIcon size={14} />
+               <span>{item.name}</span>
+               {isActive && <span className="nav-active-dot" />}
               </button>
-             ))}
-            </div>
-           )}
-
-           {group.subSections && (
-            <div className="nav-subsections-list">
-             {group.subSections.map(sub => {
-              const isExpanded = expandedSubSections.has(sub.id)
-              const isSubActive = sub.links.some(l => l.name === active)
-              const SubIcon = sub.icon
-              return (
-               <div key={sub.id} className="nav-subsection">
-                <button
-                 className={`nav-subsection-btn ${isSubActive ? 'active-parent' : ''}`}
-                 title={sub.title}
-                 onClick={() => {
-                   if (collapsed) {
-                     navigate(sub.links[0].name)
-                   } else {
-                     toggleSubSection(sub.id)
-                   }
-                 }}
-                >
-                 <span className="nav-subsection-chevron">
-                  {!collapsed && (isExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />)}
-                 </span>
-                 <SubIcon size={15} />
-                 {!collapsed && <span style={{ flex: 1, textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{sub.title}</span>}
-                </button>
-
-                {!collapsed && isExpanded && (
-                 <div className="nav-sublinks-container">
-                  {sub.links.map(({ name, icon: Icon }) => (
-                   <button
-                    key={name}
-                    title={name}
-                    className={`nav-sublink-item ${active === name ? 'active' : ''}`}
-                    onClick={() => navigate(name)}
-                   >
-                    <Icon size={13} style={{ opacity: 0.8 }} />
-                    <span>{name}</span>
-                    {active === name && <span className="nav-active-dot" />}
-                   </button>
-                  ))}
-                 </div>
-                )}
-               </div>
-              )
-             })}
-            </div>
-           )}
-          </>
-         )}
-        </div>
-       )
-      })}
+             )
+            })}
+           </div>
+          )}
+         </div>
+        )
+       })
+      )}
      </nav>
 
      <div className="sidebar-foot">
-      <button className="nextgen-nav-item" onClick={() => navigate('Theme / Icons')}>
-       <Palette size={16} />
+      <button
+       type="button"
+       className={`nextgen-nav-item ${active === 'Theme / Icons' ? 'active' : ''}`}
+       onClick={() => navigate('Theme / Icons')}
+       title="Theme / Icons"
+      >
+       <Palette size={15} />
        {!collapsed && <span>Theme / Icons</span>}
+       {active === 'Theme / Icons' && <span className="nav-active-dot" />}
       </button>
-      <div className="user-identity-card">
+      <div className={`user-identity-card ${collapsed ? 'collapsed' : ''}`} title="Ratheesh Ramadasan (ratheesh.ramadasan@gmail.com)">
        <span className="user-avatar-circle">R</span>
        {!collapsed && (
         <div className="user-names-stack">
@@ -831,6 +962,14 @@ function App(){
                 try {
                   localStorage.setItem('architectiq.active_org', JSON.stringify(newActive))
                 } catch {}
+                const matchingTenants = tenants.filter(t => t.organization_id === matched.id)
+                if (matchingTenants.length > 0) {
+                  const targetTenant = matchingTenants[0].id
+                  setTenant(targetTenant)
+                  setLiveNodes([])
+                  setSelected(null)
+                  sessionStorage.setItem(authStorage, JSON.stringify({ token, tenant: targetTenant }))
+                }
                 window.dispatchEvent(new CustomEvent('architectiq:org_changed', { detail: newActive }))
               }
             }
@@ -859,7 +998,7 @@ function App(){
             sessionStorage.setItem(authStorage, JSON.stringify({ token, tenant: e.target.value }))
           }}
         >
-          {tenants.map(t => (
+          {visibleTenants.map(t => (
             <option key={t.id} value={t.id} style={{ background: 'var(--card)', color: 'var(--foreground)' }}>
               {t.name}
             </option>
@@ -868,31 +1007,148 @@ function App(){
        </div>
 
        {/* 2. Environment Switcher Pill on Top */}
-       <button
-        className="topbar-tenant-pill"
-        onClick={() => setEnvModalOpen(true)}
-        title="Configure & Switch Tenant Environment (DEV, UAT, CANARY, PROD)"
-       >
-        <span
-          className="env-status-dot"
-          style={{
-            background:
-              currentEnv === 'PROD'
-                ? '#EF4444'
-                : currentEnv === 'CANARY'
-                ? '#A855F7'
-                : currentEnv === 'UAT'
-                ? '#F59E0B'
-                : '#10B981',
-            boxShadow: `0 0 8px ${currentEnv === 'PROD' ? '#EF4444' : currentEnv === 'CANARY' ? '#A855F7' : currentEnv === 'UAT' ? '#F59E0B' : '#10B981'}80`
-          }}
-        />
-        <strong>{currentEnv}</strong>
-        <span className="env-label">
-          ({currentEnv === 'DEV' ? 'Development' : currentEnv === 'CANARY' ? 'Canary' : currentEnv === 'UAT' ? 'UAT' : 'Production'})
-        </span>
-        <ChevronDown size={11} style={{ opacity: 0.6 }} />
-       </button>
+       <div className="topbar-env-wrapper" style={{ position: 'relative' }} ref={envDropdownRef}>
+        <button
+         className={`topbar-tenant-pill ${envDropdownOpen ? 'active' : ''}`}
+         onClick={() => setEnvDropdownOpen(prev => !prev)}
+         title="Configure & Switch Tenant Environment (DEV, TEST, UAT, CANARY, PROD)"
+        >
+         <span
+           className="env-status-dot"
+           style={{
+             background:
+               currentEnv === 'PROD'
+                 ? '#EF4444'
+                 : currentEnv === 'CANARY'
+                 ? '#A855F7'
+                 : currentEnv === 'UAT'
+                 ? '#F59E0B'
+                 : currentEnv === 'TEST'
+                 ? '#0284C7'
+                 : '#10B981',
+             boxShadow: `0 0 8px ${
+               currentEnv === 'PROD'
+                 ? '#EF4444'
+                 : currentEnv === 'CANARY'
+                 ? '#A855F7'
+                 : currentEnv === 'UAT'
+                 ? '#F59E0B'
+                 : currentEnv === 'TEST'
+                 ? '#0284C7'
+                 : '#10B981'
+             }80`
+           }}
+         />
+         <strong>{currentEnv}</strong>
+         <span className="env-label">
+           ({currentEnv === 'DEV' ? 'Development' : currentEnv === 'TEST' ? 'Testing' : currentEnv === 'CANARY' ? 'Canary' : currentEnv === 'UAT' ? 'UAT' : 'Production'})
+         </span>
+         <ChevronDown size={11} style={{ opacity: 0.6, transform: envDropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
+        </button>
+
+        {envDropdownOpen && (
+          <div
+            className="topbar-env-dropdown"
+            style={{
+              position: 'absolute',
+              top: 'calc(100% + 5px)',
+              left: 0,
+              minWidth: 260,
+              background: 'var(--card)',
+              border: '1px solid var(--border)',
+              borderRadius: 8,
+              boxShadow: '0 10px 28px rgba(0,0,0,0.28)',
+              padding: '6px 0',
+              zIndex: 10010,
+              backdropFilter: 'blur(20px)',
+              color: 'var(--foreground)'
+            }}
+          >
+            <div
+              style={{
+                padding: '6px 14px 4px',
+                fontSize: '0.62rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                color: 'var(--muted-foreground)'
+              }}
+            >
+              Switch Environment
+            </div>
+            {([
+              { code: 'DEV', label: 'Development', desc: 'Isolated authoring & dev sandbox', color: '#10B981' },
+              { code: 'TEST', label: 'Testing / QA', desc: 'Automated regression & verification', color: '#0284C7' },
+              { code: 'UAT', label: 'UAT / Staging', desc: 'Pre-production staging mirror', color: '#F59E0B' },
+              { code: 'CANARY', label: 'Canary / Dark Launch', desc: 'Progressive traffic routing', color: '#A855F7' },
+              { code: 'PROD', label: 'Production', desc: 'Governed mission-critical runtime', color: '#EF4444' },
+            ] as const).map(env => {
+              const isSelected = currentEnv === env.code
+              return (
+                <div
+                  key={env.code}
+                  className="topbar-env-option"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '8px 14px',
+                    cursor: 'pointer',
+                    background: isSelected ? 'rgba(186, 151, 49, 0.14)' : 'transparent',
+                    borderLeft: isSelected ? '3px solid var(--accent, #BA9731)' : '3px solid transparent',
+                    transition: 'background 0.12s ease'
+                  }}
+                  onClick={() => {
+                    setCurrentEnv(env.code)
+                    setEnvDropdownOpen(false)
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: '50%',
+                        background: env.color,
+                        boxShadow: `0 0 6px ${env.color}88`
+                      }}
+                    />
+                    <div>
+                      <div style={{ fontSize: '0.74rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span>{env.code}</span>
+                        <span style={{ fontSize: '0.67rem', fontWeight: 500, color: 'var(--muted-foreground)' }}>({env.label})</span>
+                      </div>
+                      <div style={{ fontSize: '0.62rem', color: 'var(--muted-foreground)' }}>{env.desc}</div>
+                    </div>
+                  </div>
+                  {isSelected && <Check size={13} style={{ color: 'var(--accent, #BA9731)' }} />}
+                </div>
+              )
+            })}
+            <div style={{ height: 1, background: 'var(--border)', margin: '6px 0' }} />
+            <div
+              className="topbar-env-option"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '8px 14px',
+                cursor: 'pointer',
+                fontSize: '0.7rem',
+                color: 'var(--accent, #BA9731)',
+                fontWeight: 600
+              }}
+              onClick={() => {
+                setEnvDropdownOpen(false)
+                setEnvModalOpen(true)
+              }}
+            >
+              <Globe size={13} />
+              <span>Configure Tenant &amp; Environment Policies...</span>
+            </div>
+          </div>
+        )}
+       </div>
       </div>
 
       <div style={{ flex: 1, maxWidth: 360, margin: '0 8px' }}>
@@ -924,6 +1180,16 @@ function App(){
           <ChevronDown size={9} className="role-dropdown-chevron" />
         </div>
        </div>
+
+       {/* 3.5 Pair Agent Quick Action */}
+       <button
+         className="topbar-tool-btn"
+         onClick={() => setShowDeviceActivateModal(true)}
+         title="Pair or Authorize Desktop Capture Agent Workstation"
+       >
+        <KeyRound size={13} style={{ color: 'var(--accent, #BA9731)' }} />
+        <span>Pair Agent</span>
+       </button>
 
        {/* 4. Guide Menu on Top Bar */}
        <button
@@ -1035,7 +1301,7 @@ function App(){
           {hasRuns ? (
            <TrendChart />
           ) : (
-           <div style={{ height: 225, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--muted, #94a3b8)', border: '1px dashed rgba(255,255,255,0.08)', borderRadius: 12, margin: '16px 0' }}>
+           <div style={{ height: 225, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', border: '1px dashed var(--border-main)', borderRadius: 12, margin: '16px 0' }}>
             <Activity size={32} style={{ opacity: 0.35, marginBottom: 8 }} />
             <span style={{ fontSize: '0.92rem', fontWeight: 600 }}>No execution telemetry recorded</span>
             <span style={{ fontSize: '0.8rem', opacity: 0.7, marginTop: 4 }}>Deploy and run workflows to stream live performance throughput.</span>
@@ -1061,12 +1327,12 @@ function App(){
             </div>
            </>
           ) : (
-           <div style={{ height: 245, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--muted, #94a3b8)', textAlign: 'center', padding: '0 20px' }}>
+           <div style={{ height: 245, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', textAlign: 'center', padding: '0 20px' }}>
             <div style={{ width: 110, height: 110, borderRadius: '50%', border: '4px dashed rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', marginBottom: 14 }}>
-             <span style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--muted, #94a3b8)' }}>--</span>
+             <span style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-secondary)' }}>--</span>
             </div>
-            <strong style={{ fontSize: '0.92rem', color: 'var(--fg, #e2e8f0)' }}>No execution data</strong>
-            <small style={{ fontSize: '0.8rem', color: 'var(--muted, #94a3b8)', marginTop: 4 }}>SLA health metrics calculate automatically as workflows execute.</small>
+            <strong style={{ fontSize: '0.92rem', color: 'var(--text-primary)' }}>No execution data</strong>
+            <small style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 4 }}>SLA health metrics calculate automatically as workflows execute.</small>
            </div>
           )}
          </section>
@@ -1091,7 +1357,7 @@ function App(){
            <div><span className="section-overline">OPERATIONS</span><h3>Execution snapshot</h3></div>
            <span className="preview-pill"><span className="live-dot" /> LIVE</span>
           </div>
-          <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-muted, #94a3b8)' }}>
+          <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-muted)' }}>
            <Play size={26} style={{ opacity: 0.35, marginBottom: 8 }} />
            <p style={{ margin: 0, fontSize: '0.9rem', fontWeight: 500 }}>No recent workflow executions</p>
            <p style={{ marginTop: 4, fontSize: '0.82rem' }}>Launch Flow Studio to design and run automated enterprise workflows.</p>
@@ -1187,6 +1453,23 @@ function App(){
         onOpenNewTenant={() => setNewTenantModal(true)}
         currentEnv={currentEnv}
         onSelectEnv={setCurrentEnv}
+        onOpenProject={(projectId: string, studioId?: string, project?: any) => {
+          const resolvedStudioId = sidebarNameToStudioId(studioId || 'flow') || 'flow'
+          const studioName = studioIdToSidebarName(resolvedStudioId)
+          const projObj = project || { id: projectId, name: 'Workflow Project', kind: 'project' }
+          setSelected({ id: projectId, name: projObj.name, kind: 'project' } as any)
+          navigate(studioName)
+          setTimeout(() => {
+            window.dispatchEvent(
+              new CustomEvent('architectiq:open_project_for_editing', {
+                detail: {
+                  project: projObj,
+                  studioId: resolvedStudioId,
+                },
+              })
+            )
+          }, 50)
+        }}
         onUnauthorized={unauthorized}
         onChanged={changed}
        />
@@ -1237,24 +1520,61 @@ function App(){
        />
       )}
 
+      {isAssetManagement && (
+       <AssetManagementStudio
+        token={token}
+        tenant={tenants.find(t => t.id === tenant)?.name || tenant}
+        currentEnv={currentEnv}
+       />
+      )}
+
       {isExplorer && <WorkspaceLive view={active} token={token} tenant={tenant} tenantName={tenants.find(t => t.id === tenant)?.name || 'Workspace'} onUnauthorized={unauthorized} onChanged={changed} />}
-      {active === 'Flow Studio' && <FlowStudio token={token} tenant={tenant} projectId={selected?.kind === 'project' ? selected.id : undefined} />}
-      {active === 'Process Capture Studio' && (
-        <ProcessCaptureStudio
+      {isDesignStudio && (
+        <UniversalDesignerShell
           token={token}
-          tenant={tenants.find(t => t.id === tenant) || null}
-          folderId={selected?.kind === 'folder' ? selected.id : undefined}
-          onNavigateFlowStudio={(_wfId) => navigate('Flow Studio')}
+          tenant={tenant}
+          tenantName={tenants.find(t => t.id === tenant)?.name || tenant}
+          currentEnv={currentEnv}
+          initialStudioId={sidebarNameToStudioId(active) || 'flow'}
+          initialProjectId={selected?.kind === 'project' ? selected.id : undefined}
+          initialProjectName={selected?.kind === 'project' ? selected.name : undefined}
+          onNavigateStudio={(studioId) => {
+            const sidebar = studioIdToSidebarName(studioId)
+            if (sidebar) {
+              navigate(sidebar)
+            }
+          }}
+        />
+      )}
+      {active === 'Application Registry' && (
+        <ApplicationRegistry
+          tenantId={tenant}
+          currentEnv={currentEnv}
+          activeFolderId={selected?.kind === 'folder' ? selected.id : undefined}
+          activeProjectId={selected?.kind === 'project' ? selected.id : undefined}
+        />
+      )}
+      {isDataService && (
+        <DataServiceStudio
+          token={token}
+          tenant={tenants.find((t) => t.id === tenant)?.name || 'Citibank Global'}
+          currentEnv={currentEnv}
+        />
+      )}
+      {isMailManagement && (
+        <MailManagementStudio
+          token={token}
+          tenant={tenants.find((t) => t.id === tenant)?.name || 'Citibank Global'}
+          currentEnv={currentEnv}
         />
       )}
       {active === 'Process Capture Administration' && (
         <ProcessCaptureAdmin
           token={token}
           tenant={tenants.find(t => t.id === tenant) || null}
+          currentEnv={currentEnv}
         />
       )}
-      {(active === 'Agent Studio' || active === 'Agent Builder') && <AgentStudio token={token} tenant={tenant} projectId={selected?.kind === 'project' ? selected.id : undefined} />}
-      {active === 'Document Studio' && <DocumentStudio token={token} tenant={tenant} projectId={selected?.kind === 'project' ? selected.id : undefined} />}
       {isJobsOperations && (
        <JobsMonitor token={token} tenant={tenant} projectId={selected?.kind === 'project' ? selected.id : undefined} />
       )}
@@ -1299,6 +1619,7 @@ function App(){
        !isIamStudio &&
        !isAccessDirectoryStudio &&
        !isTenantIntegrationsStudio &&
+       !isAssetManagement &&
        !isJobsOperations &&
        !isApprovalsInbox &&
        !isObservability &&
@@ -1308,12 +1629,8 @@ function App(){
        !isAdministration &&
        !isPlatformMgmt &&
        !isTenantMgmt &&
-       active !== 'Flow Studio' &&
-       active !== 'Process Capture Studio' &&
+       !isDesignStudio &&
        active !== 'Process Capture Administration' &&
-       active !== 'Agent Studio' &&
-       active !== 'Agent Builder' &&
-       active !== 'Document Studio' &&
        active !== 'Theme / Icons' &&
        active !== 'Dashboard' && (
        <>
@@ -1396,12 +1713,12 @@ function App(){
     <div className="search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setNewTenantModal(false) }}>
      <div className="search-dialog glass" style={{ maxWidth: 440, padding: 24 }} role="dialog" aria-modal="true" aria-label="Create New Tenant">
       <h2 style={{ margin: '0 0 8px', fontSize: '1.25rem' }}>Create New Tenant</h2>
-      <p style={{ fontSize: '0.85rem', color: 'var(--muted, #94a3b8)', marginBottom: 16 }}>Add an isolated tenant organization to your ArchitectIQ workspace.</p>
+      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: 16 }}>Add an isolated tenant organization to your ArchitectIQ workspace.</p>
       <form onSubmit={handleCreateTenant}>
        <label style={{ display: 'block', marginBottom: 12, fontSize: '0.85rem' }}>
         Tenant Name
         <input
-         style={{ width: '100%', marginTop: 6, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface, #181c27)', color: 'inherit', boxSizing: 'border-box' }}
+         style={{ width: '100%', marginTop: 6, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-input)', color: 'inherit', boxSizing: 'border-box' }}
          autoFocus
          required
          placeholder="e.g. Citibank North America"
@@ -1415,6 +1732,51 @@ function App(){
         <button type="submit" className="primary-button" disabled={tenantCreating}>{tenantCreating ? 'Creating…' : 'Create Tenant'}</button>
        </div>
       </form>
+     </div>
+    </div>
+   )}
+
+   {showDeviceActivateModal && (
+    <div className="search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowDeviceActivateModal(false) }}>
+     <div className="search-dialog glass" style={{ maxWidth: 460, padding: 24, border: '1px solid var(--accent, #BA9731)' }} role="dialog" aria-modal="true" aria-label="Authorize Capture Agent">
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <KeyRound size={20} color="var(--accent, #BA9731)" />
+        <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700 }}>Authorize Capture Agent</h2>
+       </div>
+       <button onClick={() => setShowDeviceActivateModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '1.2rem' }}>×</button>
+      </div>
+      <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 16 }}>
+       Confirm and bind this desktop workstation to your current organization tenant (<strong>{tenants.find(t => t.id === tenant)?.name || 'Citibank Global'}</strong>).
+      </p>
+
+      {activateSuccessMsg ? (
+       <div style={{ padding: '14px 16px', background: 'rgba(16, 185, 129, 0.15)', border: '1px solid #10B981', borderRadius: 8, color: '#34D399', fontSize: '0.85rem', textAlign: 'center', marginBottom: 12 }}>
+        ✅ {activateSuccessMsg}
+       </div>
+      ) : (
+       <form onSubmit={handleAuthorizeEndpoint}>
+        <label style={{ display: 'block', marginBottom: 16, fontSize: '0.82rem' }}>
+         Workstation Activation Code (RFC 8628)
+         <input
+          style={{ width: '100%', marginTop: 6, padding: '10px 12px', borderRadius: 8, border: '2px solid var(--accent, #BA9731)', background: 'var(--bg-input)', color: 'var(--accent, #BA9731)', fontFamily: 'var(--font-mono)', fontSize: '1.3rem', fontWeight: 'bold', letterSpacing: '2px', textAlign: 'center', boxSizing: 'border-box' }}
+          autoFocus
+          required
+          maxLength={9}
+          placeholder="ABCD-EFGH"
+          value={deviceActivationCode}
+          onChange={e => setDeviceActivationCode(e.target.value.toUpperCase())}
+         />
+        </label>
+        {activateErrorMsg && <p role="alert" style={{ color: '#ff8c9b', fontSize: '0.82rem', marginBottom: 12 }}>{activateErrorMsg}</p>}
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
+         <button type="button" className="secondary-button" onClick={() => setShowDeviceActivateModal(false)}>Cancel</button>
+         <button type="submit" className="primary-button" disabled={activatingDevice || !deviceActivationCode.trim()}>
+          {activatingDevice ? 'Authorizing…' : 'Authorize Workstation Now'}
+         </button>
+        </div>
+       </form>
+      )}
      </div>
     </div>
    )}
@@ -1450,4 +1812,3 @@ function App(){
 }
 
 export default App
-

@@ -1,0 +1,6900 @@
+{
+  "total_activities": 333,
+  "recommendations": {
+    "RETAIN": 317,
+    "ALIAS": 3,
+    "CONSOLIDATE": 11,
+    "REDESIGN": 1,
+    "DEPRECATE": 1
+  },
+  "studio_affinity": {
+    "Flow": 93,
+    "Knowledge": 26,
+    "Skills": 63,
+    "Agent": 17,
+    "Document": 68,
+    "App": 9,
+    "Process Capture": 47,
+    "Test": 10
+  },
+  "activities": [
+    {
+      "id": "FLOW_START",
+      "name": "Start",
+      "category": "Triggers & Events",
+      "subcategory": "Lifecycle",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_MANUAL_START",
+      "name": "Manual Start",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "ALIAS",
+      "target_canonical_id": "FLOW_START",
+      "notes": "Redundant with FLOW_START; retain as alias for UI backward compatibility."
+    },
+    {
+      "id": "TRG_SCHEDULE_CRON",
+      "name": "Schedule / Cron",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_WEBHOOK",
+      "name": "Webhook Inbound",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_QUEUE_MESSAGE",
+      "name": "Queue Message Received",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_FILE_ARRIVAL",
+      "name": "File Arrival",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_EMAIL_RECEIVED",
+      "name": "Email Received",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_DATABASE_EVENT",
+      "name": "Database Change Event",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_BUSINESS_EVENT",
+      "name": "Business Event (Kafka/EventGrid)",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_DOCUMENT_ARRIVAL",
+      "name": "Document Ingestion Arrival",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TRG_CHILD_WORKFLOW_TRIGGER",
+      "name": "Child Workflow Invocation",
+      "category": "Triggers & Events",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_END",
+      "name": "End",
+      "category": "Control Flow",
+      "subcategory": "Lifecycle",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_TERMINATE",
+      "name": "Terminate Flow",
+      "category": "Control Flow",
+      "subcategory": "Lifecycle",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "CONTROL",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_RETURN",
+      "name": "Return",
+      "category": "Control Flow",
+      "subcategory": "Lifecycle",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "CONTROL",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_IF_ELSE",
+      "name": "If / Else",
+      "category": "Control Flow",
+      "subcategory": "Decision",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_CONDITIONAL",
+      "owns_scope": true,
+      "regions": [
+        "TRUE",
+        "FALSE"
+      ],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: TRUE,FALSE."
+    },
+    {
+      "id": "FLOW_DECISION",
+      "name": "Decision",
+      "category": "Control Flow",
+      "subcategory": "Decision",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_SWITCH_CASE",
+      "name": "Switch / Case",
+      "category": "Control Flow",
+      "subcategory": "Decision",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_CONDITIONAL",
+      "owns_scope": true,
+      "regions": [
+        "CASES",
+        "DEFAULT"
+      ],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: CASES,DEFAULT."
+    },
+    {
+      "id": "FLOW_DECISION_TABLE",
+      "name": "Flow Decision Table",
+      "category": "Control Flow",
+      "subcategory": "Decision",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_FOR_LOOP_NUMERIC",
+      "name": "For N = Start to End",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_ITERATION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 13,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_FOR_EACH",
+      "name": "For Each Collection",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_ITERATION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 10,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "DATA_FOR_EACH_ROW",
+      "name": "For Each Row in DataTable",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_ITERATION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 15,
+      "status": "IMPLEMENTED",
+      "recommendation": "ALIAS",
+      "target_canonical_id": "DT_FOR_EACH_ROW",
+      "notes": "DataTable loop duplicated between Control Flow and DataTable Management. Canonical is DT_FOR_EACH_ROW."
+    },
+    {
+      "id": "FLOW_WHILE",
+      "name": "While",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_ITERATION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 8,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_DO_WHILE",
+      "name": "Do While",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_ITERATION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 8,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_REPEAT_N",
+      "name": "Repeat N Times",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_ITERATION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_FOR_EACH_KEY_VALUE",
+      "name": "For Each Key / Value",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_ITERATION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 7,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_BREAK_LOOP",
+      "name": "Break",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "CONTROL",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_CONTINUE_LOOP",
+      "name": "Continue",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "CONTROL",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_EXIT_SCOPE",
+      "name": "Exit Scope",
+      "category": "Control Flow",
+      "subcategory": "Iteration",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "CONTROL",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "GROUP_SEQUENTIAL",
+      "name": "Sequential Group",
+      "category": "Control Flow",
+      "subcategory": "Grouping",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_SEQUENTIAL",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "GROUP_PARALLEL",
+      "name": "Parallel Group",
+      "category": "Control Flow",
+      "subcategory": "Grouping",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_PARALLEL",
+      "owns_scope": true,
+      "regions": [
+        "BRANCH_1",
+        "BRANCH_2"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BRANCH_1,BRANCH_2."
+    },
+    {
+      "id": "GROUP_CONDITIONAL",
+      "name": "Conditional Group",
+      "category": "Control Flow",
+      "subcategory": "Grouping",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_CONDITIONAL",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_PARALLEL_FOR_EACH",
+      "name": "Parallel For Each",
+      "category": "Control Flow",
+      "subcategory": "Grouping",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_PARALLEL",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_TRY_CATCH",
+      "name": "Try / Catch / Finally",
+      "category": "Control Flow",
+      "subcategory": "Exception",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_EXCEPTION",
+      "owns_scope": true,
+      "regions": [
+        "TRY",
+        "CATCH",
+        "FINALLY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: TRY,CATCH,FINALLY."
+    },
+    {
+      "id": "FLOW_THROW_ERROR",
+      "name": "Throw Fault",
+      "category": "Control Flow",
+      "subcategory": "Exception",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "CONTROL",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_RETHROW_FAULT",
+      "name": "Rethrow Fault",
+      "category": "Control Flow",
+      "subcategory": "Exception",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "CONTROL",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_RETRY_BLOCK",
+      "name": "Retry Scope",
+      "category": "Control Flow",
+      "subcategory": "Exception",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_RELIABILITY",
+      "owns_scope": true,
+      "regions": [
+        "ACTION",
+        "CONDITION"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: ACTION,CONDITION."
+    },
+    {
+      "id": "FLOW_TIMEOUT_SCOPE",
+      "name": "Timeout Scope",
+      "category": "Control Flow",
+      "subcategory": "Exception",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_RELIABILITY",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_COMPENSATION_SCOPE",
+      "name": "Compensation Scope",
+      "category": "Control Flow",
+      "subcategory": "Exception",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_RELIABILITY",
+      "owns_scope": true,
+      "regions": [
+        "ACTION",
+        "COMPENSATION"
+      ],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: ACTION,COMPENSATION."
+    },
+    {
+      "id": "FLOW_PARALLEL_FORK",
+      "name": "Parallel Fork",
+      "category": "Control Flow",
+      "subcategory": "Synchronization",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_JOIN_SYNC",
+      "name": "Parallel Join",
+      "category": "Control Flow",
+      "subcategory": "Synchronization",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_WAIT_ALL",
+      "name": "Wait for All",
+      "category": "Control Flow",
+      "subcategory": "Synchronization",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "WAIT_SYNC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_WAIT_ANY",
+      "name": "Wait for Any",
+      "category": "Control Flow",
+      "subcategory": "Synchronization",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "WAIT_SYNC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_RESOURCE_LOCK_SCOPE",
+      "name": "Resource Lock Scope",
+      "category": "Control Flow",
+      "subcategory": "Synchronization",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_RESOURCE",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_TRANSACTION_SCOPE",
+      "name": "Transaction Scope",
+      "category": "Control Flow",
+      "subcategory": "Synchronization",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_TRANSACTION",
+      "owns_scope": true,
+      "regions": [
+        "BODY"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: BODY."
+    },
+    {
+      "id": "FLOW_SUBFLOW_CALL",
+      "name": "Invoke Flow",
+      "category": "Control Flow",
+      "subcategory": "Invocation",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "INVOCATION",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_INVOKE_COMPONENT",
+      "name": "Invoke Reusable Component",
+      "category": "Control Flow",
+      "subcategory": "Invocation",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "INVOCATION",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_INVOKE_METHOD",
+      "name": "Invoke Method",
+      "category": "Control Flow",
+      "subcategory": "Invocation",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "INVOCATION",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_STATE_MACHINE",
+      "name": "State Machine",
+      "category": "Control Flow",
+      "subcategory": "State Management",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "COMPOSITE_STATE_MACHINE",
+      "owns_scope": true,
+      "regions": [
+        "STATES",
+        "TRANSITIONS"
+      ],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Canonical Scope container with regions: STATES,TRANSITIONS."
+    },
+    {
+      "id": "FLOW_CHECKPOINT",
+      "name": "Checkpoint",
+      "category": "Control Flow",
+      "subcategory": "State Management",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FLOW_SUSPEND_EXECUTION",
+      "name": "Suspend Execution",
+      "category": "Control Flow",
+      "subcategory": "State Management",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "WAIT_SYNC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TIME_DELAY_TIMER",
+      "name": "Delay / Durable Timer",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Retain as explicit durable workflow pause."
+    },
+    {
+      "id": "TIME_WAIT_UNTIL_TIME",
+      "name": "Wait Until Datetime",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TIME_WAIT_FOR_EVENT",
+      "name": "Wait for Workflow Signal / Event",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TIME_WAIT_FOR_WEBHOOK",
+      "name": "Wait for Webhook Callback",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TIME_WAIT_FOR_QUEUE",
+      "name": "Wait for Queue Item",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TIME_POLLING_WAIT",
+      "name": "Polling Wait Loop",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TIME_TIMEOUT_GUARD",
+      "name": "Timeout Guard",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TIME_DEBOUNCE_WAIT",
+      "name": "Debounce Wait",
+      "category": "Time & Waiting",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_SET_VARIABLE",
+      "name": "Set Variable",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_MAP_OBJECT",
+      "name": "Map Object Schema",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_TRANSFORM_DATA",
+      "name": "Transform Data",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_FILTER_ARRAY",
+      "name": "Filter Array",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_AGGREGATE_LIST",
+      "name": "Aggregate List",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_JSON_PARSE",
+      "name": "JSON Parse",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "JSON_PARSE",
+      "notes": "Consolidate into canonical JSON_PARSE in JSON Data Processing."
+    },
+    {
+      "id": "DATA_JSON_STRINGIFY",
+      "name": "JSON Stringify",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "JSON_STRINGIFY",
+      "notes": "Consolidate into canonical JSON_STRINGIFY."
+    },
+    {
+      "id": "DATA_CSV_CONVERT",
+      "name": "CSV Parse / Export",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_XML_TRANSFORM",
+      "name": "XML to JSON / XPath",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_REGEX_EXTRACT",
+      "name": "Regex Extract",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_MATH_EXPRESSION",
+      "name": "Math Expression Evaluator",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_STRING_TEMPLATE",
+      "name": "String Template Interpolate",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_MERGE_OBJECTS",
+      "name": "Merge Objects (Deep)",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_SECRET_GET",
+      "name": "Retrieve Secret",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DATA_ENCRYPT_DECRYPT",
+      "name": "Encrypt / Decrypt Payload",
+      "category": "Data & Mapping",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_HTTP_REQUEST",
+      "name": "HTTP / REST Request",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 11,
+      "props_count": 17,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_SOAP_REQUEST",
+      "name": "SOAP Request",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 10,
+      "props_count": 12,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_GRAPHQL_QUERY",
+      "name": "GraphQL Query / Mutation",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_SQL_QUERY",
+      "name": "SQL Query (Select)",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_SQL_EXECUTE",
+      "name": "SQL Non-Query (Insert/Update)",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_MESSAGE_QUEUE_SEND",
+      "name": "Message Queue Publish",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_KAFKA_PUBLISH",
+      "name": "Kafka Producer",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_S3_STORAGE_OP",
+      "name": "S3 Cloud Storage",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_SFTP_TRANSFER",
+      "name": "SFTP / FTP Transfer",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SFTP_UPLOAD",
+      "notes": "Consolidate generic INT_SFTP_TRANSFER into FTP & SFTP Transfer family."
+    },
+    {
+      "id": "INT_SMTP_SEND_EMAIL",
+      "name": "Send SMTP Email",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_SEND_SLACK_MSG",
+      "name": "Send Slack Message",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_SEND_TEAMS_MSG",
+      "name": "Send MS Teams Message",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_GENERIC_MCP_TOOL",
+      "name": "Model Context Protocol (MCP) Tool",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "INT_OPENAPI_INVOKE",
+      "name": "OpenAPI / Swagger Invocation",
+      "category": "Integrations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_AGENT_RUN",
+      "name": "Invoke AI Agent",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_LLM_PROMPT",
+      "name": "LLM Single Prompt",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_RAG_RETRIEVE",
+      "name": "RAG Knowledge Retrieval",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_CHAIN_OF_THOUGHT",
+      "name": "Chain-of-Thought Reasoning",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_TOOL_CALLING_AGENT",
+      "name": "Tool-Calling ReAct Loop",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_GUARDRAIL_CHECK",
+      "name": "AI Guardrail & Moderation",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_EMBEDDING_GENERATE",
+      "name": "Generate Embeddings",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_CLASSIFY_TEXT",
+      "name": "Zero-Shot Text Classifier",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_EXTRACT_ENTITIES",
+      "name": "Named Entity Extraction (NER)",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_AGENT_EVALUATE",
+      "name": "Evaluate Agent Output",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "AI_SEMANTIC_CACHE",
+      "name": "Semantic Response Cache",
+      "category": "AI & Agents",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_OCR_EXTRACT",
+      "name": "OCR & Text Extraction",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_SCHEMA_VALIDATE",
+      "name": "Validate Document Schema",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_PDF_FORM_EXTRACT",
+      "name": "PDF Form Field Extractor",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_TABLE_EXTRACT",
+      "name": "Extract Tables from PDF",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_IMAGE_PREPROCESS",
+      "name": "Image Preprocessing / Deskew",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_DOCUMENT_CLASSIFY",
+      "name": "Document Classifier",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_PII_MASK_DOC",
+      "name": "Mask PII in Document",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_DOCUMENT_SPLIT_MERGE",
+      "name": "Split / Merge PDF",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DOC_EXCEL_READ_WRITE",
+      "name": "Excel Read / Write",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "MSO_EXCEL_READ_RANGE",
+      "notes": "Generic Excel activity conflicts with granular MSO_EXCEL suite; alias or consolidate."
+    },
+    {
+      "id": "DOC_BARCODE_QR_DECODE",
+      "name": "Barcode & QR Code Decode",
+      "category": "Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MESSAGE_BOX",
+      "name": "Message Box",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_APPROVAL",
+      "name": "Human Approval",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_DATA_INPUT_FORM",
+      "name": "Data Input Form",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_REVIEW_TASK",
+      "name": "Exception Review",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_EXCEPTION_TRIAGE",
+      "name": "Triage Assignment",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_DUAL_AUTHORIZATION",
+      "name": "Dual Authorization (Four-Eyes)",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_ESCALATION_TIMER",
+      "name": "Escalation Reminder Timer",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_SURVEY_FORM",
+      "name": "Customer Survey / Confirmation",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "HUMAN_SIGNATURE_REQUEST",
+      "name": "Digital Signature Request",
+      "category": "Human Tasks",
+      "subcategory": "General",
+      "primary_studio": "App",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_BROWSER_OPEN",
+      "name": "Open Browser (Playwright)",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_CLICK_ELEMENT",
+      "name": "Click Element",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_TYPE_TEXT",
+      "name": "Type Text / Fill Input",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_GET_TEXT",
+      "name": "Get Element Text",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_SELECT_DROPDOWN",
+      "name": "Select Dropdown Option",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_WAIT_FOR_SELECTOR",
+      "name": "Wait for Element",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_CAPTURE_SCREENSHOT",
+      "name": "Take Screenshot",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_DESKTOP_APP_LAUNCH",
+      "name": "Launch Desktop App",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_DESKTOP_CLICK",
+      "name": "Desktop UI Automation Click",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_DESKTOP_TYPE",
+      "name": "Desktop Type Keystrokes",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_KEYBOARD_SHORTCUT",
+      "name": "Send Hotkey",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_READ_CLIPBOARD",
+      "name": "Read Clipboard",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_WRITE_CLIPBOARD",
+      "name": "Set Clipboard Text",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "UI_SCRAPE_TABLE",
+      "name": "Scrape Web Table Data",
+      "category": "Desktop & Browser",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_RATE_LIMIT_CHECK",
+      "name": "Rate Limit Check",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_CIRCUIT_BREAKER",
+      "name": "Circuit Breaker Guard",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_TOKEN_BUCKET",
+      "name": "Token Bucket Throttle",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_IDEMPOTENCY_LOCK",
+      "name": "Idempotency Key Lock",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_HEALTH_PROBE",
+      "name": "Health Check Probe",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_AUTH0_TOKEN_FETCH",
+      "name": "OAuth2 / Auth0 Token Fetch",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_JWT_VERIFY",
+      "name": "JWT Signature & Claim Verify",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_ROLE_PERMISSION_CHECK",
+      "name": "RBAC Permission Gate",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_AUDIT_LOG_ENTRY",
+      "name": "Write Audit Trail Event",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_DATA_MASK_PII",
+      "name": "Mask Sensitive PII",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_ENCRYPTION_VAULT",
+      "name": "Vault Secret Storage",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "REL_IP_ALLOWLIST_CHECK",
+      "name": "IP / Subnet CIDR Allowlist",
+      "category": "Reliability & Security",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "Test",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_MOCK_OUTPUT",
+      "name": "Mock Output Fixture",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_ASSERT_EQUALS",
+      "name": "Assert Equals",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_ASSERT_SCHEMA",
+      "name": "Assert JSON Schema",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_BENCHMARK_TIMER",
+      "name": "Benchmark Execution Timer",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "REDESIGN",
+      "target_canonical_id": null,
+      "notes": "Should leverage Universal Testing & Verification property framework."
+    },
+    {
+      "id": "TEST_CHAOS_FAULT_INJECT",
+      "name": "Chaos Fault Injection",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_CONSOLE_LOG",
+      "name": "Log Message to Console",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 0,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_FIXTURE_LOAD",
+      "name": "Load Test Dataset",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_VALIDATE_EXPRESSION",
+      "name": "Validate Safe Expression",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_RECORD_METRIC",
+      "name": "Emit Custom Metric",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TEST_INSPECT_MEMORY",
+      "name": "Inspect Variable Memory",
+      "category": "Development & Testing",
+      "subcategory": "General",
+      "primary_studio": "Test",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_CALL_FLOW_MODULE",
+      "name": "Call Reusable Module",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_INVOKE_SKILL",
+      "name": "Invoke Skills Studio Contract",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_EXPORT_OUTPUT_PACKAGE",
+      "name": "Export Output Package",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_IMPORT_SHARED_SUBFLOW",
+      "name": "Import Shared Subflow Template",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_REGISTER_MODULE_VERSION",
+      "name": "Register Module Version",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_PARAM_CONTRACT_BIND",
+      "name": "Parameter Contract Binding",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 0,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_VERSION_FALLBACK_CHECK",
+      "name": "Version Compatibility Check",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MOD_MODULE_HEALTH_CHECK",
+      "name": "Module Dependency Health Probe",
+      "category": "Reusable Modules",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_BUILD_DATATABLE",
+      "name": "Build Data Table",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_READ_RANGE",
+      "name": "Read Range to DataTable",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_FILTER_DATATABLE",
+      "name": "Filter Data Table",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_FOR_EACH_ROW",
+      "name": "For Each Row in DataTable",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_JOIN_DATATABLES",
+      "name": "Join Data Tables",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_SORT_DATATABLE",
+      "name": "Sort Data Table",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_ADD_DATA_COLUMN",
+      "name": "Add Data Column",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_ADD_DATA_ROW",
+      "name": "Add Data Row",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_REMOVE_DATA_ROW",
+      "name": "Remove Data Row",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_CLEAR_DATATABLE",
+      "name": "Clear Data Table",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "DT_OUTPUT_DATATABLE",
+      "name": "Output Data Table as Text / CSV",
+      "category": "DataTable Management",
+      "subcategory": "General",
+      "primary_studio": "Knowledge",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_OUTLOOK_SEND_MAIL",
+      "name": "Send Outlook Mail",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 4,
+      "outputs_count": 2,
+      "props_count": 7,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_OUTLOOK_GET_MESSAGES",
+      "name": "Get Outlook Messages",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_OUTLOOK_SAVE_ATTACHMENTS",
+      "name": "Save Mail Attachments",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_OUTLOOK_MOVE_MAIL",
+      "name": "Move Outlook Mail",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_EXCEL_READ_RANGE",
+      "name": "Excel Read Range",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_EXCEL_WRITE_RANGE",
+      "name": "Excel Write Range",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 4,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_EXCEL_APPEND_RANGE",
+      "name": "Excel Append Range",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_EXCEL_GET_SET_CELL",
+      "name": "Excel Get / Set Cell",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_EXCEL_AUTOFIT_COLUMNS",
+      "name": "Excel AutoFit & Format Range",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_EXCEL_RUN_MACRO",
+      "name": "Excel Run Macro / VBA",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_WORD_READ_DOC",
+      "name": "Read Word Document",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_WORD_REPLACE_TEXT",
+      "name": "Replace Text in Word",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_WORD_APPEND_TEXT",
+      "name": "Append Text to Word",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_WORD_EXPORT_PDF",
+      "name": "Export Word to PDF",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_PPT_OPEN_PRES",
+      "name": "Open Presentation",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_PPT_ADD_SLIDE",
+      "name": "Add Slide to Presentation",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_PPT_REPLACE_TEXT",
+      "name": "Replace Text in Presentation",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_PPT_EXPORT_PDF",
+      "name": "Export Presentation to PDF",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_ONENOTE_GET_PAGES",
+      "name": "Get OneNote Pages",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_ONENOTE_CREATE_PAGE",
+      "name": "Create OneNote Page",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_ONENOTE_APPEND_NOTE",
+      "name": "Append to OneNote Page",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FILE_READ_TEXT",
+      "name": "Read Text File",
+      "category": "File Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FILE_WRITE_TEXT",
+      "name": "Write Text File",
+      "category": "File Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FILE_APPEND_TEXT",
+      "name": "Append to Text File",
+      "category": "File Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FILE_REPLACE_TEXT",
+      "name": "Replace Text in File",
+      "category": "File Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FILE_EXISTS",
+      "name": "File Exists",
+      "category": "File Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FILE_WAIT_EXISTS",
+      "name": "Wait for File",
+      "category": "File Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 4,
+      "outputs_count": 3,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FILE_DELETE",
+      "name": "Delete File",
+      "category": "File Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_CREATE",
+      "name": "Create Folder",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_DELETE",
+      "name": "Delete Folder",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_MOVE_RENAME",
+      "name": "Move / Rename Folder",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_EXISTS",
+      "name": "Folder Exists",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_WAIT_EXISTS",
+      "name": "Wait for Folder",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 4,
+      "outputs_count": 3,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_GET_SPECIAL",
+      "name": "Get Special Folder",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_GET_FILES",
+      "name": "Get Files in Folder",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_GET_SUBFOLDERS",
+      "name": "Get Subfolders",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FOLDER_COPY",
+      "name": "Copy Folder",
+      "category": "Folder Operations",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SFTP_CONNECT",
+      "name": "SFTP Connect Session",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 4,
+      "outputs_count": 2,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SFTP_UPLOAD",
+      "name": "SFTP Upload File",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SFTP_DOWNLOAD",
+      "name": "SFTP Download File",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SFTP_LIST_DIRECTORY",
+      "name": "SFTP List Directory",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SFTP_DELETE_FILE",
+      "name": "SFTP Delete Remote File",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SFTP_DISCONNECT",
+      "name": "SFTP Disconnect Session",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 0,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FTP_UPLOAD",
+      "name": "FTP Upload File",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "FTP_DOWNLOAD",
+      "name": "FTP Download File",
+      "category": "FTP & SFTP Transfer",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SYS_SERVICE_CONTROL",
+      "name": "Start / Control Windows Service",
+      "category": "System & Shell",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SYS_CMD_EXECUTE",
+      "name": "Execute CMD / Shell Command",
+      "category": "System & Shell",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 4,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SYS_PROCESS_KILL",
+      "name": "Kill System Process",
+      "category": "System & Shell",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCRIPT_VBSCRIPT_EXECUTE",
+      "name": "Invoke VBScript Function",
+      "category": "Scripting & Code Assistance",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 5,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCRIPT_JAVASCRIPT_EXECUTE",
+      "name": "Invoke JavaScript Function",
+      "category": "Scripting & Code Assistance",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCRIPT_POWERSHELL_EXECUTE",
+      "name": "Invoke PowerShell Script",
+      "category": "Scripting & Code Assistance",
+      "subcategory": "General",
+      "primary_studio": "Agent",
+      "secondary_studios": [
+        "Flow",
+        "Skills"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_PPT_INSERT_IMAGE",
+      "name": "Insert Image to Slide",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "MSO_PPT_RUN_SLIDESHOW",
+      "name": "Run Slide Show",
+      "category": "Microsoft Office",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "App"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCREEN_CAPTURE_FULL",
+      "name": "Capture Full Screen",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 6,
+      "props_count": 8,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCREEN_CAPTURE_ACTIVE_WINDOW",
+      "name": "Capture Active Window",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 6,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SCREEN_CAPTURE_CANONICAL",
+      "notes": "Fragmented capture mode (Capture Active Window). Consolidate into canonical SCREEN_CAPTURE with capture_mode property."
+    },
+    {
+      "id": "SCREEN_CAPTURE_APP_WINDOW",
+      "name": "Capture Application Window",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 5,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SCREEN_CAPTURE_CANONICAL",
+      "notes": "Fragmented capture mode (Capture Application Window). Consolidate into canonical SCREEN_CAPTURE with capture_mode property."
+    },
+    {
+      "id": "SCREEN_CAPTURE_REGION",
+      "name": "Capture Region",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 4,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SCREEN_CAPTURE_CANONICAL",
+      "notes": "Fragmented capture mode (Capture Region). Consolidate into canonical SCREEN_CAPTURE with capture_mode property."
+    },
+    {
+      "id": "SCREEN_CAPTURE_UI_ELEMENT",
+      "name": "Capture UI Element",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 5,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SCREEN_CAPTURE_CANONICAL",
+      "notes": "Fragmented capture mode (Capture UI Element). Consolidate into canonical SCREEN_CAPTURE with capture_mode property."
+    },
+    {
+      "id": "SCREEN_CAPTURE_BROWSER_PAGE",
+      "name": "Capture Browser Page",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 5,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SCREEN_CAPTURE_CANONICAL",
+      "notes": "Fragmented capture mode (Capture Browser Page). Consolidate into canonical SCREEN_CAPTURE with capture_mode property."
+    },
+    {
+      "id": "SCREEN_CAPTURE_FULL_WEB_PAGE",
+      "name": "Capture Full Web Page",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 5,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SCREEN_CAPTURE_CANONICAL",
+      "notes": "Fragmented capture mode (Capture Full Web Page). Consolidate into canonical SCREEN_CAPTURE with capture_mode property."
+    },
+    {
+      "id": "SCREEN_CAPTURE_TERMINAL",
+      "name": "Capture Terminal Screen",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 5,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "CONSOLIDATE",
+      "target_canonical_id": "SCREEN_CAPTURE_CANONICAL",
+      "notes": "Fragmented capture mode (Capture Terminal Screen). Consolidate into canonical SCREEN_CAPTURE with capture_mode property."
+    },
+    {
+      "id": "SCREEN_SAVE_SCREENSHOT",
+      "name": "Save Screenshot",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 7,
+      "props_count": 10,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCREEN_TO_VARIABLE",
+      "name": "Screenshot to Variable",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 4,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCREEN_COMPARE_SCREENSHOTS",
+      "name": "Compare Screenshots",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 6,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCREEN_ANNOTATE_SCREENSHOT",
+      "name": "Annotate Screenshot",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 4,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "SCREEN_CAPTURE_ON_ERROR",
+      "name": "Capture on Error",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 4,
+      "props_count": 6,
+      "status": "IMPLEMENTED",
+      "recommendation": "DEPRECATE",
+      "target_canonical_id": null,
+      "notes": "Anti-pattern: Error screenshot policy belongs to Universal Observability Property rather than an in-canvas activity."
+    },
+    {
+      "id": "SCREEN_ATTACH_SCREENSHOT",
+      "name": "Attach Screenshot",
+      "category": "Screenshot & Screen Capture",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 4,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_READ_DOCUMENT",
+      "name": "Read PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_EXTRACT_TEXT",
+      "name": "Extract PDF Text",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_EXTRACT_TABLES",
+      "name": "Extract PDF Tables",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_MERGE",
+      "name": "Merge PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_SPLIT",
+      "name": "Split PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_PROTECT_ENCRYPT",
+      "name": "Protect PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_DIGITAL_SIGN",
+      "name": "Sign PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_ROTATE_PAGES",
+      "name": "Rotate PDF Pages",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_ADD_WATERMARK",
+      "name": "Watermark PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_OCR_SCAN",
+      "name": "OCR Scanned PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_EXTRACT_METADATA",
+      "name": "Extract PDF Metadata",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_FILL_FORM_FIELDS",
+      "name": "Fill PDF Form Fields",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "PDF_CONVERT_FORMAT",
+      "name": "Convert PDF",
+      "category": "PDF & Documents",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_OPEN_SESSION",
+      "name": "Open Terminal Session",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_CLOSE_SESSION",
+      "name": "Close Terminal Session",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_READ_SCREEN",
+      "name": "Read Screen",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 3,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_SET_FIELD",
+      "name": "Set Field",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_SEND_PF_KEY",
+      "name": "Send PF Key",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_WAIT_SCREEN",
+      "name": "Wait for Screen",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_READ_COORDINATES",
+      "name": "Read Field by Coordinates",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_WRITE_TEXT_AT_CURSOR",
+      "name": "Write Text at Cursor",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_GET_CURSOR_POS",
+      "name": "Get Cursor Position",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_CAPTURE_SCREEN",
+      "name": "Capture Terminal Screen",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_EXEC_TRANSACTION",
+      "name": "Execute Terminal Transaction",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "TERM_ATTACH_SESSION",
+      "name": "Attach to Session",
+      "category": "IBM Terminal & Mainframe",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_PARSE",
+      "name": "Parse JSON",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_SERIALIZE",
+      "name": "Serialize JSON",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_PATH_QUERY",
+      "name": "JSONPath Query",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_POINTER_QUERY",
+      "name": "JSON Pointer Query",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_VALIDATE_SCHEMA",
+      "name": "Validate JSON Schema",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_TRANSFORM",
+      "name": "Transform JSON",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_MERGE_OBJECTS",
+      "name": "Merge JSON",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_COMPARE_DIFF",
+      "name": "Compare JSON",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_PATCH_RFC6902",
+      "name": "JSON Patch (RFC 6902)",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_FLATTEN",
+      "name": "Flatten JSON",
+      "category": "JSON Data Processing",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_PARSE",
+      "name": "Parse XML",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_SERIALIZE",
+      "name": "Serialize XML",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_XPATH_QUERY",
+      "name": "XPath Query",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_XSLT_TRANSFORM",
+      "name": "XSLT Transform",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_VALIDATE_XSD",
+      "name": "Validate XSD",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_GET_ELEMENT_ATTR",
+      "name": "Get XML Element / Attribute",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_SET_ELEMENT_ATTR",
+      "name": "Set XML Element / Attribute",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_NAMESPACE_MANAGE",
+      "name": "XML Namespace Manager",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_SOAP_REQUEST",
+      "name": "SOAP Request Invocation",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_TO_JSON",
+      "name": "XML to JSON Convert",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "JSON_TO_XML",
+      "name": "JSON to XML Convert",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "XML_CANONICALIZE_C14N",
+      "name": "Canonicalize XML (C14N)",
+      "category": "XML & SOAP Services",
+      "subcategory": "General",
+      "primary_studio": "Document",
+      "secondary_studios": [
+        "Flow",
+        "Knowledge"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_AES_GCM_ENCRYPT",
+      "name": "AES-GCM Encrypt",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 3,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_AES_GCM_DECRYPT",
+      "name": "AES-GCM Decrypt",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 4,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_HASH_DATA",
+      "name": "Hash Data",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_HMAC_GENERATE",
+      "name": "HMAC Generation & Verify",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_DIGITAL_SIGN",
+      "name": "Digital Signature Sign",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_DIGITAL_VERIFY",
+      "name": "Digital Signature Verify",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_GENERATE_KEYPAIR",
+      "name": "RSA / EC Key Pair Generation",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_KMS_VAULT_OP",
+      "name": "KMS / Vault Key Operation",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_FORMAT_PRESERVING_ENC",
+      "name": "Format Preserving Encryption (FPE)",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_MASK_SENSITIVE_DATA",
+      "name": "Mask Sensitive Data / PII",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_TOKENIZE_DATA",
+      "name": "Tokenize Data",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "CRYPTO_DETOKENIZE_DATA",
+      "name": "Detokenize Data",
+      "category": "Cryptography & Security",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_INVOKE_FLOW",
+      "name": "Async Invoke Flow",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_AWAIT_TASK",
+      "name": "Await Task / Flow Result",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_PARALLEL_FOR_EACH",
+      "name": "Parallel For Each",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "ALIAS",
+      "target_canonical_id": "FLOW_PARALLEL_FOR_EACH",
+      "notes": "Parallel iteration duplicated between Control Flow and Async Orchestration. Canonical is FLOW_PARALLEL_FOR_EACH."
+    },
+    {
+      "id": "ASYNC_WAIT_ALL_BARRIER",
+      "name": "Wait All (Join Barrier)",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_WAIT_ANY_FIRST",
+      "name": "Wait Any (First Completed)",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_SEMAPHORE_ACQUIRE",
+      "name": "Semaphore Acquire",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_SEMAPHORE_RELEASE",
+      "name": "Semaphore Release",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_MUTEX_LOCK",
+      "name": "Mutex Lock",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_MUTEX_UNLOCK",
+      "name": "Mutex Unlock",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_EVENT_WAIT",
+      "name": "Event Wait / Signal",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_CANCEL_TOKEN",
+      "name": "Cancellation Token Trigger",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_TIMEOUT_GATE",
+      "name": "Timeout Gate",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_CALLBACK_LISTEN",
+      "name": "Callback Listener",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_FAN_OUT_SPLIT",
+      "name": "Fan-Out Parallel Split",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "ASYNC_FAN_IN_AGGREGATOR",
+      "name": "Fan-In Sync Aggregator",
+      "category": "Async & Sync Orchestration",
+      "subcategory": "General",
+      "primary_studio": "Flow",
+      "secondary_studios": [
+        "All Studios"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_CLICK",
+      "name": "Click",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 7,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_DOUBLE_CLICK",
+      "name": "Double Click",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_RIGHT_CLICK",
+      "name": "Right Click (Context Click)",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_HOVER",
+      "name": "Hover / Mouse Move",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 3,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_DRAG_AND_DROP",
+      "name": "Drag and Drop",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_MOUSE_DOWN",
+      "name": "Mouse Down (Press Button)",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_MOUSE_UP",
+      "name": "Mouse Up (Release Button)",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_SCROLL",
+      "name": "Scroll Mouse Wheel",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_GET_CURSOR_POS",
+      "name": "Get Cursor Position",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 3,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_SET_CURSOR_POS",
+      "name": "Set Cursor Position",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 3,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_TYPE_TEXT",
+      "name": "Type Text (Type Into)",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_SEND_HOTKEY",
+      "name": "Send Hotkey",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 1,
+      "props_count": 5,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_KEY_DOWN",
+      "name": "Press Key (Key Down)",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_KEY_UP",
+      "name": "Release Key (Key Up)",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_SEND_SPECIAL_KEYS",
+      "name": "Send Special Keys",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_CLEAR_TEXT",
+      "name": "Clear Text",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 1,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_WAIT_FOR_KEY",
+      "name": "Wait for Key Press",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 2,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_BLOCK_INPUT",
+      "name": "Block User Input",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 2,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "KM_UNBLOCK_INPUT",
+      "name": "Unblock User Input",
+      "category": "Keyboard & Mouse",
+      "subcategory": "General",
+      "primary_studio": "Process Capture",
+      "secondary_studios": [
+        "Flow",
+        "Test"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 0,
+      "outputs_count": 1,
+      "props_count": 1,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    },
+    {
+      "id": "GET_CREDENTIAL",
+      "name": "Get Credential",
+      "category": "Security & Identity",
+      "subcategory": "General",
+      "primary_studio": "Skills",
+      "secondary_studios": [
+        "Flow"
+      ],
+      "execution_kind": "ATOMIC",
+      "owns_scope": false,
+      "regions": [],
+      "inputs_count": 2,
+      "outputs_count": 2,
+      "props_count": 8,
+      "status": "IMPLEMENTED",
+      "recommendation": "RETAIN",
+      "target_canonical_id": null,
+      "notes": "Distinct enterprise capability."
+    }
+  ]
+}

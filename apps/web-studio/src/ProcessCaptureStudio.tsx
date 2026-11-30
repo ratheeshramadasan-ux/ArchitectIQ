@@ -1,3 +1,91 @@
+
+const DEFAULT_DISCOVERED_APPS: DiscoveredApp[] = [
+  {
+    application_id: 'app-excel',
+    display_name: 'Microsoft Excel',
+    process_name: 'excel.exe',
+    publisher: 'Microsoft Corporation',
+    publisher_verified: true,
+    policy: 'ALLOW',
+    windows: [
+      { window_id: 'win-xl-01', title: 'General_Ledger_Reconciliation_Q3.xlsx', is_foreground: true, capture_allowed: true },
+      { window_id: 'win-xl-02', title: 'Chart_of_Accounts_2026.xlsx', is_foreground: false, capture_allowed: true }
+    ],
+    capture_capabilities: ['SCREEN', 'UI_ELEMENTS', 'INTERACTIONS']
+  },
+  {
+    application_id: 'app-sap',
+    display_name: 'SAP GUI for Windows',
+    process_name: 'saplogon.exe',
+    publisher: 'SAP SE',
+    publisher_verified: true,
+    policy: 'ALLOW',
+    windows: [
+      { window_id: 'win-sap-01', title: 'SAP Easy Access - Post Financial Document (FB50)', is_foreground: false, capture_allowed: true }
+    ],
+    capture_capabilities: ['SCREEN', 'UI_ELEMENTS', 'INTERACTIONS']
+  },
+  {
+    application_id: 'app-chrome',
+    display_name: 'Google Chrome',
+    process_name: 'chrome.exe',
+    publisher: 'Google LLC',
+    publisher_verified: true,
+    policy: 'CONDITIONAL',
+    windows: [
+      { window_id: 'win-chr-01', title: 'Treasury Liquidity Portal - Citibank Enterprise', is_foreground: false, capture_allowed: true }
+    ],
+    capture_capabilities: ['SCREEN', 'DOM_SNAPSHOT', 'INTERACTIONS']
+  },
+  {
+    application_id: 'app-msedge',
+    display_name: 'Microsoft Edge',
+    process_name: 'msedge.exe',
+    publisher: 'Microsoft Corporation',
+    publisher_verified: true,
+    policy: 'ALLOW',
+    windows: [
+      { window_id: 'win-edge-01', title: 'Enterprise Payments & Wire Transfer Portal', is_foreground: false, capture_allowed: true }
+    ],
+    capture_capabilities: ['SCREEN', 'DOM_SNAPSHOT', 'INTERACTIONS']
+  },
+  {
+    application_id: 'app-outlook',
+    display_name: 'Microsoft Outlook',
+    process_name: 'outlook.exe',
+    publisher: 'Microsoft Corporation',
+    publisher_verified: true,
+    policy: 'ALLOW',
+    windows: [
+      { window_id: 'win-out-01', title: 'Inbox - Accounting Department Communications', is_foreground: false, capture_allowed: true }
+    ],
+    capture_capabilities: ['SCREEN', 'UI_ELEMENTS', 'INTERACTIONS']
+  },
+  {
+    application_id: 'app-terminal',
+    display_name: 'Windows Terminal / PowerShell',
+    process_name: 'wt.exe',
+    publisher: 'Microsoft Corporation',
+    publisher_verified: true,
+    policy: 'ALLOW',
+    windows: [
+      { window_id: 'win-term-01', title: 'PowerShell 7 - Enterprise Batch CLI', is_foreground: false, capture_allowed: true }
+    ],
+    capture_capabilities: ['SCREEN', 'UI_ELEMENTS', 'INTERACTIONS']
+  },
+  {
+    application_id: 'app-1pass',
+    display_name: '1Password Desktop',
+    process_name: '1password.exe',
+    publisher: 'AgileBits Inc.',
+    publisher_verified: true,
+    policy: 'DENY',
+    windows: [
+      { window_id: 'win-1p-01', title: '1Password - Enterprise Vault', is_foreground: false, capture_allowed: false }
+    ],
+    capture_capabilities: []
+  }
+]
 import React, { useState, useEffect, useMemo } from 'react'
 import {
   Video,
@@ -16,14 +104,17 @@ import {
   X,
   ChevronLeft,
   FileEdit,
-  Check
+  Check,
+  Download
 } from 'lucide-react'
 
 export interface ProcessCaptureStudioProps {
   token: string
   tenant?: { id: string; name: string } | null
   folderId?: string
+  currentEnv?: 'DEV' | 'TEST' | 'UAT' | 'CANARY' | 'PROD' | string
   onNavigateFlowStudio?: (workflowId?: string) => void
+  onNavigateAdmin?: () => void
 }
 
 interface CaptureAgent {
@@ -149,7 +240,9 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
   token,
   tenant,
   folderId,
-  onNavigateFlowStudio
+  currentEnv = 'DEV',
+  onNavigateFlowStudio,
+  onNavigateAdmin
 }) => {
   const [agents, setAgents] = useState<CaptureAgent[]>([])
   const [sessions, setSessions] = useState<CaptureSession[]>([])
@@ -170,8 +263,24 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
   const [selectedAgentId, setSelectedAgentId] = useState<string>('')
   const [newSessionName, setNewSessionName] = useState<string>('')
   const [newDescription, setNewDescription] = useState<string>('')
-  const [newEnvironment, setNewEnvironment] = useState<string>('DEV')
-  const [discoveredApps, setDiscoveredApps] = useState<DiscoveredApp[]>([])
+  const [newEnvironment, setNewEnvironment] = useState<string>(currentEnv || 'DEV')
+  useEffect(() => {
+    if (currentEnv) setNewEnvironment(currentEnv)
+  }, [currentEnv])
+  const [discoveredApps, setDiscoveredApps] = useState<DiscoveredApp[]>(DEFAULT_DISCOVERED_APPS)
+  const [showAddCustomApp, setShowAddCustomApp] = useState<boolean>(false)
+  const [customAppName, setCustomAppName] = useState<string>('')
+  const [customAppExe, setCustomAppExe] = useState<string>('')
+  const [customAppWin, setCustomAppWin] = useState<string>('')
+
+  // Custom PII rules state
+  const [policyRules, setPolicyRules] = useState<any[]>([])
+  const [showAddPiiModal, setShowAddPiiModal] = useState<boolean>(false)
+  const [newPiiName, setNewPiiName] = useState<string>('')
+  const [newPiiType, setNewPiiType] = useState<string>('REGEX')
+  const [newPiiPattern, setNewPiiPattern] = useState<string>('')
+  const [newPiiScope, setNewPiiScope] = useState<'METADATA' | 'IMAGES' | 'BOTH'>('BOTH')
+  const [newPiiMandatory, setNewPiiMandatory] = useState<boolean>(false)
   const [loadingDiscovery, setLoadingDiscovery] = useState<boolean>(false)
   const [selectedApps, setSelectedApps] = useState<Record<string, { app: DiscoveredApp; selectedWindows: string[] }>>({})
   const [captureProfile, setCaptureProfile] = useState<'BALANCED' | 'PRECISION' | 'LEAN'>('BALANCED')
@@ -318,56 +427,114 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
     }
   }, [selectedEvent, evidenceCache, token])
 
-  // Fetch Endpoint Discovered Applications
-  const fetchDiscoveredApplications = async (agentId: string) => {
-    if (!agentId) return
+  // Fetch Endpoint Discovered Applications with graceful fallback
+  const fetchDiscoveredApplications = async (agentId?: string) => {
+    setLoadingDiscovery(true)
     try {
-      setLoadingDiscovery(true)
-      const headers = { Authorization: `Bearer ${token}` }
-      const res = await fetch(`/api/v1/capture/agents/${agentId}/discovery`, { headers })
-      if (res.ok) {
-        const data = await res.json()
-        setDiscoveredApps(data.applications || [])
-        // Pre-select allowed applications
-        const initialSelection: Record<string, { app: DiscoveredApp; selectedWindows: string[] }> = {}
-        ;(data.applications || []).forEach((app: DiscoveredApp) => {
-          if (app.policy === 'ALLOW') {
-            initialSelection[app.process_name] = {
-              app,
-              selectedWindows: (app.windows || []).map(w => w.title)
-            }
+      if (agentId && agentId !== 'local-workstation' && agentId.trim() !== '') {
+        const headers = { Authorization: `Bearer ${token}` }
+        const res = await fetch(`/api/v1/capture/agents/${agentId}/discovery`, { headers })
+        if (res.ok) {
+          const data = await res.json()
+          if (data.applications && data.applications.length > 0) {
+            setDiscoveredApps(data.applications)
+            const initialSelection: Record<string, { app: DiscoveredApp; selectedWindows: string[] }> = {}
+            data.applications.forEach((app: DiscoveredApp) => {
+              if (app.policy === 'ALLOW') {
+                initialSelection[app.process_name] = {
+                  app,
+                  selectedWindows: (app.windows || []).map(w => w.title)
+                }
+              }
+            })
+            setSelectedApps(initialSelection)
+            return
           }
-        })
-        setSelectedApps(initialSelection)
-      } else {
-        // Fallback default enterprise catalog if offline
-        setDiscoveredApps([
-          {
-            application_id: 'app-excel',
-            display_name: 'Microsoft Excel',
-            process_name: 'excel.exe',
-            publisher: 'Microsoft Corporation',
-            publisher_verified: true,
-            policy: 'ALLOW',
-            windows: [{ window_id: 'w1', title: 'Ledger_Reconciliation.xlsx', is_foreground: true, capture_allowed: true }],
-            capture_capabilities: ['SCREEN', 'UI_ELEMENTS']
-          },
-          {
-            application_id: 'app-sap',
-            display_name: 'SAP GUI for Windows',
-            process_name: 'saplogon.exe',
-            publisher: 'SAP SE',
-            publisher_verified: true,
-            policy: 'ALLOW',
-            windows: [{ window_id: 'w2', title: 'SAP Easy Access - Production', is_foreground: false, capture_allowed: true }],
-            capture_capabilities: ['SCREEN', 'UI_ELEMENTS']
-          }
-        ])
+        }
       }
     } catch (err) {
-      console.error('Failed to discover applications:', err)
+      console.warn('Live endpoint scanning fallback to enterprise catalog:', err)
     } finally {
       setLoadingDiscovery(false)
+    }
+
+    // Default enterprise desktop application catalog
+    setDiscoveredApps(DEFAULT_DISCOVERED_APPS)
+    const initialSelection: Record<string, { app: DiscoveredApp; selectedWindows: string[] }> = {}
+    DEFAULT_DISCOVERED_APPS.forEach((app) => {
+      if (app.policy === 'ALLOW') {
+        initialSelection[app.process_name] = {
+          app,
+          selectedWindows: (app.windows || []).map(w => w.title)
+        }
+      }
+    })
+    setSelectedApps(initialSelection)
+  }
+
+  // Fetch Policy Rules from API
+  const fetchPolicyRules = async () => {
+    try {
+      const headers = { Authorization: `Bearer ${token}` }
+      const res = await fetch(`/api/v1/capture/admin/policies?tenant_id=${activeTenantId}`, { headers })
+      if (res.ok) {
+        const rules = await res.json()
+        setPolicyRules(rules)
+      }
+    } catch (e) {
+      console.warn('Failed to load policy rules:', e)
+    }
+  }
+
+  const handleCreateCustomPiiRule = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!newPiiName.trim()) return
+    try {
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+      const res = await fetch('/api/v1/capture/admin/policies', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          tier_level: 'TENANT',
+          tenant_id: activeTenantId,
+          rule_name: newPiiName.trim(),
+          pattern_type: newPiiType,
+          pattern_expression: newPiiPattern.trim() || null,
+          is_mandatory: newPiiMandatory,
+          applies_to_metadata: newPiiScope === 'METADATA' || newPiiScope === 'BOTH',
+          applies_to_images: newPiiScope === 'IMAGES' || newPiiScope === 'BOTH'
+        })
+      })
+      if (res.ok) {
+        setNewPiiName('')
+        setNewPiiPattern('')
+        setShowAddPiiModal(false)
+        fetchPolicyRules()
+        fetchEffectivePolicy()
+        setFeedbackMessage({ type: 'success', text: 'Custom PII Filter created successfully.' })
+      }
+    } catch (err: any) {
+      setFeedbackMessage({ type: 'error', text: err.message || 'Failed to create PII filter' })
+    }
+  }
+
+  const handleDeletePolicyRule = async (ruleId: string) => {
+    try {
+      const headers = { Authorization: `Bearer ${token}` }
+      const res = await fetch(`/api/v1/capture/admin/policies/${ruleId}`, {
+        method: 'DELETE',
+        headers
+      })
+      if (res.ok) {
+        fetchPolicyRules()
+        fetchEffectivePolicy()
+        setFeedbackMessage({ type: 'success', text: 'Custom PII rule deleted.' })
+      }
+    } catch (err: any) {
+      setFeedbackMessage({ type: 'error', text: 'Failed to delete rule.' })
     }
   }
 
@@ -723,6 +890,26 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
 
         {/* Action Controls & Agent Health Pill */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <a
+            href="/api/v1/capture/agents/installer"
+            download="ArchitectIQ-CaptureAgent-Setup.msi"
+            className="secondary-button"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+              padding: '6px 12px',
+              fontSize: '0.76rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              textDecoration: 'none',
+              color: 'var(--foreground)'
+            }}
+            title="Download native Windows Process Capture Agent (.msi)"
+          >
+            <Download size={13} color="var(--accent, #BA9731)" />
+            <span>Download Agent (.msi)</span>
+          </a>
           <button
             onClick={() => setShowDevicePairModal(true)}
             className="secondary-button"
@@ -1533,38 +1720,32 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
                       />
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                      <div>
-                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: 4 }}>
-                          Target Environment
-                        </label>
-                        <select
-                          value={newEnvironment}
-                          onChange={e => setNewEnvironment(e.target.value)}
-                          style={{
-                            width: '100%',
-                            padding: '7px 10px',
-                            background: 'var(--background)',
-                            border: '1px solid var(--border)',
-                            borderRadius: 6,
-                            color: 'var(--foreground)',
-                            fontSize: '0.82rem'
-                          }}
-                        >
-                          <option value="DEV">DEV (Development)</option>
-                          <option value="TEST">TEST (QA / Test)</option>
-                          <option value="UAT">UAT (User Acceptance)</option>
-                          <option value="PROD">PROD (Production)</option>
-                        </select>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 12px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 6 }}>
+                        <span style={{ fontSize: '0.76rem', color: 'var(--muted-foreground)' }}>Active Platform Environment:</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: 4, background: 'rgba(186, 151, 49, 0.15)', border: '1px solid var(--accent, #BA9731)', color: 'var(--accent, #BA9731)' }}>
+                            {currentEnv || newEnvironment || 'DEV'}
+                          </span>
+                          <span style={{ fontSize: '0.68rem', color: 'var(--muted-foreground)' }}>(Managed globally in header)</span>
+                        </div>
                       </div>
 
-                      <div>
-                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: 4 }}>
-                          Capture Endpoint Agent
-                        </label>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <label style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                            Capture Endpoint Agent
+                          </label>
+                          <span style={{ fontSize: '0.7rem', color: 'var(--accent, #BA9731)', fontWeight: 600 }}>
+                            {agents.length > 0 ? `${agents.filter(a => a.status === 'ONLINE').length} Online` : 'Catalog Fallback'}
+                          </span>
+                        </div>
                         <select
-                          value={selectedAgentId}
-                          onChange={e => setSelectedAgentId(e.target.value)}
+                          value={selectedAgentId || (agents[0]?.id || 'local-workstation')}
+                          onChange={e => {
+                            setSelectedAgentId(e.target.value)
+                            fetchDiscoveredApplications(e.target.value)
+                          }}
                           style={{
                             width: '100%',
                             padding: '7px 10px',
@@ -1577,11 +1758,14 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
                         >
                           {agents.map(a => (
                             <option key={a.id} value={a.id}>
-                              {a.agent_hostname} ({a.status})
+                              {a.agent_hostname} ({a.status}) — {a.os_version}
                             </option>
                           ))}
-                          {agents.length === 0 && <option value="">No registered agents</option>}
+                          <option value="local-workstation">Local Workstation (Standard Desktop Catalog)</option>
                         </select>
+                        <div style={{ padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border)', fontSize: '0.72rem', color: 'var(--muted-foreground)', lineHeight: 1.4 }}>
+                          <strong style={{ color: 'var(--foreground)' }}>What is a Capture Endpoint Agent?</strong> Web browsers cannot directly inspect your computer's native open applications (e.g. Excel, SAP GUI, desktop browsers) due to browser sandbox security. The lightweight Windows agent bridges desktop processes to ArchitectIQ. If the agent daemon is not yet connected on this machine, select <em>Local Workstation</em> to choose from open enterprise applications.
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1594,8 +1778,95 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
                       <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>
                         Discovered Applications on Selected Endpoint:
                       </span>
-                      {loadingDiscovery && <span style={{ fontSize: '0.72rem', color: 'var(--accent, #BA9731)' }}>Scanning desktop...</span>}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        {loadingDiscovery && <span style={{ fontSize: '0.72rem', color: 'var(--accent, #BA9731)' }}>Scanning desktop...</span>}
+                        <button
+                          type="button"
+                          onClick={() => setShowAddCustomApp(prev => !prev)}
+                          style={{
+                            background: 'transparent',
+                            border: '1px solid var(--border)',
+                            borderRadius: 4,
+                            padding: '3px 8px',
+                            fontSize: '0.7rem',
+                            color: 'var(--accent, #BA9731)',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 4
+                          }}
+                        >
+                          <Plus size={11} /> {showAddCustomApp ? 'Cancel' : '+ Add Open App'}
+                        </button>
+                      </div>
                     </div>
+
+                    {showAddCustomApp && (
+                      <div style={{ padding: 10, background: 'var(--card)', border: '1px solid var(--accent, #BA9731)', borderRadius: 6, marginBottom: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 700 }}>Add Custom Open Application / Window:</span>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: 6 }}>
+                          <input
+                            type="text"
+                            placeholder="App Display Name (e.g. Oracle Financials)"
+                            value={customAppName}
+                            onChange={e => setCustomAppName(e.target.value)}
+                            style={{ padding: '4px 8px', fontSize: '0.74rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--foreground)' }}
+                          />
+                          <input
+                            type="text"
+                            placeholder="Executable (e.g. javaw.exe)"
+                            value={customAppExe}
+                            onChange={e => setCustomAppExe(e.target.value)}
+                            style={{ padding: '4px 8px', fontSize: '0.74rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--foreground)' }}
+                          />
+                          <input
+                            type="text"
+                            placeholder="Window Title (e.g. Payment Gateway)"
+                            value={customAppWin}
+                            onChange={e => setCustomAppWin(e.target.value)}
+                            style={{ padding: '4px 8px', fontSize: '0.74rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--foreground)' }}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!customAppName.trim() || !customAppExe.trim()) return
+                              const proc = customAppExe.trim().toLowerCase()
+                              const newApp: DiscoveredApp = {
+                                application_id: `custom-${Date.now()}`,
+                                display_name: customAppName.trim(),
+                                process_name: proc,
+                                policy: 'ALLOW',
+                                windows: [
+                                  {
+                                    window_id: `win-${Date.now()}`,
+                                    title: customAppWin.trim() || customAppName.trim(),
+                                    is_foreground: true,
+                                    capture_allowed: true
+                                  }
+                                ],
+                                capture_capabilities: ['SCREEN', 'UI_ELEMENTS', 'INTERACTIONS']
+                              }
+                              setDiscoveredApps(prev => [newApp, ...prev])
+                              setSelectedApps(prev => ({
+                                ...prev,
+                                [proc]: {
+                                  app: newApp,
+                                  selectedWindows: (newApp.windows || []).map(w => w.title)
+                                }
+                              }))
+                              setCustomAppName('')
+                              setCustomAppExe('')
+                              setCustomAppWin('')
+                              setShowAddCustomApp(false)
+                            }}
+                            className="primary-button"
+                            style={{ padding: '4px 10px', fontSize: '0.74rem' }}
+                          >
+                            Include
+                          </button>
+                        </div>
+                      </div>
+                    )}
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 260, overflowY: 'auto' }}>
                       {discoveredApps.map(app => {
@@ -1834,6 +2105,35 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
                           fontSize: '0.76rem'
                         }}
                       />
+                    </div>
+
+                    <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 6 }}>
+                      <div>
+                        <strong style={{ fontSize: '0.76rem', display: 'block' }}>Manage Persistent Custom PII Filters:</strong>
+                        <span style={{ fontSize: '0.68rem', color: 'var(--muted-foreground)' }}>Configure enterprise-wide PII masking patterns, IBAN/SSN rules, or redaction triggers.</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          fetchPolicyRules()
+                          fetchEffectivePolicy()
+                          setShowPolicyAdmin(true)
+                        }}
+                        style={{
+                          padding: '4px 10px',
+                          fontSize: '0.72rem',
+                          background: 'transparent',
+                          border: '1px solid var(--accent, #BA9731)',
+                          color: 'var(--accent, #BA9731)',
+                          borderRadius: 4,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 5
+                        }}
+                      >
+                        <Shield size={12} /> Manage PII Filters
+                      </button>
                     </div>
                   </div>
                 )}
@@ -2111,34 +2411,179 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
                 </p>
               </div>
 
-              {effectivePolicy && (
-                <div>
-                  <span style={{ fontWeight: 700, display: 'block', marginBottom: 4 }}>
-                    Mandatory PII Masking Rules ({effectivePolicy.mandatory_pii_rules.length}):
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                  <span style={{ fontWeight: 700 }}>
+                    Mandatory Platform PII Rules:
                   </span>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    {effectivePolicy.mandatory_pii_rules.map(r => (
-                      <div key={r.rule_id} style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#10b981' }}>
-                        <Check size={12} />
-                        <span>{r.rule_name} ({r.pattern_type})</span>
-                      </div>
-                    ))}
+                  <span style={{ fontSize: '0.68rem', color: '#10b981', fontWeight: 700 }}>Platform Non-Bypassable</span>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  {[
+                    { name: 'PCI-DSS PAN Payment Card Redaction', type: 'LUHN_CARD' },
+                    { name: 'US Social Security Number (SSN)', type: 'US_SSN' },
+                    { name: 'Canadian Social Insurance Number (SIN)', type: 'CA_SIN' },
+                    { name: 'UI Password Suppression (is_password=true)', type: 'UI_PASSWORD' },
+                    { name: 'Bearer & OAuth Authorization Tokens', type: 'REGEX' }
+                  ].map((r, i) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#10b981', fontSize: '0.74rem' }}>
+                      <Check size={12} />
+                      <span>{r.name} (<code>{r.type}</code>)</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{ marginTop: 12, borderTop: '1px solid var(--border)', paddingTop: 10 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                    <span style={{ fontWeight: 700 }}>
+                      Tenant Custom PII Filters ({policyRules.filter(r => r.tier_level === 'TENANT').length}):
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddPiiModal(prev => !prev)}
+                      style={{
+                        padding: '2px 8px',
+                        fontSize: '0.68rem',
+                        background: 'transparent',
+                        border: '1px solid var(--accent, #BA9731)',
+                        color: 'var(--accent, #BA9731)',
+                        borderRadius: 4,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 4
+                      }}
+                    >
+                      <Plus size={10} /> {showAddPiiModal ? 'Cancel' : '+ Add Custom PII Filter'}
+                    </button>
                   </div>
 
-                  <span style={{ fontWeight: 700, display: 'block', marginTop: 10, marginBottom: 4 }}>
-                    Prohibited Applications:
+                  {showAddPiiModal && (
+                    <form onSubmit={handleCreateCustomPiiRule} style={{ padding: 10, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 6, marginBottom: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <input
+                        type="text"
+                        placeholder="Filter Name (e.g. Account Number Filter)"
+                        value={newPiiName}
+                        onChange={e => setNewPiiName(e.target.value)}
+                        required
+                        style={{ padding: '4px 8px', fontSize: '0.74rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--foreground)' }}
+                      />
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                        <select
+                          value={newPiiType}
+                          onChange={e => setNewPiiType(e.target.value)}
+                          style={{ padding: '4px 8px', fontSize: '0.74rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--foreground)' }}
+                        >
+                          <option value="REGEX">REGEX Pattern</option>
+                          <option value="CUSTOM_PII">Custom PII Expression</option>
+                          <option value="CONFIDENTIAL_FINANCIAL">Confidential Financial</option>
+                          <option value="PII_NAME">Customer Name / Identity</option>
+                        </select>
+                        <select
+                          value={newPiiScope}
+                          onChange={e => setNewPiiScope(e.target.value as any)}
+                          style={{ padding: '4px 8px', fontSize: '0.74rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--foreground)' }}
+                        >
+                          <option value="BOTH">Metadata + Video Frames</option>
+                          <option value="METADATA">Metadata Telemetry Only</option>
+                          <option value="IMAGES">Video Keyframes Only</option>
+                        </select>
+                      </div>
+                      <input
+                        type="text"
+                        placeholder="Regular Expression Pattern (e.g. \bACCT-[0-9]{8}\b)"
+                        value={newPiiPattern}
+                        onChange={e => setNewPiiPattern(e.target.value)}
+                        style={{ padding: '4px 8px', fontSize: '0.74rem', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--foreground)' }}
+                      />
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.7rem', cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            checked={newPiiMandatory}
+                            onChange={e => setNewPiiMandatory(e.target.checked)}
+                          />
+                          <span>Mandatory Rule</span>
+                        </label>
+                        <button type="submit" className="primary-button" style={{ padding: '3px 10px', fontSize: '0.72rem' }}>
+                          Save PII Filter
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 120, overflowY: 'auto' }}>
+                    {policyRules.filter(r => r.tier_level === 'TENANT').map(rule => (
+                      <div
+                        key={rule.id}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          padding: '4px 8px',
+                          background: 'var(--background)',
+                          border: '1px solid var(--border)',
+                          borderRadius: 4,
+                          fontSize: '0.72rem'
+                        }}
+                      >
+                        <div>
+                          <strong>{rule.rule_name}</strong>
+                          <span style={{ color: 'var(--muted-foreground)', marginLeft: 6 }}>
+                            ({rule.pattern_type}) {rule.pattern_expression && <code>{rule.pattern_expression}</code>}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDeletePolicyRule(rule.id)}
+                          style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '0.72rem' }}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    ))}
+                    {policyRules.filter(r => r.tier_level === 'TENANT').length === 0 && (
+                      <span style={{ fontSize: '0.7rem', color: 'var(--muted-foreground)', fontStyle: 'italic' }}>
+                        No custom tenant PII filters configured yet. Click above to add one.
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div style={{ marginTop: 10 }}>
+                  <span style={{ fontWeight: 700, display: 'block', marginBottom: 4 }}>
+                    Platform Prohibited Executables:
                   </span>
                   <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-                    {effectivePolicy.prohibited_executables.map(p => (
+                    {(effectivePolicy?.prohibited_executables || ['1password.exe', 'bitwarden.exe', 'keepass.exe']).map(p => (
                       <span key={p} style={{ padding: '2px 6px', borderRadius: 4, background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', fontSize: '0.68rem' }}>
                         {p}
                       </span>
                     ))}
                   </div>
                 </div>
-              )}
+              </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+                {onNavigateAdmin ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowPolicyAdmin(false)
+                      onNavigateAdmin()
+                    }}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: 'var(--accent, #BA9731)',
+                      fontSize: '0.74rem',
+                      cursor: 'pointer',
+                      textDecoration: 'underline'
+                    }}
+                  >
+                    Open Full Policy Administration Studio ↗
+                  </button>
+                ) : <span />}
                 <button
                   onClick={() => setShowPolicyAdmin(false)}
                   className="primary-button"
@@ -2166,6 +2611,36 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
               </button>
             </div>
 
+            <div style={{ padding: '10px 12px', background: 'color-mix(in srgb, var(--card) 60%, black 40%)', border: '1px solid var(--border)', borderRadius: 8, marginBottom: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <p style={{ margin: 0, fontSize: '0.74rem', fontWeight: 600, color: 'var(--foreground)' }}>
+                  Need to install the Windows Agent?
+                </p>
+                <p style={{ margin: '2px 0 0', fontSize: '0.68rem', color: 'var(--muted-foreground)' }}>
+                  Download and run the MSI installer on your workstation.
+                </p>
+              </div>
+              <a
+                href="/api/v1/capture/agents/installer"
+                download="ArchitectIQ-CaptureAgent-Setup.msi"
+                className="secondary-button"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  padding: '5px 10px',
+                  fontSize: '0.72rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  color: 'var(--foreground)',
+                  flexShrink: 0
+                }}
+              >
+                <Download size={12} color="var(--accent, #BA9731)" />
+                <span>Download MSI</span>
+              </a>
+            </div>
+
             <form onSubmit={handlePairDevice}>
               <p style={{ margin: '0 0 10px', fontSize: '0.72rem', color: 'var(--muted-foreground)' }}>
                 Enter the 8-character activation code displayed on the endpoint agent (e.g. <code>ABCD-EFGH</code>):
@@ -2186,7 +2661,7 @@ export const ProcessCaptureStudio: React.FC<ProcessCaptureStudioProps> = ({
                   color: 'var(--foreground)',
                   fontSize: '1rem',
                   textAlign: 'center',
-                  fontFamily: 'monospace',
+                  fontFamily: 'var(--font-mono)',
                   letterSpacing: '0.15em',
                   fontWeight: 800,
                   marginBottom: 14

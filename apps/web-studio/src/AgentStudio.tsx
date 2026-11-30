@@ -345,8 +345,8 @@ export default function AgentStudio({
                     onClick={() => setActiveTab(tab)}
                     style={{
                       border: 'none',
-                      background: activeTab === tab ? 'rgba(255,255,255,0.1)' : 'transparent',
-                      color: activeTab === tab ? '#f8fafc' : '#94a3b8',
+                      background: activeTab === tab ? 'var(--interactive-active)' : 'transparent',
+                      color: activeTab === tab ? 'var(--text-primary)' : 'var(--text-secondary)',
                       padding: '3px 9px',
                       borderRadius: 6,
                       fontSize: 12,
@@ -372,10 +372,10 @@ export default function AgentStudio({
               aria-label="Target Project"
               value={selectedProjectId || ''}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', padding: '6px 12px', borderRadius: 8, fontSize: 12 }}
+              style={{ background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', padding: '6px 12px', borderRadius: 8, fontSize: 12 }}
             >
               {projects.map((p) => (
-                <option key={p.id} value={p.id} style={{ background: '#0f172a' }}>
+                <option key={p.id} value={p.id} style={{ background: 'var(--surface-elevated)' }}>
                   {p.name}
                 </option>
               ))}
@@ -420,13 +420,13 @@ export default function AgentStudio({
         {/* Sidebar: Agents List */}
         <aside className="glass" style={{ padding: 14, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-            <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+            <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
               Registered AI Agents ({agents.length})
             </h3>
           </div>
 
           {agents.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px 10px', color: '#64748b', fontSize: 12 }}>
+            <div style={{ textAlign: 'center', padding: '30px 10px', color: 'var(--text-muted)', fontSize: 12 }}>
               No AI agents configured in this project. Click <strong>New AI Agent</strong> above.
             </div>
           ) : (
@@ -445,11 +445,11 @@ export default function AgentStudio({
                     gap: 6,
                     padding: 12,
                     borderRadius: 10,
-                    border: isSelected ? '1px solid #3b82f6' : '1px solid rgba(255,255,255,0.06)',
-                    background: isSelected ? 'rgba(59, 130, 246, 0.12)' : 'rgba(255,255,255,0.02)',
+                    border: isSelected ? '1px solid #3b82f6' : '1px solid var(--border-main)',
+                    background: isSelected ? 'rgba(59, 130, 246, 0.12)' : 'var(--bg-element)',
                     textAlign: 'left',
                     cursor: 'pointer',
-                    color: '#f8fafc',
+                    color: 'var(--text-primary)',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -467,10 +467,10 @@ export default function AgentStudio({
                       {agent.model_provider.toUpperCase()}
                     </span>
                   </div>
-                  <div style={{ fontSize: 11, color: '#94a3b8', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <Cpu size={12} /> {agent.model_name}
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: '#64748b', marginTop: 2 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
                     <span>Budget: ${agent.budget_limit_usd.toFixed(2)}</span>
                     <span style={{ color: agent.total_spend_usd > agent.budget_limit_usd ? '#f87171' : '#a3e635' }}>
                       Spend: ${agent.total_spend_usd.toFixed(4)}
@@ -487,10 +487,10 @@ export default function AgentStudio({
           {selectedAgent ? (
             <>
               {/* Agent Header Card */}
-              <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+              <div style={{ borderBottom: '1px solid var(--border-main)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                 <div>
                   <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>{selectedAgent.name}</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4, fontSize: 12, color: '#94a3b8' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4, fontSize: 12, color: 'var(--text-secondary)' }}>
                     <span>Model: <strong>{selectedAgent.model_provider}:{selectedAgent.model_name}</strong></span>
                     <span>·</span>
                     <span>Temperature: {selectedAgent.temperature}</span>
@@ -501,7 +501,7 @@ export default function AgentStudio({
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: 11, color: '#94a3b8' }}>Budget Utilization</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Budget Utilization</div>
                     <div style={{ fontSize: 14, fontWeight: 700, color: '#4ade80' }}>
                       ${selectedAgent.total_spend_usd.toFixed(4)} / ${selectedAgent.budget_limit_usd.toFixed(2)}
                     </div>
@@ -513,20 +513,20 @@ export default function AgentStudio({
               {activeTab === 'Registry' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div>
-                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>System Prompt Directive</h4>
-                    <pre style={{ margin: 0, padding: 12, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: '#cbd5e1', whiteSpace: 'pre-wrap' }}>
+                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>System Prompt Directive</h4>
+                    <pre style={{ margin: 0, padding: 12, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: 'var(--text-primary)', whiteSpace: 'pre-wrap' }}>
                       {selectedAgent.system_prompt}
                     </pre>
                   </div>
 
                   <div>
-                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>Enabled Tool Registry</h4>
+                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>Enabled Tool Registry</h4>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                       {selectedAgent.tools_config.length === 0 ? (
-                        <span style={{ fontSize: 12, color: '#64748b' }}>No external tools bound. Agent operates in pure synthesis mode.</span>
+                        <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>No external tools bound. Agent operates in pure synthesis mode.</span>
                       ) : (
                         selectedAgent.tools_config.map((t, idx) => (
-                          <span key={idx} style={{ padding: '4px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', fontSize: 11, color: '#93c5fd' }}>
+                          <span key={idx} style={{ padding: '4px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', fontSize: 11, color: '#93c5fd' }}>
                             {t.tool_name}
                           </span>
                         ))
@@ -541,7 +541,7 @@ export default function AgentStudio({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                      <label htmlFor="playground-prompt-input" style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8' }}>Test Input Prompt</label>
+                      <label htmlFor="playground-prompt-input" style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)' }}>Test Input Prompt</label>
                       <button
                         type="button"
                         className="primary-button"
@@ -557,7 +557,7 @@ export default function AgentStudio({
                       value={promptInput}
                       onChange={(e) => setPromptInput(e.target.value)}
                       rows={3}
-                      style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 13, resize: 'vertical' }}
+                      style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 13, resize: 'vertical' }}
                     />
                   </div>
 
@@ -565,7 +565,7 @@ export default function AgentStudio({
                   {playgroundOutput && (
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                        <span style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8' }}>Inference Output</span>
+                        <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)' }}>Inference Output</span>
                         {lastInvocationMetrics && (
                           <div style={{ display: 'flex', gap: 12, fontSize: 11, color: '#4ade80' }}>
                             <span>Latency: {lastInvocationMetrics.latency}ms</span>
@@ -574,7 +574,7 @@ export default function AgentStudio({
                           </div>
                         )}
                       </div>
-                      <pre style={{ margin: 0, padding: 14, borderRadius: 8, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)', fontSize: 12, color: '#f8fafc', whiteSpace: 'pre-wrap', maxHeight: 280, overflowY: 'auto' }}>
+                      <pre style={{ margin: 0, padding: 14, borderRadius: 8, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', fontSize: 12, color: 'var(--text-primary)', whiteSpace: 'pre-wrap', maxHeight: 280, overflowY: 'auto' }}>
                         {playgroundOutput}
                       </pre>
                     </div>
@@ -586,20 +586,20 @@ export default function AgentStudio({
               {activeTab === 'Metering' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-                    <div style={{ padding: 12, borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                      <small style={{ color: '#94a3b8', fontSize: 11 }}>Total Invocations</small>
+                    <div style={{ padding: 12, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                      <small style={{ color: 'var(--text-secondary)', fontSize: 11 }}>Total Invocations</small>
                       <div style={{ fontSize: 20, fontWeight: 700, color: '#60a5fa', marginTop: 4 }}>
                         {selectedAgent.total_invocations}
                       </div>
                     </div>
-                    <div style={{ padding: 12, borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                      <small style={{ color: '#94a3b8', fontSize: 11 }}>Total Cumulative Spend</small>
+                    <div style={{ padding: 12, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                      <small style={{ color: 'var(--text-secondary)', fontSize: 11 }}>Total Cumulative Spend</small>
                       <div style={{ fontSize: 20, fontWeight: 700, color: '#4ade80', marginTop: 4 }}>
                         ${selectedAgent.total_spend_usd.toFixed(4)}
                       </div>
                     </div>
-                    <div style={{ padding: 12, borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                      <small style={{ color: '#94a3b8', fontSize: 11 }}>Configured Budget Limit</small>
+                    <div style={{ padding: 12, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                      <small style={{ color: 'var(--text-secondary)', fontSize: 11 }}>Configured Budget Limit</small>
                       <div style={{ fontSize: 20, fontWeight: 700, color: '#facc15', marginTop: 4 }}>
                         ${selectedAgent.budget_limit_usd.toFixed(2)}
                       </div>
@@ -608,14 +608,14 @@ export default function AgentStudio({
 
                   {/* Audit Log Table */}
                   <div>
-                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 8px 0' }}>Recent Invocations Audit Trail</h4>
+                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 8px 0' }}>Recent Invocations Audit Trail</h4>
                     {invocations.length === 0 ? (
-                      <div style={{ color: '#64748b', fontSize: 12 }}>No invocations recorded yet.</div>
+                      <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>No invocations recorded yet.</div>
                     ) : (
                       <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
                           <thead>
-                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', textAlign: 'left', color: '#94a3b8' }}>
+                            <tr style={{ borderBottom: '1px solid var(--border-main)', textAlign: 'left', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '6px 8px' }}>Status</th>
                               <th style={{ padding: '6px 8px' }}>Model</th>
                               <th style={{ padding: '6px 8px' }}>Prompt Preview</th>
@@ -627,20 +627,20 @@ export default function AgentStudio({
                           </thead>
                           <tbody>
                             {invocations.map((inv) => (
-                              <tr key={inv.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                              <tr key={inv.id} style={{ borderBottom: '1px solid var(--border-main)' }}>
                                 <td style={{ padding: '6px 8px' }}>
                                   <span style={{ color: inv.status === 'SUCCESS' ? '#4ade80' : '#f87171', fontWeight: 600 }}>
                                     {inv.status}
                                   </span>
                                 </td>
-                                <td style={{ padding: '6px 8px', color: '#cbd5e1' }}>{inv.model_used}</td>
-                                <td style={{ padding: '6px 8px', color: '#94a3b8', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                <td style={{ padding: '6px 8px', color: 'var(--text-primary)' }}>{inv.model_used}</td>
+                                <td style={{ padding: '6px 8px', color: 'var(--text-secondary)', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                   {inv.input_prompt}
                                 </td>
-                                <td style={{ padding: '6px 8px', color: '#cbd5e1' }}>{inv.total_tokens}</td>
+                                <td style={{ padding: '6px 8px', color: 'var(--text-primary)' }}>{inv.total_tokens}</td>
                                 <td style={{ padding: '6px 8px', color: '#4ade80' }}>${inv.estimated_cost_usd.toFixed(6)}</td>
-                                <td style={{ padding: '6px 8px', color: '#cbd5e1' }}>{inv.duration_ms}ms</td>
-                                <td style={{ padding: '6px 8px', color: '#64748b' }}>{new Date(inv.created_at).toLocaleTimeString()}</td>
+                                <td style={{ padding: '6px 8px', color: 'var(--text-primary)' }}>{inv.duration_ms}ms</td>
+                                <td style={{ padding: '6px 8px', color: 'var(--text-muted)' }}>{new Date(inv.created_at).toLocaleTimeString()}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -655,7 +655,7 @@ export default function AgentStudio({
               {activeTab === 'Evaluations' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ fontSize: 13, color: '#94a3b8' }}>
+                    <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                       Automated accuracy benchmarks evaluate test inputs and assertions against agent responses.
                     </div>
                     <button
@@ -671,16 +671,16 @@ export default function AgentStudio({
 
                   {/* Benchmark runs */}
                   {evaluations.length === 0 ? (
-                    <div style={{ padding: 20, textAlign: 'center', color: '#64748b', fontSize: 12 }}>
+                    <div style={{ padding: 20, textAlign: 'center', color: 'var(--text-muted)', fontSize: 12 }}>
                       No evaluation runs recorded. Click <strong>Run Evaluation Benchmark</strong> to test competency.
                     </div>
                   ) : (
                     evaluations.map((ev) => (
-                      <div key={ev.id} style={{ padding: 14, borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                      <div key={ev.id} style={{ padding: 14, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
                           <div>
                             <strong style={{ fontSize: 14 }}>{ev.eval_name}</strong>
-                            <div style={{ fontSize: 11, color: '#64748b' }}>{new Date(ev.created_at).toLocaleString()}</div>
+                            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{new Date(ev.created_at).toLocaleString()}</div>
                           </div>
                           <span style={{ fontSize: 16, fontWeight: 700, color: ev.pass_rate >= 80 ? '#4ade80' : '#f87171' }}>
                             {ev.pass_rate}% Pass Rate
@@ -693,9 +693,9 @@ export default function AgentStudio({
                             <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.2)', fontSize: 11 }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                 {c.passed ? <CheckCircle2 size={13} color="#4ade80" /> : <XCircle size={13} color="#f87171" />}
-                                <strong style={{ color: '#cbd5e1' }}>{c.case_name}</strong>
+                                <strong style={{ color: 'var(--text-primary)' }}>{c.case_name}</strong>
                               </div>
-                              <div style={{ color: '#94a3b8' }}>
+                              <div style={{ color: 'var(--text-secondary)' }}>
                                 Latency: {c.duration_ms}ms · Result: <span style={{ color: c.passed ? '#4ade80' : '#f87171' }}>{c.reason}</span>
                               </div>
                             </div>
@@ -708,7 +708,7 @@ export default function AgentStudio({
               )}
             </>
           ) : (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
               Select an agent from the sidebar or create a new one to begin.
             </div>
           )}
@@ -723,31 +723,31 @@ export default function AgentStudio({
 
             <form onSubmit={handleCreateAgent} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
-                <label htmlFor="agent-name-input" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Agent Name</label>
+                <label htmlFor="agent-name-input" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Agent Name</label>
                 <input
                   id="agent-name-input"
                   required
                   value={newAgentName}
                   onChange={(e) => setNewAgentName(e.target.value)}
                   placeholder="e.g. Code Review Assistant"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
               <div>
-                <label htmlFor="agent-slug-input" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Agent Slug</label>
+                <label htmlFor="agent-slug-input" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Agent Slug</label>
                 <input
                   id="agent-slug-input"
                   value={newAgentSlug}
                   onChange={(e) => setNewAgentSlug(e.target.value)}
                   placeholder="e.g. code-review-assistant"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 <div>
-                  <label htmlFor="agent-provider-select" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Provider</label>
+                  <label htmlFor="agent-provider-select" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Provider</label>
                   <select
                     id="agent-provider-select"
                     value={newAgentProvider}
@@ -758,7 +758,7 @@ export default function AgentStudio({
                       if (e.target.value === 'anthropic') setNewAgentModel('claude-3-5-sonnet-20241022')
                       if (e.target.value === 'vertex') setNewAgentModel('gemini-1.5-pro')
                     }}
-                    style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                    style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--surface-elevated)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                   >
                     <option value="ollama">Ollama (Local / Modelfile)</option>
                     <option value="openai">OpenAI / Azure</option>
@@ -767,38 +767,38 @@ export default function AgentStudio({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="agent-model-input" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Model Name</label>
+                  <label htmlFor="agent-model-input" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Model Name</label>
                   <input
                     id="agent-model-input"
                     required
                     value={newAgentModel}
                     onChange={(e) => setNewAgentModel(e.target.value)}
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="agent-system-prompt" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>System Prompt Directive</label>
+                <label htmlFor="agent-system-prompt" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>System Prompt Directive</label>
                 <textarea
                   id="agent-system-prompt"
                   required
                   rows={3}
                   value={newAgentPrompt}
                   onChange={(e) => setNewAgentPrompt(e.target.value)}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
               <div>
-                <label htmlFor="agent-budget-input" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Budget Limit ($USD)</label>
+                <label htmlFor="agent-budget-input" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Budget Limit ($USD)</label>
                 <input
                   id="agent-budget-input"
                   type="number"
                   step="5"
                   value={newAgentBudget}
                   onChange={(e) => setNewAgentBudget(Number(e.target.value))}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 

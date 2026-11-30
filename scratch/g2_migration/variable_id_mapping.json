@@ -1,0 +1,114 @@
+{
+  "inventory": [
+    {
+      "workflow_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "version": 1,
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "legacy_id": "var-strMessageOutput",
+      "name": "strMessageOutput",
+      "item_kind": "VARIABLE",
+      "data_type": "string",
+      "default_expression": "OK",
+      "is_secret": false,
+      "description": "Variable for Message Box (output_variable)"
+    },
+    {
+      "workflow_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "version": 1,
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "legacy_id": "var-1795401279520",
+      "name": "val1",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "default_expression": "200",
+      "is_secret": false,
+      "description": ""
+    },
+    {
+      "workflow_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "version": 1,
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "legacy_id": "var-1795401291728",
+      "name": "val2",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "default_expression": "300",
+      "is_secret": false,
+      "description": ""
+    },
+    {
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551",
+      "version": 4,
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "legacy_id": "var-claim_amount_usd",
+      "name": "claim_amount_usd",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "default_expression": "1850.0",
+      "is_secret": false,
+      "description": "Claim amount in USD"
+    },
+    {
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551",
+      "version": 4,
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "legacy_id": "var-patient_member_id",
+      "name": "patient_member_id",
+      "item_kind": "VARIABLE",
+      "data_type": "string",
+      "default_expression": "MBR-908124",
+      "is_secret": false,
+      "description": "Patient member identifier"
+    },
+    {
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551",
+      "version": 4,
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "legacy_id": "var-vault_signing_key",
+      "name": "vault_signing_key",
+      "item_kind": "VARIABLE",
+      "data_type": "secret",
+      "default_expression": "key-vault-confidential",
+      "is_secret": true,
+      "description": "Vault signing key reference"
+    }
+  ],
+  "id_map": {
+    "var-strMessageOutput": {
+      "name": "strMessageOutput",
+      "workflow_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe"
+    },
+    "var-1795401279520": {
+      "name": "val1",
+      "workflow_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe"
+    },
+    "var-1795401291728": {
+      "name": "val2",
+      "workflow_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe"
+    },
+    "var-claim_amount_usd": {
+      "name": "claim_amount_usd",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551"
+    },
+    "var-patient_member_id": {
+      "name": "patient_member_id",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551"
+    },
+    "var-vault_signing_key": {
+      "name": "vault_signing_key",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551"
+    }
+  }
+}

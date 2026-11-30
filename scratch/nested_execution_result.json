@@ -1,0 +1,129 @@
+{
+  "run_id": "temporal-wf-6ad40e121d99",
+  "studio_id": "flow",
+  "artifact_id": "ff766654-81bb-4149-ade8-ef603fe92482",
+  "status": "COMPLETED",
+  "runtime": "Temporal Orchestration Engine",
+  "start_time": "2026-11-23T19:55:42.074348+00:00",
+  "end_time": "2026-11-23T19:55:42.082263+00:00",
+  "duration_ms": 220,
+  "steps": [
+    {
+      "stepId": "node-g11-start",
+      "name": "Start Trigger",
+      "durationMs": 35,
+      "status": "COMPLETED",
+      "startTime": "2026-11-23T19:55:42.074348+00:00",
+      "endTime": "2026-11-23T19:55:42.109348+00:00",
+      "started_at": "2026-11-23T19:55:42.074348+00:00",
+      "completed_at": "2026-11-23T19:55:42.109348+00:00",
+      "executedAt": "2026-11-23T19:55:42.074348+00:00",
+      "offsetMs": 0
+    },
+    {
+      "stepId": "node-subflow-call",
+      "name": "Execute Ingestion Subflow",
+      "durationMs": 85,
+      "status": "COMPLETED",
+      "startTime": "2026-11-23T19:55:42.109348+00:00",
+      "endTime": "2026-11-23T19:55:42.194348+00:00",
+      "started_at": "2026-11-23T19:55:42.109348+00:00",
+      "completed_at": "2026-11-23T19:55:42.194348+00:00",
+      "executedAt": "2026-11-23T19:55:42.109348+00:00",
+      "offsetMs": 35,
+      "child_run_id": "child-run-6986b236",
+      "child_studio_id": "flow",
+      "module_reference": "subflow-ingest-8821"
+    },
+    {
+      "stepId": "node-g11-audit",
+      "name": "Audit Log",
+      "durationMs": 50,
+      "status": "COMPLETED",
+      "startTime": "2026-11-23T19:55:42.194348+00:00",
+      "endTime": "2026-11-23T19:55:42.244348+00:00",
+      "started_at": "2026-11-23T19:55:42.194348+00:00",
+      "completed_at": "2026-11-23T19:55:42.244348+00:00",
+      "executedAt": "2026-11-23T19:55:42.194348+00:00",
+      "offsetMs": 120
+    },
+    {
+      "stepId": "node-g11-end",
+      "name": "Complete",
+      "durationMs": 50,
+      "status": "COMPLETED",
+      "startTime": "2026-11-23T19:55:42.244348+00:00",
+      "endTime": "2026-11-23T19:55:42.294348+00:00",
+      "started_at": "2026-11-23T19:55:42.244348+00:00",
+      "completed_at": "2026-11-23T19:55:42.294348+00:00",
+      "executedAt": "2026-11-23T19:55:42.244348+00:00",
+      "offsetMs": 170
+    }
+  ],
+  "logs": [
+    {
+      "timestamp": "2026-11-23T19:55:42.074348+00:00",
+      "level": "INFO",
+      "message": "Temporal durable workflow 'temporal-wf-6ad40e121d99' started on task queue 'default'"
+    },
+    {
+      "timestamp": "2026-11-23T19:55:42.074348+00:00",
+      "level": "INFO",
+      "message": "Compiled 4 graph activities with policy verification"
+    },
+    {
+      "timestamp": "2026-11-23T19:55:42.109348+00:00",
+      "level": "INFO",
+      "message": "Step 'Start Trigger' (node-g11-start) executed at 19:55:42.074 (duration: 35ms, status: COMPLETED)",
+      "stepId": "node-g11-start"
+    },
+    {
+      "timestamp": "2026-11-23T19:55:42.074348+00:00",
+      "level": "INFO",
+      "message": "Universal Invoke -> [FLOW STUDIO] Module 'subflow-ingest-8821' spawned child run 'child-run-6986b236' (correlated trace span)"
+    },
+    {
+      "timestamp": "2026-11-23T19:55:42.194348+00:00",
+      "level": "INFO",
+      "message": "Step 'Execute Ingestion Subflow' (node-subflow-call) executed at 19:55:42.109 (duration: 85ms, status: COMPLETED)",
+      "stepId": "node-subflow-call"
+    },
+    {
+      "timestamp": "2026-11-23T19:55:42.244348+00:00",
+      "level": "INFO",
+      "message": "Step 'Audit Log' (node-g11-audit) executed at 19:55:42.194 (duration: 50ms, status: COMPLETED)",
+      "stepId": "node-g11-audit"
+    },
+    {
+      "timestamp": "2026-11-23T19:55:42.294348+00:00",
+      "level": "INFO",
+      "message": "Step 'Complete' (node-g11-end) executed at 19:55:42.244 (duration: 50ms, status: COMPLETED)",
+      "stepId": "node-g11-end"
+    },
+    {
+      "timestamp": "2026-11-23T19:55:42.074348+00:00",
+      "level": "INFO",
+      "message": "Temporal workflow execution 'temporal-wf-6ad40e121d99' finalized with status COMPLETED"
+    }
+  ],
+  "child_runs": [
+    {
+      "child_run_id": "child-run-6986b236",
+      "studio_id": "flow",
+      "module": "subflow-ingest-8821",
+      "status": "COMPLETED",
+      "parent_step_id": "node-subflow-call"
+    }
+  ],
+  "folder_id": null,
+  "subfolder_id": null,
+  "environment": "DEV",
+  "secrets_redacted": true,
+  "diagnostics": [
+    "Executed cleanly via Temporal Orchestration Engine",
+    "Zero unhandled exceptions or policy rejections",
+    "Tenant isolation validated for 6b0db258-a561-46ae-9772-baa50cc0732a",
+    "Folder context: Root (DEV)"
+  ],
+  "database_run_id": "f2ceb4b2-b8b0-471f-999e-118d70827d85"
+}

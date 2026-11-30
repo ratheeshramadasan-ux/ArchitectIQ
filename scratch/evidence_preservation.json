@@ -1,0 +1,1237 @@
+{
+  "workflow_definitions": {
+    "id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+    "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+    "project_id": "4f1b6403-6934-4518-a378-1fa4fd6500ed",
+    "name": "Hello Message-Flow",
+    "status": "DRAFT",
+    "current_version": 1,
+    "version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+    "version": 1,
+    "version_status": "DRAFT",
+    "definition": {
+      "edges": [
+        {
+          "id": "edge-node-1795395945281-node-1795395950957",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395945281",
+          "target": "node-1795395950957",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-left"
+        },
+        {
+          "id": "xy-edge__node-1795395950957handle-right-node-message-boxhandle-top",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395950957",
+          "target": "node-message-box",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-top"
+        },
+        {
+          "id": "xy-edge__node-1795282085377-646handle-right-node-1795395945281handle-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795282085377-646",
+          "target": "node-1795395945281",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-left"
+        },
+        {
+          "id": "xy-edge__node-message-boxhandle-top-left-node-1795395950957handle-bottom-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-message-box",
+          "target": "node-1795395950957",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-top-left",
+          "targetHandle": "handle-bottom-left"
+        },
+        {
+          "id": "xy-edge__node-1795395950957handle-left-node-1795395945281handle-bottom-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395950957",
+          "target": "node-1795395945281",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-left",
+          "targetHandle": "handle-bottom-left"
+        },
+        {
+          "id": "xy-edge__node-message-boxhandle-right-node-1795398887472handle-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-message-box",
+          "target": "node-1795398887472",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-left"
+        },
+        {
+          "id": "xy-edge__node-1795398887472handle-bottom-right-node-1795311638333handle-right",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795398887472",
+          "target": "node-1795311638333",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-bottom-right",
+          "targetHandle": "handle-right"
+        },
+        {
+          "id": "xy-edge__node-1795395945281handle-left-node-message-boxhandle-top",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395945281",
+          "target": "node-message-box",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-left",
+          "targetHandle": "handle-top",
+          "reconnectable": true
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1795282085377-646",
+          "data": {
+            "label": "Start",
+            "config": {},
+            "comment": "Validate response schema and mask PII",
+            "comments": [
+              {
+                "id": "comm-ent-1795283380208",
+                "text": "Enterprise security policy: FIPS-140-3 & AES-256 GCM enforced",
+                "author": "Ratheesh Ramadasan",
+                "resolved": false,
+                "timestamp": "2026-11-21T17:49:40.208Z"
+              }
+            ],
+            "nodeType": "FLOW_START",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "triggerNode",
+          "config": {},
+          "dragging": false,
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 400,
+            "y": -48
+          },
+          "selected": false
+        },
+        {
+          "id": "node-message-box",
+          "data": {
+            "name": "Message Box",
+            "label": "Message Box",
+            "config": {
+              "title": "Notification",
+              "buttons": "OK",
+              "message": "Workflow execution step completed. ${sum(${val1},${val2})}",
+              "icon_type": "INFO",
+              "error_policy": {
+                "log_failure": true,
+                "max_retries": 2,
+                "capture_timing": "FINAL_ATTEMPT",
+                "failure_action": "STOP_FLOW",
+                "screenshot_folder": "${Global.ScreenshotFolder}",
+                "capture_screenshot": false
+              },
+              "output_variable": "strMessageOutput",
+              "timeout_seconds": 0
+            },
+            "nodeType": "MESSAGE_BOX",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "actionNode",
+          "config": {
+            "title": "Notification",
+            "buttons": "OK",
+            "message": "Workflow execution step completed.  ${val1} , ${val2}  ",
+            "icon_type": "INFO",
+            "error_policy": {
+              "log_failure": true,
+              "max_retries": 2,
+              "capture_timing": "FINAL_ATTEMPT",
+              "failure_action": "STOP_FLOW",
+              "screenshot_folder": "${Global.ScreenshotFolder}",
+              "capture_screenshot": false
+            },
+            "output_variable": "strMessageOutput",
+            "timeout_seconds": 0
+          },
+          "dragging": false,
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 352,
+            "y": 144
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795311638333",
+          "data": {
+            "label": "End",
+            "config": {},
+            "nodeType": "FLOW_END",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "terminalNode",
+          "config": {},
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 592,
+            "y": 144
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795395945281",
+          "data": {
+            "label": "Set Variable",
+            "config": {
+              "expression": "${val1}+500",
+              "variable_name": "${val1} "
+            },
+            "nodeType": "DATA_SET_VARIABLE",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "variableNode",
+          "config": {
+            "expression": "=${val1}+200",
+            "variable_name": "${val1}"
+          },
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 256,
+            "y": 48
+          },
+          "selected": true
+        },
+        {
+          "id": "node-1795395950957",
+          "data": {
+            "label": "Set Variable",
+            "config": {
+              "expression": "${val1}+${val2}",
+              "variable_name": "${val2} "
+            },
+            "nodeType": "DATA_SET_VARIABLE",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "variableNode",
+          "config": {
+            "expression": "=variables.val1+ variables.Val2",
+            "variable_name": ""
+          },
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 464,
+            "y": 48
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795398887472",
+          "data": {
+            "label": "Message Box",
+            "config": {
+              "message": " ${strMessageOutput} - Test Scucess"
+            },
+            "nodeType": "MESSAGE_BOX",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "actionNode",
+          "config": {
+            "message": " ${strMessageOutput} - Test Scucess"
+          },
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 704,
+            "y": 48
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795399015924",
+          "data": {
+            "label": "=",
+            "config": {},
+            "nodeType": "ACTION",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "actionNode",
+          "config": {},
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 1120,
+            "y": 144
+          },
+          "selected": false
+        }
+      ],
+      "comments": [
+        {
+          "id": "comm-ent-1795283380208",
+          "text": "Enterprise security policy: FIPS-140-3 & AES-256 GCM enforced",
+          "author": "Ratheesh Ramadasan",
+          "flowId": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+          "objectId": "node-1795282085377-646",
+          "resolved": false,
+          "timestamp": "2026-11-21T17:49:40.208Z",
+          "objectType": "NODE"
+        }
+      ],
+      "arguments": [],
+      "variables": [
+        {
+          "id": "var-strMessageOutput",
+          "name": "strMessageOutput",
+          "type": "string",
+          "scope": "WORKFLOW",
+          "description": "Variable for Message Box (output_variable)",
+          "defaultValue": "OK"
+        },
+        {
+          "id": "var-1795401279520",
+          "name": "val1",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": 200
+        },
+        {
+          "id": "var-1795401291728",
+          "name": "val2",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": 300
+        },
+        {
+          "id": "var-1795455819276",
+          "name": "var1",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": "200"
+        },
+        {
+          "id": "var-1795455834148",
+          "name": "var2",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": "500"
+        }
+      ]
+    }
+  },
+  "workflow_definition_checksum": "4e556fc86c5603fdf20a9b18d0224447186f5d26e3a66f97d2aadaed0baaee63",
+  "definition_variables": [
+    {
+      "id": "var-strMessageOutput",
+      "name": "strMessageOutput",
+      "type": "string",
+      "scope": "WORKFLOW",
+      "description": "Variable for Message Box (output_variable)",
+      "defaultValue": "OK"
+    },
+    {
+      "id": "var-1795401279520",
+      "name": "val1",
+      "type": "number",
+      "scope": "WORKFLOW",
+      "isSecret": false,
+      "description": "",
+      "defaultValue": 200
+    },
+    {
+      "id": "var-1795401291728",
+      "name": "val2",
+      "type": "number",
+      "scope": "WORKFLOW",
+      "isSecret": false,
+      "description": "",
+      "defaultValue": 300
+    },
+    {
+      "id": "var-1795455819276",
+      "name": "var1",
+      "type": "number",
+      "scope": "WORKFLOW",
+      "isSecret": false,
+      "description": "",
+      "defaultValue": "200"
+    },
+    {
+      "id": "var-1795455834148",
+      "name": "var2",
+      "type": "number",
+      "scope": "WORKFLOW",
+      "isSecret": false,
+      "description": "",
+      "defaultValue": "500"
+    }
+  ],
+  "definition_nodes": [
+    {
+      "id": "node-1795282085377-646",
+      "type": "triggerNode",
+      "label": "Start",
+      "config": {}
+    },
+    {
+      "id": "node-message-box",
+      "type": "actionNode",
+      "label": "Message Box",
+      "config": {
+        "title": "Notification",
+        "buttons": "OK",
+        "message": "Workflow execution step completed. ${sum(${val1},${val2})}",
+        "icon_type": "INFO",
+        "error_policy": {
+          "log_failure": true,
+          "max_retries": 2,
+          "capture_timing": "FINAL_ATTEMPT",
+          "failure_action": "STOP_FLOW",
+          "screenshot_folder": "${Global.ScreenshotFolder}",
+          "capture_screenshot": false
+        },
+        "output_variable": "strMessageOutput",
+        "timeout_seconds": 0
+      }
+    },
+    {
+      "id": "node-1795311638333",
+      "type": "terminalNode",
+      "label": "End",
+      "config": {}
+    },
+    {
+      "id": "node-1795395945281",
+      "type": "variableNode",
+      "label": "Set Variable",
+      "config": {
+        "expression": "${val1}+500",
+        "variable_name": "${val1} "
+      }
+    },
+    {
+      "id": "node-1795395950957",
+      "type": "variableNode",
+      "label": "Set Variable",
+      "config": {
+        "expression": "${val1}+${val2}",
+        "variable_name": "${val2} "
+      }
+    },
+    {
+      "id": "node-1795398887472",
+      "type": "actionNode",
+      "label": "Message Box",
+      "config": {
+        "message": " ${strMessageOutput} - Test Scucess"
+      }
+    },
+    {
+      "id": "node-1795399015924",
+      "type": "actionNode",
+      "label": "=",
+      "config": {}
+    }
+  ],
+  "scoped_variables_columns": [
+    "id (uuid)",
+    "legacy_id (character varying)",
+    "tenant_id (uuid)",
+    "scope_type (character varying)",
+    "scope_id (uuid)",
+    "workflow_version_id (uuid)",
+    "is_design_time (boolean)",
+    "name (character varying)",
+    "item_kind (character varying)",
+    "data_type (character varying)",
+    "argument_direction (character varying)",
+    "default_expression (text)",
+    "vault_secret_ref (character varying)",
+    "is_secret (boolean)",
+    "is_constant (boolean)",
+    "description (text)",
+    "lifecycle_status (character varying)",
+    "created_at (timestamp with time zone)",
+    "updated_at (timestamp with time zone)"
+  ],
+  "scoped_variables_rows": [
+    {
+      "id": "ccc7d39d-378f-4a52-ab23-4359bbda3042",
+      "legacy_id": "var-1795401279520",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "scope_type": "WORKFLOW",
+      "scope_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "is_design_time": "True",
+      "name": "val1",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "argument_direction": null,
+      "default_expression": "200",
+      "vault_secret_ref": null,
+      "is_secret": "False",
+      "is_constant": "False",
+      "description": "",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:19:34.411478+00:00",
+      "updated_at": "2026-11-23 17:19:34.411478+00:00"
+    },
+    {
+      "id": "f1e8f008-e67c-4aaa-b4cf-419017a42187",
+      "legacy_id": "var-1795401291728",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "scope_type": "WORKFLOW",
+      "scope_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "is_design_time": "True",
+      "name": "val2",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "argument_direction": null,
+      "default_expression": "300",
+      "vault_secret_ref": null,
+      "is_secret": "False",
+      "is_constant": "False",
+      "description": "",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:19:34.411478+00:00",
+      "updated_at": "2026-11-23 17:19:34.411478+00:00"
+    },
+    {
+      "id": "d6d2bb45-bdb3-499a-8904-34d3d44fdb7d",
+      "legacy_id": "var-claim_amount_usd",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "scope_type": "WORKFLOW",
+      "scope_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551",
+      "is_design_time": "False",
+      "name": "claim_amount_usd",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "argument_direction": null,
+      "default_expression": "1850.0",
+      "vault_secret_ref": null,
+      "is_secret": "False",
+      "is_constant": "False",
+      "description": "Claim amount in USD",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:19:34.411478+00:00",
+      "updated_at": "2026-11-23 17:19:34.411478+00:00"
+    },
+    {
+      "id": "3fba1fea-f658-4f0a-a4e8-098700e7cbc8",
+      "legacy_id": "var-patient_member_id",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "scope_type": "WORKFLOW",
+      "scope_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551",
+      "is_design_time": "False",
+      "name": "patient_member_id",
+      "item_kind": "VARIABLE",
+      "data_type": "string",
+      "argument_direction": null,
+      "default_expression": "MBR-908124",
+      "vault_secret_ref": null,
+      "is_secret": "False",
+      "is_constant": "False",
+      "description": "Patient member identifier",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:19:34.411478+00:00",
+      "updated_at": "2026-11-23 17:19:34.411478+00:00"
+    },
+    {
+      "id": "bc4fbd5a-4742-461c-95a2-2fdb965495b2",
+      "legacy_id": "var-vault_signing_key",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "scope_type": "WORKFLOW",
+      "scope_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version_id": "44444444-1111-2222-3333-555555555551",
+      "is_design_time": "False",
+      "name": "vault_signing_key",
+      "item_kind": "VARIABLE",
+      "data_type": "secret",
+      "argument_direction": null,
+      "default_expression": "key-vault-confidential",
+      "vault_secret_ref": "key-vault-confidential",
+      "is_secret": "True",
+      "is_constant": "False",
+      "description": "Vault signing key reference",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:19:34.411478+00:00",
+      "updated_at": "2026-11-23 17:19:34.411478+00:00"
+    },
+    {
+      "id": "6e483803-e4b8-4e07-8238-1dd606e5334d",
+      "legacy_id": "var-1795455819276",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "scope_type": "WORKFLOW",
+      "scope_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "is_design_time": "True",
+      "name": "var1",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "argument_direction": null,
+      "default_expression": "200",
+      "vault_secret_ref": null,
+      "is_secret": "False",
+      "is_constant": "False",
+      "description": "",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:59:29.961751+00:00",
+      "updated_at": "2026-11-23 17:59:29.961751+00:00"
+    },
+    {
+      "id": "ee5104dc-7c98-404a-8101-7b6086d1273c",
+      "legacy_id": "var-1795455834148",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "scope_type": "WORKFLOW",
+      "scope_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "is_design_time": "True",
+      "name": "var2",
+      "item_kind": "VARIABLE",
+      "data_type": "number",
+      "argument_direction": null,
+      "default_expression": "500",
+      "vault_secret_ref": null,
+      "is_secret": "False",
+      "is_constant": "False",
+      "description": "",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:59:29.961751+00:00",
+      "updated_at": "2026-11-23 17:59:29.961751+00:00"
+    },
+    {
+      "id": "8a06be38-185d-444f-90ea-9f578055a204",
+      "legacy_id": "var-strMessageOutput",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "scope_type": "WORKFLOW",
+      "scope_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "workflow_version_id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "is_design_time": "True",
+      "name": "strMessageOutput",
+      "item_kind": "VARIABLE",
+      "data_type": "string",
+      "argument_direction": null,
+      "default_expression": "OK",
+      "vault_secret_ref": null,
+      "is_secret": "False",
+      "is_constant": "False",
+      "description": "Variable for Message Box (output_variable)",
+      "lifecycle_status": "ACTIVE",
+      "created_at": "2026-11-23 17:19:34.411478+00:00",
+      "updated_at": "2026-11-23 18:01:08.817977+00:00"
+    }
+  ],
+  "api_artifact_response": {
+    "id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+    "name": "Hello Message-Flow",
+    "file_name": "Hello Message-Flow.flow.json",
+    "file_extension": ".flow.json",
+    "studio_id": "flow",
+    "kind": "flow",
+    "version": 1,
+    "status": "DRAFT",
+    "folder_path": "/Workflows",
+    "description": "Enterprise flow artifact.",
+    "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+    "definition": {
+      "edges": [
+        {
+          "id": "edge-node-1795395945281-node-1795395950957",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395945281",
+          "target": "node-1795395950957",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-left"
+        },
+        {
+          "id": "xy-edge__node-1795395950957handle-right-node-message-boxhandle-top",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395950957",
+          "target": "node-message-box",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-top"
+        },
+        {
+          "id": "xy-edge__node-1795282085377-646handle-right-node-1795395945281handle-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795282085377-646",
+          "target": "node-1795395945281",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-left"
+        },
+        {
+          "id": "xy-edge__node-message-boxhandle-top-left-node-1795395950957handle-bottom-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-message-box",
+          "target": "node-1795395950957",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-top-left",
+          "targetHandle": "handle-bottom-left"
+        },
+        {
+          "id": "xy-edge__node-1795395950957handle-left-node-1795395945281handle-bottom-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395950957",
+          "target": "node-1795395945281",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-left",
+          "targetHandle": "handle-bottom-left"
+        },
+        {
+          "id": "xy-edge__node-message-boxhandle-right-node-1795398887472handle-left",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-message-box",
+          "target": "node-1795398887472",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-right",
+          "targetHandle": "handle-left"
+        },
+        {
+          "id": "xy-edge__node-1795398887472handle-bottom-right-node-1795311638333handle-right",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795398887472",
+          "target": "node-1795311638333",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-bottom-right",
+          "targetHandle": "handle-right"
+        },
+        {
+          "id": "xy-edge__node-1795395945281handle-left-node-message-boxhandle-top",
+          "data": {
+            "syncMode": "SYNC",
+            "commentsCount": 0,
+            "connectorType": "ONE_DIRECTIONAL",
+            "executionMode": "SYNC"
+          },
+          "type": "advancedFlowEdge",
+          "source": "node-1795395945281",
+          "target": "node-message-box",
+          "animated": true,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "var(--accent, #BA9731)"
+          },
+          "sourceHandle": "handle-left",
+          "targetHandle": "handle-top",
+          "reconnectable": true
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1795282085377-646",
+          "data": {
+            "label": "Start",
+            "config": {},
+            "comment": "Validate response schema and mask PII",
+            "comments": [
+              {
+                "id": "comm-ent-1795283380208",
+                "text": "Enterprise security policy: FIPS-140-3 & AES-256 GCM enforced",
+                "author": "Ratheesh Ramadasan",
+                "resolved": false,
+                "timestamp": "2026-11-21T17:49:40.208Z"
+              }
+            ],
+            "nodeType": "FLOW_START",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "triggerNode",
+          "config": {},
+          "dragging": false,
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 400,
+            "y": -48
+          },
+          "selected": false
+        },
+        {
+          "id": "node-message-box",
+          "data": {
+            "name": "Message Box",
+            "label": "Message Box",
+            "config": {
+              "title": "Notification",
+              "buttons": "OK",
+              "message": "Workflow execution step completed. ${sum(${val1},${val2})}",
+              "icon_type": "INFO",
+              "error_policy": {
+                "log_failure": true,
+                "max_retries": 2,
+                "capture_timing": "FINAL_ATTEMPT",
+                "failure_action": "STOP_FLOW",
+                "screenshot_folder": "${Global.ScreenshotFolder}",
+                "capture_screenshot": false
+              },
+              "output_variable": "strMessageOutput",
+              "timeout_seconds": 0
+            },
+            "nodeType": "MESSAGE_BOX",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "actionNode",
+          "config": {
+            "title": "Notification",
+            "buttons": "OK",
+            "message": "Workflow execution step completed.  ${val1} , ${val2}  ",
+            "icon_type": "INFO",
+            "error_policy": {
+              "log_failure": true,
+              "max_retries": 2,
+              "capture_timing": "FINAL_ATTEMPT",
+              "failure_action": "STOP_FLOW",
+              "screenshot_folder": "${Global.ScreenshotFolder}",
+              "capture_screenshot": false
+            },
+            "output_variable": "strMessageOutput",
+            "timeout_seconds": 0
+          },
+          "dragging": false,
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 352,
+            "y": 144
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795311638333",
+          "data": {
+            "label": "End",
+            "config": {},
+            "nodeType": "FLOW_END",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "terminalNode",
+          "config": {},
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 592,
+            "y": 144
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795395945281",
+          "data": {
+            "label": "Set Variable",
+            "config": {
+              "expression": "${val1}+500",
+              "variable_name": "${val1} "
+            },
+            "nodeType": "DATA_SET_VARIABLE",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "variableNode",
+          "config": {
+            "expression": "=${val1}+200",
+            "variable_name": "${val1}"
+          },
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 256,
+            "y": 48
+          },
+          "selected": true
+        },
+        {
+          "id": "node-1795395950957",
+          "data": {
+            "label": "Set Variable",
+            "config": {
+              "expression": "${val1}+${val2}",
+              "variable_name": "${val2} "
+            },
+            "nodeType": "DATA_SET_VARIABLE",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "variableNode",
+          "config": {
+            "expression": "=variables.val1+ variables.Val2",
+            "variable_name": ""
+          },
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 464,
+            "y": 48
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795398887472",
+          "data": {
+            "label": "Message Box",
+            "config": {
+              "message": " ${strMessageOutput} - Test Scucess"
+            },
+            "nodeType": "MESSAGE_BOX",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "actionNode",
+          "config": {
+            "message": " ${strMessageOutput} - Test Scucess"
+          },
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 704,
+            "y": 48
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795399015924",
+          "data": {
+            "label": "=",
+            "config": {},
+            "nodeType": "ACTION",
+            "hasBreakpoint": false,
+            "debugStepIndex": 7,
+            "debugTotalSteps": 7,
+            "executionStatus": "COMPLETED",
+            "isSelectedRange": false,
+            "isCurrentDebugStep": false
+          },
+          "type": "actionNode",
+          "config": {},
+          "measured": {
+            "width": 76,
+            "height": 53
+          },
+          "position": {
+            "x": 1120,
+            "y": 144
+          },
+          "selected": false
+        }
+      ],
+      "comments": [
+        {
+          "id": "comm-ent-1795283380208",
+          "text": "Enterprise security policy: FIPS-140-3 & AES-256 GCM enforced",
+          "author": "Ratheesh Ramadasan",
+          "flowId": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+          "objectId": "node-1795282085377-646",
+          "resolved": false,
+          "timestamp": "2026-11-21T17:49:40.208Z",
+          "objectType": "NODE"
+        }
+      ],
+      "arguments": [],
+      "variables": [
+        {
+          "id": "var-strMessageOutput",
+          "name": "strMessageOutput",
+          "type": "string",
+          "scope": "WORKFLOW",
+          "description": "Variable for Message Box (output_variable)",
+          "defaultValue": "OK"
+        },
+        {
+          "id": "var-1795401279520",
+          "name": "val1",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": 200
+        },
+        {
+          "id": "var-1795401291728",
+          "name": "val2",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": 300
+        },
+        {
+          "id": "var-1795455819276",
+          "name": "var1",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": "200"
+        },
+        {
+          "id": "var-1795455834148",
+          "name": "var2",
+          "type": "number",
+          "scope": "WORKFLOW",
+          "isSecret": false,
+          "description": "",
+          "defaultValue": "500"
+        }
+      ]
+    },
+    "created_at": "2026-11-20T19:03:02.664049+00:00",
+    "updated_at": "2026-11-23T18:39:44.982022+00:00"
+  }
+}

@@ -326,3 +326,141 @@ def test_workflow_rbac_and_cross_tenant_isolation(workflow_seed_data):
     authenticate_as(data["user_b"])
     res_b = client.get(f"/api/v1/tenants/{data['tenant_b']}/workspace/workflows/{wf_id}")
     assert res_b.status_code in (403, 404)
+
+
+def test_canonical_scope_graph_integrity_validation(workflow_seed_data):
+    """Verify backend enforces parentContainerId, regionId, and circular containment integrity."""
+    data = workflow_seed_data
+    authenticate_as(data["owner_id"])
+    wf_res = client.post(
+        f"/api/v1/tenants/{data['tenant_a']}/workspace/projects/{data['project_a']}/workflows",
+        json={"name": "Scope Integrity Flow"},
+    )
+    wf_id = wf_res.json()["id"]
+
+    # 1. Orphan parent reference validation: child references non-existent parent container
+    orphan_graph = {
+        "nodes": [
+            {"id": "trig-start", "type": "TRIGGER", "label": "Start", "config": {}, "position": {"x": 100, "y": 100}},
+            {
+                "id": "act-orphan",
+                "type": "ACTION",
+                "label": "Orphan Activity",
+                "config": {},
+                "data": {"parentContainerId": "non-existent-scope-id"},
+                "position": {"x": 300, "y": 100},
+            },
+        ],
+        "edges": [{"id": "e1", "source": "trig-start", "target": "act-orphan"}],
+        "variables": [],
+    }
+    val_orphan = client.post(
+        f"/api/v1/tenants/{data['tenant_a']}/workspace/workflows/{wf_id}/validate",
+        json=orphan_graph,
+    )
+    assert val_orphan.status_code == 200
+    assert val_orphan.json()["is_valid"] is False
+    assert any("references non-existent parent container" in err for err in val_orphan.json()["errors"])
+
+    # 2. Circular containment validation: Scope A -> Scope B -> Scope A
+    circular_graph = {
+        "nodes": [
+            {"id": "trig-start", "type": "TRIGGER", "label": "Start", "config": {}, "position": {"x": 100, "y": 100}},
+            {
+                "id": "scope-a",
+                "type": "FLOW_SEQUENCE",
+                "label": "Scope A",
+                "data": {"parentContainerId": "scope-b"},
+                "position": {"x": 200, "y": 100},
+            },
+            {
+                "id": "scope-b",
+                "type": "FLOW_SEQUENCE",
+                "label": "Scope B",
+                "data": {"parentContainerId": "scope-a"},
+                "position": {"x": 300, "y": 100},
+            },
+        ],
+        "edges": [],
+        "variables": [],
+    }
+    val_circular = client.post(
+        f"/api/v1/tenants/{data['tenant_a']}/workspace/workflows/{wf_id}/validate",
+        json=circular_graph,
+    )
+    assert val_circular.status_code == 200
+    assert val_circular.json()["is_valid"] is False
+    assert any("Circular scope containment detected" in err for err in val_circular.json()["errors"])
+
+    # 3. Invalid region validation: Try / Catch with invalid region
+    invalid_region_graph = {
+        "nodes": [
+            {"id": "trig-start", "type": "TRIGGER", "label": "Start", "config": {}, "position": {"x": 100, "y": 100}},
+            {
+                "id": "tc-scope",
+                "type": "FLOW_TRY_CATCH",
+                "label": "Try Catch",
+                "position": {"x": 200, "y": 100},
+            },
+            {
+                "id": "act-invalid-region",
+                "type": "ACTION",
+                "label": "Bogus Region Act",
+                "data": {"parentContainerId": "tc-scope", "regionId": "UNKNOWN_REGION"},
+                "position": {"x": 300, "y": 100},
+            },
+        ],
+        "edges": [],
+        "variables": [],
+    }
+    val_region = client.post(
+        f"/api/v1/tenants/{data['tenant_a']}/workspace/workflows/{wf_id}/validate",
+        json=invalid_region_graph,
+    )
+    assert val_region.status_code == 200
+    assert val_region.json()["is_valid"] is False
+    assert any("has invalid region 'UNKNOWN_REGION' for Try / Catch Scope" in err for err in val_region.json()["errors"])
+
+    # 4. Valid canonical graph with nested Try / Catch and proper regions
+    valid_scope_graph = {
+        "nodes": [
+            {"id": "trig-start", "type": "TRIGGER", "label": "Start", "config": {}, "position": {"x": 100, "y": 100}},
+            {
+                "id": "tc-scope",
+                "type": "FLOW_TRY_CATCH",
+                "label": "Try Catch Scope",
+                "position": {"x": 200, "y": 100},
+            },
+            {
+                "id": "act-in-try",
+                "type": "ACTION",
+                "label": "Primary Processing",
+                "data": {"parentContainerId": "tc-scope", "regionId": "TRY"},
+                "position": {"x": 300, "y": 100},
+            },
+            {
+                "id": "act-in-catch",
+                "type": "ACTION",
+                "label": "Error Recovery",
+                "data": {"parentContainerId": "tc-scope", "regionId": "CATCH"},
+                "position": {"x": 300, "y": 200},
+            },
+            {
+                "id": "act-in-finally",
+                "type": "ACTION",
+                "label": "Cleanup",
+                "data": {"parentContainerId": "tc-scope", "regionId": "FINALLY"},
+                "position": {"x": 300, "y": 300},
+            },
+        ],
+        "edges": [{"id": "e-trig-scope", "source": "trig-start", "target": "tc-scope"}],
+        "variables": [],
+    }
+    val_valid = client.post(
+        f"/api/v1/tenants/{data['tenant_a']}/workspace/workflows/{wf_id}/validate",
+        json=valid_scope_graph,
+    )
+    assert val_valid.status_code == 200
+    assert val_valid.json()["is_valid"] is True
+    assert len(val_valid.json()["errors"]) == 0
+

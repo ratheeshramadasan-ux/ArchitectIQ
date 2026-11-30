@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     app_name: str = "ArchitectIQ Enterprise AI & Automation Studio"
     app_environment: str = "development"
 
+    # G4 Canonical Environment Resolution Feature Flags (Disabled by default)
+    enable_canonical_env_dual_write: bool = False
+    enable_canonical_env_reads: bool = False
+
 
 @lru_cache
 def get_settings() -> Settings:

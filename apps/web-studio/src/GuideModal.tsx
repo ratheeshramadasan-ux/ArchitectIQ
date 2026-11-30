@@ -59,7 +59,7 @@ export default function GuideModal({ isOpen, onClose }: GuideModalProps) {
             justifyContent: 'space-between',
             padding: '16px 20px',
             borderBottom: '1px solid var(--border)',
-            background: 'rgba(255, 255, 255, 0.02)',
+            background: 'var(--bg-element)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -205,7 +205,7 @@ export default function GuideModal({ isOpen, onClose }: GuideModalProps) {
                       style={{
                         padding: 14,
                         borderRadius: 8,
-                        background: 'rgba(255, 255, 255, 0.03)',
+                        background: 'var(--bg-element)',
                         border: '1px solid var(--border)',
                         display: 'flex',
                         gap: 12,
@@ -258,7 +258,7 @@ export default function GuideModal({ isOpen, onClose }: GuideModalProps) {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 10,
-                  fontFamily: 'monospace',
+                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.78rem',
                 }}
               >
@@ -310,11 +310,11 @@ export default function GuideModal({ isOpen, onClose }: GuideModalProps) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <h4 style={{ margin: 0, fontSize: '0.84rem', fontWeight: 800 }}>Keyboard Shortcuts</h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 6, border: '1px solid var(--border)', background: 'rgba(255, 255, 255, 0.02)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-element)' }}>
                     <span style={{ fontSize: '0.80rem' }}>Global Command Search</span>
                     <kbd style={{ padding: '2px 6px', borderRadius: 4, background: 'var(--card)', border: '1px solid var(--border)', fontSize: '0.72rem', fontWeight: 800 }}>Ctrl + K</kbd>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 6, border: '1px solid var(--border)', background: 'rgba(255, 255, 255, 0.02)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-element)' }}>
                     <span style={{ fontSize: '0.80rem' }}>Close Active Modal / Overlay</span>
                     <kbd style={{ padding: '2px 6px', borderRadius: 4, background: 'var(--card)', border: '1px solid var(--border)', fontSize: '0.72rem', fontWeight: 800 }}>ESC</kbd>
                   </div>
@@ -332,7 +332,7 @@ export default function GuideModal({ isOpen, onClose }: GuideModalProps) {
                     { cmd: '/grill-me', desc: 'Interactive architectural interview to clarify requirements.' },
                     { cmd: '/boost', desc: 'Deep multi-perspective reasoning and rigorous verification.' },
                   ].map(sc => (
-                    <div key={sc.cmd} style={{ padding: 10, borderRadius: 6, border: '1px solid var(--border)', background: 'rgba(255, 255, 255, 0.02)' }}>
+                    <div key={sc.cmd} style={{ padding: 10, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-element)' }}>
                       <strong style={{ fontSize: '0.80rem', color: 'var(--accent, #BA9731)', display: 'block', marginBottom: 2 }}>{sc.cmd}</strong>
                       <span style={{ fontSize: '0.74rem', color: 'var(--muted-foreground)' }}>{sc.desc}</span>
                     </div>

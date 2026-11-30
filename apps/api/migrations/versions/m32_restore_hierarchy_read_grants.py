@@ -1,8 +1,10 @@
-"""Restore RLS-governed hierarchy SELECT privileges.
+﻿"""Restore RLS-governed hierarchy SELECT privileges.
 
 Revision ID: m32_hierarchy_read_grants
 Revises: m31_api_request_audit
 """
+
+import os
 
 from alembic import op
 
@@ -26,9 +28,23 @@ def upgrade():
         "SELECT current_database()"
     ).scalar_one()
 
-    if database != "architectiq_test" and not database.startswith("architectiq_m13_clean_mig_test"):
+    authorized_database = os.environ.get(
+        "ARCHITECTIQ_MIGRATION_ALLOWED_DATABASE"
+    )
+
+    legacy_authorized = (
+        database == "architectiq_test"
+        or database.startswith("architectiq_m13_clean_mig_test")
+    )
+
+    explicitly_authorized = (
+        bool(authorized_database)
+        and database == authorized_database
+    )
+
+    if not (legacy_authorized or explicitly_authorized):
         raise RuntimeError(
-            "This migration is authorized only for architectiq_test"
+            f"Migration is not authorized for database {database!r}"
         )
 
     for table in TABLES:

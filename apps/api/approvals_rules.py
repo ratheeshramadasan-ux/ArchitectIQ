@@ -44,7 +44,7 @@ class ApprovalTaskIn(BaseModel):
 
 
 class ResolveTaskIn(BaseModel):
-    decision: Literal["APPROVED", "REJECTED"]
+    decision: Literal["APPROVED", "REJECTED", "SENT_BACK", "ON_HOLD", "DELEGATED", "WITHDRAWN", "RESUME_HOLD"]
     resolution_notes: str | None = Field(default=None, max_length=2000)
     decision_payload: dict[str, Any] = Field(default_factory=dict)
 
@@ -57,6 +57,7 @@ class ApprovalTaskOut(BaseModel):
     step_run_id: UUID | None = None
     title: str
     description: str | None = None
+    task_type: str = "APPROVAL"
     priority: str
     status: str
     required_role: str
@@ -65,6 +66,17 @@ class ApprovalTaskOut(BaseModel):
     resolved_by: UUID | None = None
     resolved_at: datetime | None = None
     sla_deadline: datetime | None = None
+    sla_duration_hours: float | None = 24.0
+    target_completion_time: datetime | None = None
+    sla_clock_paused: bool = False
+    cumulative_paused_seconds: int = 0
+    paused_at: datetime | None = None
+    four_eyes_required: bool = False
+    first_approver_id: UUID | None = None
+    second_approver_id: UUID | None = None
+    revision_number: int = 1
+    parent_task_id: UUID | None = None
+    correction_instructions: str | None = None
     payload: dict[str, Any]
     decision_payload: dict[str, Any]
     created_at: datetime
@@ -315,7 +327,7 @@ def resolve_approval_task(
 
     caller_role = require_project_capability(db, task.project_id, actor_id, tenant_id, "can_edit")
 
-    if task.status != "PENDING":
+    if task.status not in ("PENDING", "ON_HOLD"):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Task is already {task.status}",
@@ -329,15 +341,94 @@ def resolve_approval_task(
         )
 
     now = datetime.now(UTC)
-    task.status = body.decision
-    task.resolution_notes = body.resolution_notes
+
+    # Handle resuming from hold
+    if task.status == "ON_HOLD":
+        if body.decision in ("RESUME_HOLD", "APPROVED"):
+            if task.paused_at:
+                elapsed_paused = int((now - task.paused_at).total_seconds())
+                task.cumulative_paused_seconds = (task.cumulative_paused_seconds or 0) + elapsed_paused
+                if task.sla_deadline:
+                    task.sla_deadline = task.sla_deadline + timedelta(seconds=elapsed_paused)
+                if task.target_completion_time:
+                    task.target_completion_time = task.target_completion_time + timedelta(seconds=elapsed_paused)
+            task.sla_clock_paused = False
+            task.paused_at = None
+            if body.decision == "RESUME_HOLD":
+                task.status = "PENDING"
+                task.resolution_notes = f"Resumed from hold: {body.resolution_notes or 'Active'}"
+                db.flush()
+                return task
+
+    # Decision-specific governance rules
+    if body.decision == "REJECTED":
+        if not body.resolution_notes or len(body.resolution_notes.strip()) < 3:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Mandatory justification is required when rejecting a task",
+            )
+        task.status = "REJECTED"
+        task.resolution_notes = body.resolution_notes
+        task.resolved_by = actor_id
+        task.resolved_at = now
+
+    elif body.decision == "SENT_BACK":
+        if not body.resolution_notes or len(body.resolution_notes.strip()) < 3:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Mandatory correction instructions are required when sending back a task",
+            )
+        task.status = "SENT_BACK"
+        task.revision_number = (task.revision_number or 1) + 1
+        task.correction_instructions = body.resolution_notes
+        task.resolution_notes = body.resolution_notes
+        task.resolved_by = actor_id
+        task.resolved_at = now
+
+    elif body.decision == "ON_HOLD":
+        if not body.resolution_notes or len(body.resolution_notes.strip()) < 3:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Mandatory reason is required when placing a task on hold",
+            )
+        task.status = "ON_HOLD"
+        task.sla_clock_paused = True
+        task.paused_at = now
+        task.resolution_notes = body.resolution_notes
+
+    elif body.decision == "APPROVED":
+        # Four-Eyes Principle Enforcement
+        if task.four_eyes_required:
+            if not task.first_approver_id:
+                task.first_approver_id = actor_id
+                task.status = "PENDING"
+                task.resolution_notes = f"[First Sign-Off by {actor_id}]: {body.resolution_notes or 'Approved'}"
+                db.flush()
+                return task
+            elif task.first_approver_id == actor_id:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Four-Eyes Policy: Second approver must be distinct from the first approver",
+                )
+            else:
+                task.second_approver_id = actor_id
+
+        task.status = "APPROVED"
+        task.resolution_notes = body.resolution_notes
+        task.resolved_by = actor_id
+        task.resolved_at = now
+
+    else:
+        task.status = body.decision
+        task.resolution_notes = body.resolution_notes
+        task.resolved_by = actor_id
+        task.resolved_at = now
+
     task.decision_payload = body.decision_payload
-    task.resolved_by = actor_id
-    task.resolved_at = now
 
     # If linked to a workflow run, synchronize workflow execution
     if task.run_id:
-        if body.decision == "APPROVED":
+        if task.status == "APPROVED":
             resume_workflow_run(
                 tenant_id=tenant_id,
                 run_id=task.run_id,
@@ -345,13 +436,17 @@ def resolve_approval_task(
                 db=db,
                 request=request,
             )
-        else:
-            # Mark workflow run as FAILED on rejection
+        elif task.status == "REJECTED":
             run = db.scalar(select(WorkflowRun).where(WorkflowRun.id == task.run_id, WorkflowRun.tenant_id == tenant_id))
             if run and run.status == "SUSPENDED":
                 run.status = "FAILED"
                 run.completed_at = now
                 run.error_message = f"Approval rejected: {body.resolution_notes or 'No reason provided'}"
+        elif task.status == "SENT_BACK":
+            run = db.scalar(select(WorkflowRun).where(WorkflowRun.id == task.run_id, WorkflowRun.tenant_id == tenant_id))
+            if run and run.status == "SUSPENDED":
+                run.status = "SUSPENDED"
+                run.error_message = f"Sent back for revision ({task.revision_number}): {body.resolution_notes}"
 
     db.flush()
     return task

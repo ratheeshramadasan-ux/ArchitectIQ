@@ -21,7 +21,16 @@ import {
   Gem,
   Cpu,
   Terminal,
+  Upload,
+  ShieldCheck,
 } from 'lucide-react'
+import {
+  type WallpaperConfig,
+  type WallpaperMode,
+  BUILTIN_SVG_PATTERNS,
+  validateUploadedWallpaper,
+  resolveUnifiedTheme,
+} from './theme/themeRuntime'
 
 export type ThemeName =
   | 'Sand Serenity'
@@ -92,6 +101,7 @@ export interface ThemeConfig {
   cardColor?: string
   cardFg?: string
   borderColor?: string
+  wallpaperConfig?: Partial<WallpaperConfig>
 }
 
 export const themes: { name: ThemeName; colors: string[]; desc: string; category: 'light' | 'dark' | 'glass' }[] = [
@@ -230,6 +240,48 @@ export default function ThemeAppearanceStudio({
   const [labBorder, setLabBorder] = useState('')
   const [labActive, setLabActive] = useState(false)
   const [activeLabField, setActiveLabField] = useState<string>('primary')
+  const [uploadStatus, setUploadStatus] = useState<{ ok?: boolean; message?: string } | null>(null)
+
+  const resolvedTheme = resolveUnifiedTheme(config)
+  const currentWallpaper = resolvedTheme.wallpaper
+
+  const updateWallpaperConfig = (patch: Partial<WallpaperConfig>) => {
+    onChange({
+      wallpaperConfig: {
+        ...(config.wallpaperConfig || {}),
+        ...patch,
+      },
+    })
+  }
+
+  const handleCustomWallpaperUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : ''
+      const validation = validateUploadedWallpaper({
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        dataUrl,
+      })
+      if (!validation.valid || !validation.sanitizedUrl) {
+        setUploadStatus({ ok: false, message: validation.error || 'Wallpaper validation failed.' })
+        return
+      }
+      setUploadStatus({ ok: true, message: `Verified & applied: ${file.name}` })
+      onChange({
+        activeBackground: validation.sanitizedUrl,
+        wallpaperConfig: {
+          ...(config.wallpaperConfig || {}),
+          mode: 'custom-upload',
+          assetRef: validation.sanitizedUrl,
+        },
+      })
+    }
+    reader.readAsDataURL(file)
+  }
 
   const handleSelectTheme = (themeName: ThemeName) => {
     setLabActive(false)
@@ -370,6 +422,10 @@ export default function ThemeAppearanceStudio({
             <span style={{ fontSize: '0.65rem', fontWeight: 800, opacity: 0.85 }}>
               {isDark ? 'LIGHT LOGO (FOR DARK THEME)' : 'DARK LOGO (FOR LIGHT THEME)'}
             </span>
+          </div>
+          <div className="appearance-active-pill" title="WCAG 2.2 AA Contrast Ratio">
+            <ShieldCheck size={12} />
+            <span>WCAG AA {resolvedTheme.contrastRatio}:1</span>
           </div>
           <div className="appearance-active-pill">
             <Eye size={12} />
@@ -899,25 +955,187 @@ export default function ThemeAppearanceStudio({
         </div>
       </div>
 
-      {/* ─── Row 4: Dashboard Background ─── */}
+      {/* ─── Row 4: Global Background & Wallpaper Engine ─── */}
       <section className="glass-card panel-padded background-gallery-card">
         <div className="background-gallery-head">
           <div className="head-title">
             <Layers size={13} className="text-muted-foreground" />
-            <h2>Dashboard Background</h2>
+            <h2>Dashboard Background & Global Wallpaper Engine</h2>
           </div>
-          {config.activeBackground && (
-            <button
-              onClick={() => onChange({ activeBackground: null })}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <label
               className="reset-bg-action"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}
             >
-              Reset to Theme Default
-            </button>
-          )}
+              <Upload size={12} />
+              <span>Upload Custom Wallpaper</span>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={handleCustomWallpaperUpload}
+                style={{ display: 'none' }}
+              />
+            </label>
+            {(config.activeBackground || config.wallpaperConfig) && (
+              <button
+                onClick={() => {
+                  setUploadStatus(null)
+                  onChange({ activeBackground: null, wallpaperConfig: undefined })
+                }}
+                className="reset-bg-action"
+              >
+                Reset to Theme Default
+              </button>
+            )}
+          </div>
         </div>
+
+        {/* Wallpaper Mode & Readability Controls */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+            gap: 12,
+            marginBottom: 14,
+            padding: 12,
+            borderRadius: 'var(--radius-sm)',
+            background: 'var(--bg-element)',
+            border: '1px solid var(--border-main)',
+          }}
+        >
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.72rem', fontWeight: 700 }}>
+            <span style={{ color: 'var(--text-secondary)' }}>WALLPAPER ENGINE MODE</span>
+            <select
+              aria-label="Wallpaper Engine Mode"
+              value={currentWallpaper.mode}
+              onChange={(e) => updateWallpaperConfig({ mode: e.target.value as WallpaperMode })}
+              style={{
+                padding: '6px 10px',
+                borderRadius: 6,
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-input)',
+                color: 'var(--text-primary)',
+                fontFamily: 'var(--font-main)',
+                fontSize: '0.78rem',
+              }}
+            >
+              <option value="theme-preset">Theme Preset</option>
+              <option value="solid">Solid Color</option>
+              <option value="linear-gradient">Linear Gradient</option>
+              <option value="radial-gradient">Radial Gradient</option>
+              <option value="multi-layer-gradient">Multi-Layer Gradient</option>
+              <option value="static-image">Static Image Wallpaper</option>
+              <option value="abstract-vector">Abstract Vector</option>
+              <option value="svg-pattern">SVG Architectural Pattern</option>
+              <option value="glass">Glass Ambient Surface</option>
+              <option value="custom-upload">Custom Uploaded Wallpaper</option>
+            </select>
+          </label>
+
+          {currentWallpaper.mode === 'svg-pattern' && (
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.72rem', fontWeight: 700 }}>
+              <span style={{ color: 'var(--text-secondary)' }}>SVG PATTERN PRESET</span>
+              <select
+                aria-label="SVG Pattern Preset"
+                value={currentWallpaper.patternId || 'blueprint-grid'}
+                onChange={(e) => updateWallpaperConfig({ patternId: e.target.value as WallpaperConfig['patternId'] })}
+                style={{
+                  padding: '6px 10px',
+                  borderRadius: 6,
+                  border: '1px solid var(--border-main)',
+                  background: 'var(--bg-input)',
+                  color: 'var(--text-primary)',
+                  fontFamily: 'var(--font-main)',
+                  fontSize: '0.78rem',
+                }}
+              >
+                {Object.keys(BUILTIN_SVG_PATTERNS).map((patId) => (
+                  <option key={patId} value={patId}>
+                    {patId.toUpperCase()}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.72rem', fontWeight: 700 }}>
+            <span style={{ color: 'var(--text-secondary)' }}>
+              READABILITY OVERLAY ({Math.round(currentWallpaper.overlayOpacity * 100)}%)
+            </span>
+            <input
+              type="range"
+              min="0"
+              max="0.85"
+              step="0.05"
+              value={currentWallpaper.overlayOpacity}
+              onChange={(e) => updateWallpaperConfig({ overlayOpacity: parseFloat(e.target.value) })}
+              className="nextgen-slider"
+            />
+          </label>
+
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.72rem', fontWeight: 700 }}>
+            <span style={{ color: 'var(--text-secondary)' }}>
+              BACKDROP BLUR ({currentWallpaper.blurIntensity}px)
+            </span>
+            <input
+              type="range"
+              min="0"
+              max="32"
+              step="2"
+              value={currentWallpaper.blurIntensity}
+              onChange={(e) => updateWallpaperConfig({ blurIntensity: parseInt(e.target.value, 10) })}
+              className="nextgen-slider"
+            />
+          </label>
+
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.72rem', fontWeight: 700 }}>
+            <span style={{ color: 'var(--text-secondary)' }}>
+              BRIGHTNESS / CONTRAST ({currentWallpaper.brightness}% / {currentWallpaper.contrast}%)
+            </span>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <input
+                type="range"
+                min="60"
+                max="130"
+                step="5"
+                value={currentWallpaper.brightness}
+                onChange={(e) => updateWallpaperConfig({ brightness: parseInt(e.target.value, 10) })}
+                className="nextgen-slider"
+              />
+              <input
+                type="range"
+                min="75"
+                max="130"
+                step="5"
+                value={currentWallpaper.contrast}
+                onChange={(e) => updateWallpaperConfig({ contrast: parseInt(e.target.value, 10) })}
+                className="nextgen-slider"
+              />
+            </div>
+          </label>
+        </div>
+
+        {uploadStatus && (
+          <div
+            role="status"
+            style={{
+              marginBottom: 12,
+              padding: '8px 12px',
+              borderRadius: 6,
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              background: uploadStatus.ok ? 'rgba(16, 185, 129, 0.14)' : 'rgba(239, 68, 68, 0.14)',
+              color: uploadStatus.ok ? 'var(--status-success)' : 'var(--status-danger)',
+              border: `1px solid ${uploadStatus.ok ? 'var(--status-success)' : 'var(--status-danger)'}`,
+            }}
+          >
+            {uploadStatus.message}
+          </div>
+        )}
+
         <div className="wallpaper-thumbnails-grid">
           <button
-            onClick={() => onChange({ activeBackground: null })}
+            onClick={() => onChange({ activeBackground: null, wallpaperConfig: { mode: 'theme-preset', assetRef: null } })}
             className={`wallpaper-thumb default-thumb ${!config.activeBackground ? 'active' : ''}`}
           >
             <div className="default-icon-wrap">
@@ -931,7 +1149,16 @@ export default function ThemeAppearanceStudio({
             return (
               <button
                 key={bg.id}
-                onClick={() => onChange({ activeBackground: url })}
+                onClick={() =>
+                  onChange({
+                    activeBackground: url,
+                    wallpaperConfig: {
+                      ...(config.wallpaperConfig || {}),
+                      mode: 'static-image',
+                      assetRef: url,
+                    },
+                  })
+                }
                 className={`wallpaper-thumb ${isActive ? 'active' : ''}`}
               >
                 <img src={url} alt={bg.name} className="wallpaper-img" />

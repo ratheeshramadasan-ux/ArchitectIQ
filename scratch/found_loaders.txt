@@ -1,0 +1,185 @@
+  // 4. Fetch Errors for Workbench
+  const loadErrors = useCallback(async (folderId: string, env: EnvironmentType, signal?: AbortSignal) => {
+    try {
+      const res = await fetch(
+        `/api/v1/tenants/${tenant}/control-plane/folders/${folderId}/operations/errors?environment_name=${env}`,
+        { headers: { Authorization: `Bearer ${token}` }, signal }
+      )
+      if (!res.ok) throw new Error(`Errors request failed (${res.status})`)
+      setErrorsList(await res.json())
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
+      setErrorsList([])
+    }
+  }, [tenant, token])
+
+  const loadCredentials = useCallback(async (envName?: EnvironmentType) => {
+    const env = envName || activeEnv
+    try {
+      const res = await fetch(`/api/v1/tenants/${tenant}/control-plane/credentials?environment_name=${env}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setCredentialsList(Array.isArray(data) ? data : [])
+      } else {
+        setCredentialsList([])
+      }
+    } catch {
+      setCredentialsList([])
+    }
+  }, [tenant, token, activeEnv])
+
+  const loadAssetsAndLibraries = useCallback(async (folderId?: string) => {
+    try {
+      const fParam = folderId ? `&folder_id=${folderId}` : ''
+      const [assetsRes, libsRes] = await Promise.all([
+        fetch(`/api/v1/tenants/${tenant}/control-plane/assets?is_library=false${fParam}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        }),
+        fetch(`/api/v1/tenants/${tenant}/control-plane/assets?is_library=true${fParam}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        })
+      ])
+      if (assetsRes.ok) {
+        const aData = await assetsRes.json()
+        setAssetsList(Array.isArray(aData) ? aData : [])
+      } else {
+        setAssetsList([])
+      }
+      if (libsRes.ok) {
+        const lData = await libsRes.json()
+        setLibrariesList(Array.isArray(lData) ? lData : [])
+      } else {
+        setLibrariesList([])
+      }
+    } catch {
+      setAssetsList([])
+      setLibrariesList([])
+    }
+  }, [tenant, token])
+
+  const loadJobs = useCallback(async (folderId?: string) => {
+    try {
+      const fParam = folderId ? `?folder_id=${folderId}` : ''
+      const res = await fetch(`/api/v1/tenants/${tenant}/control-plane/jobs${fParam}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setJobsList(Array.isArray(data) ? data : [])
+      } else {
+        setJobsList([])
+      }
+    } catch {
+      setJobsList([])
+    }
+  }, [tenant, token])
+
+  const loadSchedules = useCallback(async (folderId?: string) => {
+    try {
+      const fParam = folderId ? `?folder_id=${folderId}` : ''
+      const res = await fetch(`/api/v1/tenants/${tenant}/control-plane/schedules${fParam}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setSchedulesList(Array.isArray(data) ? data : [])
+      } else {
+        setSchedulesList([])
+      }
+    } catch {
+      setSchedulesList([])
+    }
+  }, [tenant, token])
+
+  const loadRuntime = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/v1/tenants/${tenant}/control-plane/runtime`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setRuntimePoolsList(Array.isArray(data) ? data : [])
+      } else {
+        setRuntimePoolsList([])
+      }
+    } catch {
+      setRuntimePoolsList([])
+    }
+  }, [tenant, token])
+
+  const loadMaintenance = useCallback(async (folderId?: string) => {
+    try {
+      const fParam = folderId ? `?folder_id=${folderId}` : ''
+      const res = await fetch(`/api/v1/tenants/${tenant}/control-plane/maintenance${fParam}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setMaintenanceList(Array.isArray(data) ? data : [])
+      } else {
+        setMaintenanceList([])
+      }
+    } catch {
+      setMaintenanceList([])
+    }
+  }, [tenant, token])
+
+  const loadGovernanceAccess = useCallback(async (folderId?: string) => {
+    try {
+      const fParam = folderId ? `?folder_id=${folderId}` : ''
+      const res = await fetch(`/api/v1/tenants/${tenant}/control-plane/governance/access${fParam}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setGovernanceUsersList(Array.isArray(data) ? data : [])
+      } else {
+        setGovernanceUsersList([])
+      }
+    } catch {
+      setGovernanceUsersList([])
+    }
+  }, [tenant, token])
+
+  // Trigger re-fetches whenever selectedFolder or activeEnv changes
+  useEffect(() => {
+    setSelectedProjectId(null)
+    setProjectsList([])
+    setErrorsList([])
+    setCredentialsList([])
+    setAssetsList([])
+    setLibrariesList([])
+    setJobsList([])
+    setSchedulesList([])
+    setRuntimePoolsList([])
+    setMaintenanceList([])
+    setGovernanceUsersList([])
+    setResourceSummary({ projects_count: 0, libraries_count: 0, assets_count: 0, credentials_count: 0, storage_usage: '0 MB of 10 GB (0%)' })
+    setKpis({ health_score: 100, unresolved_errors: 0, active_maintenance: 0, active_schedules: 0, running_executions: 0, runtime_workers: '0 Workers', cpu_pct: 0, memory_pct: 0 })
+    if (!selectedFolder) return
+
+    // Guard: ensure selectedFolder belongs to current tenant tree
+    const existsInTree = (nodes: FolderItem[]): boolean => {
+      for (const n of nodes) {
+        if (n.id === selectedFolder.id) return true
+        if (n.children && n.children.length > 0 && existsInTree(n.children)) return true
+      }
+      return false
+    }
+    if (!existsInTree(treeData)) return
+
+    const controller = new AbortController()
+    loadProjects(selectedFolder.id, activeEnv, controller.signal)
+    loadKpisAndSummary(selectedFolder.id, activeEnv, controller.signal)
+    loadErrors(selectedFolder.id, activeEnv, controller.signal)
+    loadCredentials(activeEnv)
+    loadAssetsAndLibraries(selectedFolder.id)
+    loadJobs(selectedFolder.id)
+    loadSchedules(selectedFolder.id)
+    loadRuntime()
+    loadMaintenance(selectedFolder.id)
+    loadGovernanceAccess(selectedFolder.id)
+    return () => controller.abort()
+  }, [selectedFolder, activeEnv, treeData, loadProjects, loadKpisAndSummary, loadErrors, loadCredentials, loadAssetsAndLibraries, loadJobs, loadSchedules, loadRuntime, loadMaintenance, loadGovernanceAccess])

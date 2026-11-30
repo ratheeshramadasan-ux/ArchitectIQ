@@ -1,0 +1,414 @@
+{
+  "entity_counts": {
+    "organizations": 988,
+    "platform_organizations": 2,
+    "tenants": 1190,
+    "tenant_environments": 754,
+    "organization_environments": 31,
+    "folders": 188,
+    "projects": 6,
+    "workflow_definitions": 5,
+    "workflow_versions": 2,
+    "artifacts": 6,
+    "workflow_deployments": 3,
+    "workflow_runs": 26,
+    "workflow_step_runs": 72
+  },
+  "projects": [
+    {
+      "id": "6d80a27e-ec3f-40d8-ad4a-b195ef1250af",
+      "name": "BG-Guarantee-Service-8609",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "folder_id": "f63ace1c-818c-4cd4-b3a6-3478fdfb1418",
+      "lifecycle_status": "ACTIVE",
+      "folder_name": "Bank Guarantees",
+      "parent_folder_id": "a7760579-02bc-4643-a7d8-26d7c3e69b79",
+      "folder_org_id": "e6564b9f-223d-49d9-bf1c-546b8ceeed3d",
+      "tenant_name": "Citibank Global",
+      "tenant_org_id": "e6564b9f-223d-49d9-bf1c-546b8ceeed3d"
+    },
+    {
+      "id": "22222222-3333-4444-5555-666666666661",
+      "name": "ClaimsProcessingFlow",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "folder_id": "11111111-2222-3333-4444-555555555551",
+      "lifecycle_status": "ACTIVE",
+      "folder_name": "Claims Automation",
+      "parent_folder_id": null,
+      "folder_org_id": "aa9c5e57-d10b-4526-8078-addae2c6df6a",
+      "tenant_name": "Banking Operations",
+      "tenant_org_id": "aa9c5e57-d10b-4526-8078-addae2c6df6a"
+    },
+    {
+      "id": "22222222-3333-4444-5555-666666666663",
+      "name": "ClaimsReconciliation",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "folder_id": "11111111-2222-3333-4444-555555555551",
+      "lifecycle_status": "ACTIVE",
+      "folder_name": "Claims Automation",
+      "parent_folder_id": null,
+      "folder_org_id": "aa9c5e57-d10b-4526-8078-addae2c6df6a",
+      "tenant_name": "Banking Operations",
+      "tenant_org_id": "aa9c5e57-d10b-4526-8078-addae2c6df6a"
+    },
+    {
+      "id": "4f1b6403-6934-4518-a378-1fa4fd6500ed",
+      "name": "Hello Message",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "folder_id": "a85ab778-0848-4c6f-a907-c6f1b216a103",
+      "lifecycle_status": "ACTIVE",
+      "folder_name": "Payments & Fund Transfers",
+      "parent_folder_id": null,
+      "folder_org_id": "e6564b9f-223d-49d9-bf1c-546b8ceeed3d",
+      "tenant_name": "Citibank Global",
+      "tenant_org_id": "e6564b9f-223d-49d9-bf1c-546b8ceeed3d"
+    },
+    {
+      "id": "737f336e-6845-4de3-91ea-b5db80a33090",
+      "name": "LC-Issuance-Pipeline",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "folder_id": "6c711f0b-57f8-4626-8364-ac78d5f85af7",
+      "lifecycle_status": "ACTIVE",
+      "folder_name": "Letter of Credit Issuance",
+      "parent_folder_id": "a7760579-02bc-4643-a7d8-26d7c3e69b79",
+      "folder_org_id": "e6564b9f-223d-49d9-bf1c-546b8ceeed3d",
+      "tenant_name": "Citibank Global",
+      "tenant_org_id": "e6564b9f-223d-49d9-bf1c-546b8ceeed3d"
+    },
+    {
+      "id": "22222222-3333-4444-5555-666666666662",
+      "name": "ProviderValidation",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "folder_id": "11111111-2222-3333-4444-555555555551",
+      "lifecycle_status": "ACTIVE",
+      "folder_name": "Claims Automation",
+      "parent_folder_id": null,
+      "folder_org_id": "aa9c5e57-d10b-4526-8078-addae2c6df6a",
+      "tenant_name": "Banking Operations",
+      "tenant_org_id": "aa9c5e57-d10b-4526-8078-addae2c6df6a"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "4a3cac26-e2ee-492b-8a00-5a3db1ca899b",
+      "name": "BG-Guarantee-Service-8609.flow",
+      "project_id": "6d80a27e-ec3f-40d8-ad4a-b195ef1250af",
+      "current_version": 1,
+      "status": "DRAFT",
+      "project_name": "BG-Guarantee-Service-8609",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "versions": [
+        {
+          "version": 1,
+          "status": "DRAFT",
+          "change_summary": "Initial artifact creation",
+          "var_count": 0,
+          "arg_count": 0,
+          "node_count": 0
+        }
+      ]
+    },
+    {
+      "id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "name": "ClaimsProcessingFlow",
+      "project_id": "22222222-3333-4444-5555-666666666661",
+      "current_version": 4,
+      "status": "PUBLISHED",
+      "project_name": "ClaimsProcessingFlow",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "versions": []
+    },
+    {
+      "id": "b61a76fa-f42e-41d3-9665-836cfc323bfd",
+      "name": "ClaimsReconciliation",
+      "project_id": "22222222-3333-4444-5555-666666666663",
+      "current_version": 3,
+      "status": "PUBLISHED",
+      "project_name": "ClaimsReconciliation",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "versions": []
+    },
+    {
+      "id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "name": "Hello Message-Flow",
+      "project_id": "4f1b6403-6934-4518-a378-1fa4fd6500ed",
+      "current_version": 1,
+      "status": "DRAFT",
+      "project_name": "Hello Message",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "versions": [
+        {
+          "version": 1,
+          "status": "DRAFT",
+          "change_summary": "Initial artifact creation",
+          "var_count": 3,
+          "arg_count": 0,
+          "node_count": 7
+        }
+      ]
+    },
+    {
+      "id": "fc788356-4455-4160-abf2-fc2805013b9c",
+      "name": "ProviderValidation",
+      "project_id": "22222222-3333-4444-5555-666666666662",
+      "current_version": 2,
+      "status": "PUBLISHED",
+      "project_name": "ProviderValidation",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "versions": []
+    }
+  ],
+  "deployments": [
+    {
+      "id": "33333333-4444-5555-6666-777777777771",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 4,
+      "source_environment": "DEV",
+      "target_environment": "DEV",
+      "status": "ACTIVE",
+      "package_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "promoted_by": null,
+      "created_at": "2026-11-17T19:59:41.893011+00:00",
+      "environment_id": "955f80d9-ee6d-46c9-8f04-fff721e9e7f0",
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "33333333-4444-5555-6666-777777777772",
+      "workflow_id": "fc788356-4455-4160-abf2-fc2805013b9c",
+      "workflow_version": 2,
+      "source_environment": "DEV",
+      "target_environment": "DEV",
+      "status": "ACTIVE",
+      "package_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "promoted_by": null,
+      "created_at": "2026-11-16T21:59:41.893011+00:00",
+      "environment_id": "955f80d9-ee6d-46c9-8f04-fff721e9e7f0",
+      "workflow_name": "ProviderValidation"
+    },
+    {
+      "id": "33333333-4444-5555-6666-777777777773",
+      "workflow_id": "b61a76fa-f42e-41d3-9665-836cfc323bfd",
+      "workflow_version": 3,
+      "source_environment": "DEV",
+      "target_environment": "DEV",
+      "status": "ACTIVE",
+      "package_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "promoted_by": null,
+      "created_at": "2026-11-15T21:59:41.893011+00:00",
+      "environment_id": "955f80d9-ee6d-46c9-8f04-fff721e9e7f0",
+      "workflow_name": "ClaimsReconciliation"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "1d7a3538-1f61-49fb-a70a-e0e5769ef8c1",
+      "name": "Claims Validation Schema",
+      "artifact_type": "SCHEMA",
+      "scope_level": "FOLDER",
+      "scope_id": "f57a6a03-23e0-4d3f-bba3-f09ebcf5af4b",
+      "tenant_id": "a4cd045b-377d-4276-8abf-0324bd8167ce",
+      "version": "1.0.0",
+      "created_at": "2026-10-27T15:21:24.755313+00:00",
+      "created_by": "0dba21e4-1e7f-4235-9401-8f5638b85446"
+    },
+    {
+      "id": "c2cfac3b-a8a4-4600-99d4-c49065258039",
+      "name": "Claims Validation Schema",
+      "artifact_type": "SCHEMA",
+      "scope_level": "FOLDER",
+      "scope_id": "3f3c6e04-4a2a-4ad4-a6d8-9c007e489336",
+      "tenant_id": "61e50563-5654-4f59-bf9a-536ddfd5c3c9",
+      "version": "1.0.0",
+      "created_at": "2026-10-26T19:27:43.320200+00:00",
+      "created_by": "02dd4ff4-dec2-4bdd-872a-992f99668d31"
+    },
+    {
+      "id": "08e08809-4637-443d-86a7-c24d727ebdb1",
+      "name": "Claims Validation Schema",
+      "artifact_type": "SCHEMA",
+      "scope_level": "FOLDER",
+      "scope_id": "df780f69-00ce-4798-b6fb-6be09c5bdeb3",
+      "tenant_id": "fa6abab2-ba71-4215-a1c6-8041b918d21d",
+      "version": "1.0.0",
+      "created_at": "2026-10-26T19:20:05.553951+00:00",
+      "created_by": "40868a94-2954-4e42-8af2-ce6c762807d5"
+    },
+    {
+      "id": "d259c3e5-6ae0-48eb-8fa4-6809914b93be",
+      "name": "Claims Validation Schema",
+      "artifact_type": "SCHEMA",
+      "scope_level": "FOLDER",
+      "scope_id": "ed7e4ed0-3cd8-4e6c-a093-092ac20b4384",
+      "tenant_id": "8e973233-c74d-4dcd-907f-aae9eadeaf3d",
+      "version": "1.0.0",
+      "created_at": "2026-10-26T19:12:02.577239+00:00",
+      "created_by": "2f8e21e0-ec24-44a4-9999-5cae81d8a23f"
+    },
+    {
+      "id": "d9cf939f-407a-4e1f-9544-75955d47414f",
+      "name": "Claims Validation Schema",
+      "artifact_type": "SCHEMA",
+      "scope_level": "FOLDER",
+      "scope_id": "8cff4d7d-f0c4-4d65-be80-a58968c00319",
+      "tenant_id": "66931f23-cb79-4ba9-9ccd-f544561f6217",
+      "version": "1.0.0",
+      "created_at": "2026-10-26T05:29:59.894929+00:00",
+      "created_by": "19d0aee4-6d95-4c96-b102-57862bfd8b41"
+    },
+    {
+      "id": "a5b34903-8a7c-46f0-96d2-15fcf6ada6f4",
+      "name": "Claims Validation Schema",
+      "artifact_type": "SCHEMA",
+      "scope_level": "FOLDER",
+      "scope_id": "d55be6cb-8599-4a17-b117-970cec562340",
+      "tenant_id": "ab98153c-135f-4af0-ade6-541770258c1e",
+      "version": "1.0.0",
+      "created_at": "2026-10-26T05:11:22.135155+00:00",
+      "created_by": "24ba4a88-d8ed-4baf-83c4-9b15d662f550"
+    }
+  ],
+  "orphan_records": {
+    "orphan_projects": 0,
+    "orphan_workflows": 0,
+    "orphan_workflow_versions": 0,
+    "orphan_deployments": 0,
+    "orphan_runs": 0
+  },
+  "distinct_environments": {
+    "tenant_environments": [
+      "CANARY",
+      "DEV",
+      "PROD",
+      "TEST",
+      "UAT"
+    ],
+    "organization_environments": [
+      "DEV",
+      "PROD",
+      "TEST",
+      "UAT"
+    ]
+  },
+  "recent_runs": [
+    {
+      "id": "92532fa3-beb0-442b-952e-996bc959df08",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-23T02:25:56.549470+00:00",
+      "completed_at": "2026-11-23T02:25:56.549474+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "fd86b029-66b9-4f6e-a188-5ed6a874b9f1",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-22T01:55:45.321300+00:00",
+      "completed_at": "2026-11-22T01:55:45.321302+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "62481908-8cb1-4eea-8c2d-00e8ea4441dc",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-22T01:49:08.670688+00:00",
+      "completed_at": "2026-11-22T01:49:08.670690+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "e6db6e8e-0876-4b2b-839e-ef2de6bef202",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-22T01:48:47.206312+00:00",
+      "completed_at": "2026-11-22T01:48:47.206315+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "5d37f77a-adad-49df-a56a-8e5c37a3549f",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-22T01:43:16.486993+00:00",
+      "completed_at": "2026-11-22T01:43:16.486995+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "a0a277a2-e30a-4710-a06f-9a2ae73650f1",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-22T01:40:21.177706+00:00",
+      "completed_at": "2026-11-22T01:40:21.177708+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "4dd99f98-9f0b-49f5-a5d4-956dc2f9d424",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-22T01:40:18.835029+00:00",
+      "completed_at": "2026-11-22T01:40:18.835032+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "51fa9410-fd92-4552-81fb-e77c36d198db",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-21T20:56:46.489315+00:00",
+      "completed_at": "2026-11-21T20:56:46.489317+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "474b4ed8-6f07-454f-b5f0-6cc590a152df",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-21T20:56:43.215680+00:00",
+      "completed_at": "2026-11-21T20:56:43.215683+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    },
+    {
+      "id": "9eb406c4-b585-4c12-9a0c-325f8101244e",
+      "workflow_id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "workflow_version": 1,
+      "status": "COMPLETED",
+      "trigger_type": "MANUAL",
+      "duration_ms": null,
+      "started_at": "2026-11-21T18:13:04.120646+00:00",
+      "completed_at": "2026-11-21T18:13:04.120648+00:00",
+      "error_message": null,
+      "workflow_name": "ClaimsProcessingFlow"
+    }
+  ]
+}

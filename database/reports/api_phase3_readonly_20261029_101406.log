@@ -1,0 +1,28 @@
+PASS | DATABASE_URL | Redirected to architectiq_api_test as architectiq
+PASS | APP_DATABASE_URL | Redirected to architectiq_api_test as architectiq_app
+PASS | IAM_DATABASE_URL | Redirected to architectiq_api_test as architectiq_iam_login
+PASS | AUDIT_DATABASE_URL | Redirected to architectiq_api_test as architectiq_audit_writer
+PASS | identity_DATABASE_URL | architectiq_api_test / architectiq
+PASS | identity_APP_DATABASE_URL | architectiq_api_test / architectiq_app
+PASS | identity_IAM_DATABASE_URL | architectiq_api_test / architectiq_iam_login
+PASS | identity_AUDIT_DATABASE_URL | architectiq_api_test / architectiq_audit_writer
+PASS | capture_security_inventory | 12 capture tables, RLS enabled, 83 policies, M180 revision
+PASS | restricted_app_role | Non-superuser, non-BYPASSRLS
+INFO | capture_select_grants | 12 of 12 capture tables grant SELECT to runtime role
+PASS | no_tenant_context_capture_agent_enrollments | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_agents | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_application_catalog | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_events | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_evidence | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_policy_rules | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_process_steps | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_profiles | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_redaction_regions | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_session_applications | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_session_videos | 0 visible rows without tenant context
+PASS | no_tenant_context_capture_sessions | 0 visible rows without tenant context
+BLOCKED | two_tenant_behavior | No seeded cross-tenant fixtures: negative read/write behavior unverified
+BLOCKED | functional_api_tests | No pytest or HTTP test bodies executed
+BLOCKED | external_integration_tests | No external service calls attempted
+RESULT_JSON=[{"status": "PASS", "check": "DATABASE_URL", "detail": "Redirected to architectiq_api_test as architectiq"}, {"status": "PASS", "check": "APP_DATABASE_URL", "detail": "Redirected to architectiq_api_test as architectiq_app"}, {"status": "PASS", "check": "IAM_DATABASE_URL", "detail": "Redirected to architectiq_api_test as architectiq_iam_login"}, {"status": "PASS", "check": "AUDIT_DATABASE_URL", "detail": "Redirected to architectiq_api_test as architectiq_audit_writer"}, {"status": "PASS", "check": "identity_DATABASE_URL", "detail": "architectiq_api_test / architectiq"}, {"status": "PASS", "check": "identity_APP_DATABASE_URL", "detail": "architectiq_api_test / architectiq_app"}, {"status": "PASS", "check": "identity_IAM_DATABASE_URL", "detail": "architectiq_api_test / architectiq_iam_login"}, {"status": "PASS", "check": "identity_AUDIT_DATABASE_URL", "detail": "architectiq_api_test / architectiq_audit_writer"}, {"status": "PASS", "check": "capture_security_inventory", "detail": "12 capture tables, RLS enabled, 83 policies, M180 revision"}, {"status": "PASS", "check": "restricted_app_role", "detail": "Non-superuser, non-BYPASSRLS"}, {"status": "INFO", "check": "capture_select_grants", "detail": "12 of 12 capture tables grant SELECT to runtime role"}, {"status": "PASS", "check": "no_tenant_context_capture_agent_enrollments", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_agents", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_application_catalog", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_events", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_evidence", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_policy_rules", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_process_steps", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_profiles", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_redaction_regions", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_session_applications", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_session_videos", "detail": "0 visible rows without tenant context"}, {"status": "PASS", "check": "no_tenant_context_capture_sessions", "detail": "0 visible rows without tenant context"}, {"status": "BLOCKED", "check": "two_tenant_behavior", "detail": "No seeded cross-tenant fixtures: negative read/write behavior unverified"}, {"status": "BLOCKED", "check": "functional_api_tests", "detail": "No pytest or HTTP test bodies executed"}, {"status": "BLOCKED", "check": "external_integration_tests", "detail": "No external service calls attempted"}]
+RESULT: READ-ONLY SECURITY PROBE COMPLETED; FUNCTIONAL TESTS STILL GATED

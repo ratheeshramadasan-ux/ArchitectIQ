@@ -34,6 +34,16 @@ namespace ArchitectIQ.Capture.Agent
 
         public Guid? CurrentSessionId => _isRecording ? _currentSessionId : null;
         public bool IsRecording => _isRecording;
+        public bool IsPaused => _isPaused;
+        public TimeSpan ElapsedTime => _stopwatch.Elapsed;
+
+        public Guid? CaptureManualScreenshot()
+        {
+            var pos = System.Windows.Forms.Cursor.Position;
+            var id = CaptureAndUploadScreenshot(pos.X, pos.Y, null);
+            LogMessage?.Invoke($"[PCS Recorder] Manual screenshot captured (Evidence ID: {id}).");
+            return id;
+        }
 
         public AutomationRecorder(EvidenceUploader uploader)
         {

@@ -4,18 +4,23 @@
            Manufacturer="ArchitectIQ"
            Version="1.0.0.0"
            UpgradeCode="5B33A78E-1C42-4A73-A3B5-F27E9F9C3E14"
-           Scope="perMachine">
+           Scope="perUser">
 
     <MajorUpgrade DowngradeErrorMessage="A newer version of ArchitectIQ Process Capture Agent is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
-    <!-- Public MSI Configuration Properties for Silent GPO/Intune Deployment -->
+    <!-- Application Brand Icon for Add/Remove Programs and Windows Shell -->
+    <Icon Id="AppIcon" SourceFile="$(var.ProjectDir)app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPHELPLINK" Value="https://architectiq.io" />
+
+    <!-- Public MSI Configuration Properties for Silent Deployment -->
     <Property Id="SERVER_URL" Value="http://localhost:8000" />
     <Property Id="TENANT_ID" Secure="yes" />
     <Property Id="ENROLL_TOKEN" Secure="yes" />
 
-    <!-- Standard Directories -->
-    <StandardDirectory Id="ProgramFiles64Folder">
+    <!-- Standard Directories for perUser installation (No Admin / UAC Elevation required) -->
+    <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="CompanyFolder" Name="ArchitectIQ">
         <Directory Id="INSTALLFOLDER" Name="ProcessCaptureAgent" />
       </Directory>
@@ -24,6 +29,8 @@
     <StandardDirectory Id="ProgramMenuFolder">
       <Directory Id="ApplicationProgramsFolder" Name="ArchitectIQ" />
     </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
 
     <!-- Component Definitions -->
     <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
@@ -45,26 +52,27 @@
                   Description="Enterprise-governed process capture and desktop recording agent"
                   Target="[#AgentExe]"
                   WorkingDirectory="INSTALLFOLDER"
-                  Directory="ApplicationProgramsFolder" />
-        <RemoveFolder Id="CleanUpShortCut" Directory="ApplicationProgramsFolder" On="uninstall" />
+                  Directory="ApplicationProgramsFolder"
+                  Icon="AppIcon" />
+
+        <!-- Desktop Shortcut -->
+        <Shortcut Id="ApplicationDesktopShortcut"
+                  Name="ArchitectIQ Process Capture Agent"
+                  Description="Enterprise-governed process capture and desktop recording agent"
+                  Target="[#AgentExe]"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Directory="DesktopFolder"
+                  Icon="AppIcon" />
+
+        <RemoveFolder Id="CleanUpStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
       </Component>
 
-      <Component Id="AgentDllComponent" Guid="A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D">
-        <File Id="AgentDll" Source="$(var.TargetDir)ArchitectIQ.Capture.Agent.dll" KeyPath="yes" />
+      <!-- App Icon Asset -->
+      <Component Id="AppIconComponent" Guid="A7F2D1E8-6C3B-49A1-94E5-B8C2D3E4F5A6">
+        <File Id="AppIconFile" Source="$(var.ProjectDir)app.ico" KeyPath="yes" />
       </Component>
 
-      <Component Id="AgentRuntimeConfigComponent" Guid="B2C3D4E5-F6A7-4B8C-9D0E-1F2A3B4C5D6E">
-        <File Id="AgentRuntimeConfig" Source="$(var.TargetDir)ArchitectIQ.Capture.Agent.runtimeconfig.json" KeyPath="yes" />
-      </Component>
-
-      <Component Id="AgentDepsJsonComponent" Guid="C3D4E5F6-A7B8-4C9D-0E1F-2A3B4C5D6E7F">
-        <File Id="AgentDepsJson" Source="$(var.TargetDir)ArchitectIQ.Capture.Agent.deps.json" KeyPath="yes" />
-      </Component>
-
-      <Component Id="SystemManagementDllComponent" Guid="D4E5F6A7-B8C9-4D0E-1F2A-3B4C5D6E7F8A">
-        <File Id="SystemManagementDll" Source="$(var.TargetDir)System.Management.dll" KeyPath="yes" />
-      </Component>
-
+      <!-- Windows Application Manifest -->
       <Component Id="AppManifestComponent" Guid="82C5D194-27BF-4C18-97F2-72E5D06A1C49">
         <File Id="AppManifestFile" Source="$(var.ProjectDir)app.manifest" KeyPath="yes" />
       </Component>
@@ -74,5 +82,18 @@
     <Feature Id="MainFeature" Title="ArchitectIQ Capture Agent Runtime" Level="1">
       <ComponentGroupRef Id="ProductComponents" />
     </Feature>
+
+    <!-- Launch Agent Immediately Upon Installation Completion in Interactive User Shell -->
+    <CustomAction Id="LaunchAppOnInstall"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="[SystemFolder]cmd.exe /c start &quot;&quot; &quot;[#AgentExe]&quot;"
+                  Execute="immediate"
+                  Impersonate="yes"
+                  Return="asyncNoWait" />
+
+    <InstallExecuteSequence>
+      <Custom Action="LaunchAppOnInstall" After="InstallFinalize" Condition="NOT Installed" />
+    </InstallExecuteSequence>
+
   </Package>
 </Wix>

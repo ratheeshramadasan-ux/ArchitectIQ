@@ -18,6 +18,7 @@ import {
 export interface ProcessCaptureAdminProps {
   token: string
   tenant?: { id: string; name: string } | null
+  currentEnv?: string
 }
 
 interface OverviewMetrics {
@@ -50,6 +51,18 @@ interface ApplicationCatalogItem {
   created_at: string
 }
 
+interface PolicyRuleItem {
+  id: string
+  tier_level: string
+  rule_name: string
+  pattern_type: string
+  pattern_expression?: string | null
+  is_mandatory: boolean
+  applies_to_metadata: boolean
+  applies_to_images: boolean
+  created_at: string
+}
+
 interface AgentItem {
   id: string
   agent_hostname: string
@@ -74,6 +87,15 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
   // Modals
   const [showAddAppModal, setShowAddAppModal] = useState<boolean>(false)
   const [showEnrollModal, setShowEnrollModal] = useState<boolean>(false)
+  const [showAddPolicyModal, setShowAddPolicyModal] = useState<boolean>(false)
+
+  // Policy rules state
+  const [policyRules, setPolicyRules] = useState<PolicyRuleItem[]>([])
+  const [newRuleName, setNewRuleName] = useState<string>('')
+  const [newRuleType, setNewRuleType] = useState<string>('REGEX')
+  const [newRulePattern, setNewRulePattern] = useState<string>('')
+  const [newRuleScope, setNewRuleScope] = useState<'METADATA' | 'IMAGES' | 'BOTH'>('BOTH')
+  const [newRuleMandatory, setNewRuleMandatory] = useState<boolean>(false)
 
   // Add App Form State
   const [newAppName, setNewAppName] = useState<string>('')
@@ -83,6 +105,73 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
 
   // Enroll Device State
   const [deviceUserCode, setDeviceUserCode] = useState<string>('')
+
+  // Fetch Policy Rules
+  const fetchPolicies = async () => {
+    try {
+      const res = await fetch(`/api/v1/capture/admin/policies?tenant_id=${activeTenantId}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setPolicyRules(Array.isArray(data) ? data : (data.rules || data.policy_rules || []))
+      }
+    } catch (err) {
+      console.error('Failed to load policies:', err)
+    }
+  }
+
+  const handleCreatePolicy = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!newRuleName.trim()) return
+    try {
+      const res = await fetch('/api/v1/capture/admin/policies', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          tier_level: 'TENANT',
+          tenant_id: activeTenantId,
+          rule_name: newRuleName.trim(),
+          pattern_type: newRuleType,
+          pattern_expression: newRulePattern.trim() || null,
+          is_mandatory: newRuleMandatory,
+          applies_to_metadata: newRuleScope === 'METADATA' || newRuleScope === 'BOTH',
+          applies_to_images: newRuleScope === 'IMAGES' || newRuleScope === 'BOTH'
+        })
+      })
+      if (!res.ok) {
+        const errData = await res.json()
+        throw new Error(errData.detail || 'Failed to create policy rule')
+      }
+      setFeedback({ type: 'success', text: `PII Filter '${newRuleName.trim()}' created successfully.` })
+      setNewRuleName('')
+      setNewRulePattern('')
+      setShowAddPolicyModal(false)
+      fetchPolicies()
+    } catch (err: any) {
+      setFeedback({ type: 'error', text: err.message || 'Failed to create policy rule' })
+    }
+  }
+
+  const handleDeletePolicy = async (ruleId: string) => {
+    try {
+      const res = await fetch(`/api/v1/capture/admin/policies/${ruleId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      if (!res.ok) {
+        const err = await res.json()
+        throw new Error(err.detail || 'Cannot delete policy rule')
+      }
+      setFeedback({ type: 'success', text: 'Policy rule removed.' })
+      fetchPolicies()
+    } catch (err: any) {
+      setFeedback({ type: 'error', text: err.message || 'Failed to delete policy rule' })
+    }
+  }
 
   // Fetch Overview Metrics
   const fetchOverview = async () => {
@@ -133,6 +222,7 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
     fetchOverview()
     fetchApps()
     fetchAgents()
+    fetchPolicies()
   }, [activeTenantId, token])
 
   // Handle Add App
@@ -293,7 +383,7 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
             <span>Authorize Device Code</span>
           </button>
           <a
-            href="/downloads/ArchitectIQ-CaptureAgent-Setup.msi"
+            href="/api/v1/capture/agents/installer"
             download
             className="primary-button"
             style={{
@@ -480,7 +570,7 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
                 {apps.map(a => (
                   <tr key={a.id} style={{ borderBottom: '1px solid color-mix(in srgb, var(--border) 50%, transparent)' }}>
                     <td style={{ padding: '8px 10px', fontWeight: 700 }}>{a.name}</td>
-                    <td style={{ padding: '8px 10px', fontFamily: 'monospace' }}>{a.executable_name}</td>
+                    <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)' }}>{a.executable_name}</td>
                     <td style={{ padding: '8px 10px', color: 'var(--muted-foreground)' }}>{a.publisher_signature || 'Standard OS / Generic'}</td>
                     <td style={{ padding: '8px 10px' }}>{a.classification}</td>
                     <td style={{ padding: '8px 10px' }}>
@@ -514,45 +604,119 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
           </div>
         )}
 
-        {/* 3. CAPTURE POLICIES TAB */}
+        {/* 3. CAPTURE POLICIES & CUSTOM PII FILTERS TAB */}
         {activeTab === 'POLICIES' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 1000 }}>
-            <h3 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>Multi-Tier Governance &amp; Policy Rules</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {[
-                { name: 'PCI-DSS PAN Payment Card Redaction', type: 'LUHN_CARD', tier: 'PLATFORM (Mandatory)', scope: 'Metadata & Video Frames' },
-                { name: 'US Social Security Number (SSN)', type: 'US_SSN', tier: 'PLATFORM (Mandatory)', scope: 'OCR & Structured Fields' },
-                { name: 'Canadian Social Insurance Number (SIN)', type: 'CA_SIN', tier: 'PLATFORM (Mandatory)', scope: 'OCR & Structured Fields' },
-                { name: 'UI Password Suppression', type: 'UI_PASSWORD', tier: 'PLATFORM (Mandatory)', scope: 'Keystrokes & Accessibility' },
-                { name: 'Bearer & OAuth Authorization Tokens', type: 'REGEX', tier: 'PLATFORM (Mandatory)', scope: 'HTTP & DOM Attributes' }
-              ].map((p, idx) => (
-                <div
-                  key={idx}
-                  className="glass-card"
-                  style={{
-                    padding: 12,
-                    borderRadius: 6,
-                    background: 'var(--card)',
-                    border: '1px solid var(--border)',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Lock size={15} color="#10b981" />
-                    <div>
-                      <strong style={{ fontSize: '0.8rem' }}>{p.name}</strong>
-                      <span style={{ fontSize: '0.72rem', color: 'var(--muted-foreground)', marginLeft: 8 }}>
-                        Pattern: <code>{p.type}</code> · Scope: {p.scope}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>Multi-Tier Governance &amp; Custom PII Filters</h3>
+                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--muted-foreground)' }}>
+                  Platform security baseline and tenant-customized PII detection, redaction regexes, and sensitive token rules.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowAddPolicyModal(true)}
+                className="primary-button"
+                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', fontSize: '0.76rem' }}
+              >
+                <Plus size={14} />
+                <span>+ Add Custom PII Filter</span>
+              </button>
+            </div>
+
+            {/* Platform Mandatory Rules */}
+            <div>
+              <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#10b981', display: 'block', marginBottom: 6 }}>
+                Platform Mandatory Baseline (Non-Bypassable):
+              </span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {[
+                  { name: 'PCI-DSS PAN Payment Card Redaction', type: 'LUHN_CARD', tier: 'PLATFORM (Mandatory)', scope: 'Metadata & Video Frames' },
+                  { name: 'US Social Security Number (SSN)', type: 'US_SSN', tier: 'PLATFORM (Mandatory)', scope: 'OCR & Structured Fields' },
+                  { name: 'Canadian Social Insurance Number (SIN)', type: 'CA_SIN', tier: 'PLATFORM (Mandatory)', scope: 'OCR & Structured Fields' },
+                  { name: 'UI Password Suppression', type: 'UI_PASSWORD', tier: 'PLATFORM (Mandatory)', scope: 'Keystrokes & Accessibility' },
+                  { name: 'Bearer & OAuth Authorization Tokens', type: 'REGEX', tier: 'PLATFORM (Mandatory)', scope: 'HTTP & DOM Attributes' }
+                ].map((p, idx) => (
+                  <div
+                    key={idx}
+                    className="glass-card"
+                    style={{
+                      padding: 10,
+                      borderRadius: 6,
+                      background: 'var(--card)',
+                      border: '1px solid var(--border)',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <Lock size={14} color="#10b981" />
+                      <div>
+                        <strong style={{ fontSize: '0.78rem' }}>{p.name}</strong>
+                        <span style={{ fontSize: '0.72rem', color: 'var(--muted-foreground)', marginLeft: 8 }}>
+                          Pattern: <code>{p.type}</code> · Scope: {p.scope}
+                        </span>
+                      </div>
+                    </div>
+                    <span style={{ fontSize: '0.66rem', fontWeight: 800, color: '#10b981', background: 'rgba(16, 185, 129, 0.15)', padding: '2px 8px', borderRadius: 4 }}>
+                      {p.tier}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Tenant Custom PII Rules */}
+            <div style={{ marginTop: 8 }}>
+              <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--accent, #BA9731)', display: 'block', marginBottom: 6 }}>
+                Tenant Custom PII &amp; Redaction Filters ({(Array.isArray(policyRules) ? policyRules : []).filter(r => r.tier_level === 'TENANT').length}):
+              </span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {(Array.isArray(policyRules) ? policyRules : []).filter(r => r.tier_level === 'TENANT').map(rule => (
+                  <div
+                    key={rule.id}
+                    className="glass-card"
+                    style={{
+                      padding: 10,
+                      borderRadius: 6,
+                      background: 'var(--card)',
+                      border: '1px solid var(--border)',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <Shield size={14} color="var(--accent, #BA9731)" />
+                      <div>
+                        <strong style={{ fontSize: '0.78rem' }}>{rule.rule_name}</strong>
+                        <span style={{ fontSize: '0.72rem', color: 'var(--muted-foreground)', marginLeft: 8 }}>
+                          Type: <code>{rule.pattern_type}</code>
+                          {rule.pattern_expression && <span> · Pattern: <code>{rule.pattern_expression}</code></span>}
+                          <span> · Scope: {rule.applies_to_metadata && rule.applies_to_images ? 'Telemetry & Keyframes' : rule.applies_to_images ? 'Keyframes Only' : 'Telemetry Only'}</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--accent, #BA9731)', background: 'rgba(186, 151, 49, 0.15)', padding: '2px 8px', borderRadius: 4 }}>
+                        TENANT CUSTOM
                       </span>
+                      <button
+                        onClick={() => handleDeletePolicy(rule.id)}
+                        style={{ background: 'transparent', border: '1px solid rgba(239,68,68,0.3)', color: '#ef4444', borderRadius: 4, padding: '2px 6px', fontSize: '0.68rem', cursor: 'pointer' }}
+                      >
+                        Delete
+                      </button>
                     </div>
                   </div>
-                  <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#10b981', background: 'rgba(16, 185, 129, 0.15)', padding: '2px 8px', borderRadius: 4 }}>
-                    {p.tier}
-                  </span>
-                </div>
-              ))}
+                ))}
+                {(Array.isArray(policyRules) ? policyRules : []).filter(r => r.tier_level === 'TENANT').length === 0 && (
+                  <div style={{ padding: 14, background: 'var(--card)', border: '1px dashed var(--border)', borderRadius: 6, textAlign: 'center', fontSize: '0.74rem', color: 'var(--muted-foreground)' }}>
+                    No custom PII filters defined yet for this tenant. Click <strong>+ Add Custom PII Filter</strong> to configure organization-specific account numbers, tax identifiers, or token patterns.
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -784,7 +948,90 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
         </div>
       )}
 
-      {/* MODAL: AUTHORIZE DEVICE ENROLLMENT */}
+      {/* MODAL: ADD CUSTOM PII FILTER */}
+      {showAddPolicyModal && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div className="glass-card" style={{ width: 480, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: 20, color: 'var(--foreground)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Shield size={17} color="var(--accent, #BA9731)" />
+                <h3 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>Create Custom PII / Redaction Filter</h3>
+              </div>
+              <button onClick={() => setShowAddPolicyModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--muted-foreground)', cursor: 'pointer' }}>
+                <X size={16} />
+              </button>
+            </div>
+            <form onSubmit={handleCreatePolicy} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: 3 }}>Filter Rule Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Customer Bank Account Number (IBAN)"
+                  value={newRuleName}
+                  onChange={e => setNewRuleName(e.target.value)}
+                  style={{ width: '100%', padding: '6px 8px', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--foreground)', fontSize: '0.78rem' }}
+                />
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: 3 }}>Sensitivity Type</label>
+                  <select
+                    value={newRuleType}
+                    onChange={e => setNewRuleType(e.target.value)}
+                    style={{ width: '100%', padding: '6px 8px', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--foreground)', fontSize: '0.78rem' }}
+                  >
+                    <option value="REGEX">REGEX Pattern</option>
+                    <option value="CUSTOM_PII">Custom PII Expression</option>
+                    <option value="CONFIDENTIAL_FINANCIAL">Confidential Financial Figure</option>
+                    <option value="PII_NAME">Personal Customer Name / Identity</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: 3 }}>Redaction Scope</label>
+                  <select
+                    value={newRuleScope}
+                    onChange={e => setNewRuleScope(e.target.value as any)}
+                    style={{ width: '100%', padding: '6px 8px', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--foreground)', fontSize: '0.78rem' }}
+                  >
+                    <option value="BOTH">Both Telemetry &amp; Keyframes</option>
+                    <option value="METADATA">Structured Telemetry Only</option>
+                    <option value="IMAGES">Video Keyframes &amp; OCR Only</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: 3 }}>Regular Expression Pattern</label>
+                <input
+                  type="text"
+                  placeholder="e.g. \b[A-Z]{2}\d{2}[A-Z0-9]{4}\d{7}\b"
+                  value={newRulePattern}
+                  onChange={e => setNewRulePattern(e.target.value)}
+                  style={{ width: '100%', padding: '6px 8px', background: 'var(--background)', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--foreground)', fontSize: '0.78rem' }}
+                />
+              </div>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={newRuleMandatory}
+                  onChange={e => setNewRuleMandatory(e.target.checked)}
+                />
+                <span>Mandatory enforcement across all tenant capture sessions</span>
+              </label>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 10 }}>
+                <button type="button" onClick={() => setShowAddPolicyModal(false)} className="secondary-button" style={{ padding: '5px 12px', fontSize: '0.76rem' }}>
+                  Cancel
+                </button>
+                <button type="submit" className="primary-button" style={{ padding: '5px 14px', fontSize: '0.76rem' }}>
+                  Save PII Filter
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: ENROLL NEW CAPTURE AGENT (PCS-01) */}
       {showEnrollModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
           <div className="glass-card" style={{ width: 440, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: 18, color: 'var(--foreground)' }}>
@@ -819,7 +1066,7 @@ export const ProcessCaptureAdmin: React.FC<ProcessCaptureAdminProps> = ({ token,
                     color: 'var(--foreground)',
                     fontSize: '1rem',
                     textAlign: 'center',
-                    fontFamily: 'monospace',
+                    fontFamily: 'var(--font-mono)',
                     letterSpacing: '0.15em',
                     fontWeight: 800
                   }}

@@ -256,7 +256,7 @@ export default function TenantIntegrationsStudio({
                           </span>
                         </td>
                         <td>{bot.assignedFolder}</td>
-                        <td style={{ fontFamily: 'monospace', fontSize: '0.65rem' }}>
+                        <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem' }}>
                           {bot.ipAddress} ({bot.hostname})
                         </td>
                         <td style={{ fontSize: '0.65rem' }}>

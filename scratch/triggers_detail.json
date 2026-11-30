@@ -1,0 +1,856 @@
+{
+  "FLOW_START": {
+    "id": "FLOW_START",
+    "name": "Start",
+    "category": "Triggers & Events",
+    "subcategory": "Lifecycle",
+    "studio": "flow",
+    "icon": "PlayCircle",
+    "description": "Marks the start point of the flow. Initiates workflow execution and passes initial payload / arguments.",
+    "reference_platform": "UiPath Start / BPMN Start Event",
+    "upstream_pattern": "workflow.entry.start",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "triggered_by",
+        "type": "string"
+      },
+      {
+        "name": "start_time",
+        "type": "datetime"
+      },
+      {
+        "name": "payload",
+        "type": "object"
+      }
+    ],
+    "properties": [
+      {
+        "name": "start_mode",
+        "label": "Trigger Type",
+        "type": "select",
+        "description": null,
+        "default_value": "manual",
+        "required": false,
+        "options": [
+          {
+            "label": "Manual / On-Demand",
+            "value": "manual"
+          },
+          {
+            "label": "Automatic Inbound",
+            "value": "auto"
+          }
+        ],
+        "binding_allowed": true
+      },
+      {
+        "name": "require_input_payload",
+        "label": "Require Initial Payload",
+        "type": "boolean",
+        "description": null,
+        "default_value": false,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": false,
+      "retry": false,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_MANUAL_START": {
+    "id": "TRG_MANUAL_START",
+    "name": "Manual Start",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "PlayCircle",
+    "description": "Initiates workflow on-demand via Designer Shell, API call, or operator button.",
+    "reference_platform": "UiPath / Temporal",
+    "upstream_pattern": "temporal.workflow.execute",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "triggered_by",
+        "type": "string"
+      },
+      {
+        "name": "start_time",
+        "type": "datetime"
+      }
+    ],
+    "properties": [
+      {
+        "name": "allowed_roles",
+        "label": "Authorized Roles",
+        "type": "string",
+        "description": null,
+        "default_value": "Tenant Operator, Designer",
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "require_input_payload",
+        "label": "Require Initial Payload",
+        "type": "boolean",
+        "description": null,
+        "default_value": false,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_SCHEDULE_CRON": {
+    "id": "TRG_SCHEDULE_CRON",
+    "name": "Schedule / Cron",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "Clock",
+    "description": "Time-based periodic execution driven by standard 5-part cron or fixed interval.",
+    "reference_platform": "Power Automate / Temporal Schedules",
+    "upstream_pattern": "temporal.schedule.cron",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "scheduled_fire_time",
+        "type": "datetime"
+      },
+      {
+        "name": "schedule_id",
+        "type": "string"
+      }
+    ],
+    "properties": [
+      {
+        "name": "cron_expression",
+        "label": "Cron Expression",
+        "type": "string",
+        "description": null,
+        "default_value": "0 8 * * 1-5",
+        "required": true,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "timezone",
+        "label": "Timezone",
+        "type": "string",
+        "description": null,
+        "default_value": "UTC",
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "catchup_window_sec",
+        "label": "Catch-up Window (s)",
+        "type": "number",
+        "description": null,
+        "default_value": 60,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_WEBHOOK": {
+    "id": "TRG_WEBHOOK",
+    "name": "Webhook Inbound",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "Webhook",
+    "description": "Listens for external HTTP POST/PUT requests with HMAC signature validation.",
+    "reference_platform": "n8n Webhook Node",
+    "upstream_pattern": "fastapi.router.webhook",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "headers",
+        "type": "object"
+      },
+      {
+        "name": "body",
+        "type": "object"
+      },
+      {
+        "name": "query_params",
+        "type": "object"
+      }
+    ],
+    "properties": [
+      {
+        "name": "path",
+        "label": "Webhook Endpoint Path",
+        "type": "string",
+        "description": null,
+        "default_value": "/inbound/claims",
+        "required": true,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "auth_method",
+        "label": "Auth Method",
+        "type": "select",
+        "description": null,
+        "default_value": "hmac",
+        "required": false,
+        "options": [
+          {
+            "label": "HMAC-SHA256",
+            "value": "hmac"
+          },
+          {
+            "label": "Bearer Token",
+            "value": "bearer"
+          },
+          {
+            "label": "API Key",
+            "value": "apikey"
+          }
+        ],
+        "binding_allowed": true
+      },
+      {
+        "name": "secret_key_ref",
+        "label": "Secret Key Reference",
+        "type": "binding",
+        "description": null,
+        "default_value": "vault.webhook_secret",
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_QUEUE_MESSAGE": {
+    "id": "TRG_QUEUE_MESSAGE",
+    "name": "Queue Message Received",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "Layers",
+    "description": "Fires whenever a message arrives on a message queue (Redis, RabbitMQ, SQS, Kafka).",
+    "reference_platform": "Automation 360 Queue Trigger",
+    "upstream_pattern": "celery.consumer.queue",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "message_id",
+        "type": "string"
+      },
+      {
+        "name": "payload",
+        "type": "object"
+      },
+      {
+        "name": "delivery_tag",
+        "type": "string"
+      }
+    ],
+    "properties": [
+      {
+        "name": "queue_name",
+        "label": "Queue Name",
+        "type": "string",
+        "description": null,
+        "default_value": "incoming-claims-queue",
+        "required": true,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "batch_size",
+        "label": "Batch Prefetch Size",
+        "type": "number",
+        "description": null,
+        "default_value": 1,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "ack_mode",
+        "label": "Ack Mode",
+        "type": "select",
+        "description": null,
+        "default_value": "auto",
+        "required": false,
+        "options": [
+          {
+            "label": "Auto-Ack on Success",
+            "value": "auto"
+          },
+          {
+            "label": "Manual Ack",
+            "value": "manual"
+          }
+        ],
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_FILE_ARRIVAL": {
+    "id": "TRG_FILE_ARRIVAL",
+    "name": "File Arrival",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "FilePlus",
+    "description": "Monitors S3 bucket, SFTP folder, or shared directory for incoming files.",
+    "reference_platform": "UiPath File Change Trigger",
+    "upstream_pattern": "boto3.s3.events",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "file_path",
+        "type": "string"
+      },
+      {
+        "name": "file_size_bytes",
+        "type": "number"
+      },
+      {
+        "name": "checksum_sha256",
+        "type": "string"
+      }
+    ],
+    "properties": [
+      {
+        "name": "directory_or_bucket",
+        "label": "Directory or S3 Bucket",
+        "type": "string",
+        "description": null,
+        "default_value": "s3://enterprise-intake-claims/",
+        "required": true,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "file_pattern",
+        "label": "File Pattern / Glob",
+        "type": "string",
+        "description": null,
+        "default_value": "*.pdf",
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "polling_interval_sec",
+        "label": "Poll Interval (s)",
+        "type": "number",
+        "description": null,
+        "default_value": 15,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_EMAIL_RECEIVED": {
+    "id": "TRG_EMAIL_RECEIVED",
+    "name": "Email Received",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "Mail",
+    "description": "Triggers on incoming IMAP/Exchange/Gmail message with attachment filters.",
+    "reference_platform": "Power Automate When a new email arrives",
+    "upstream_pattern": "imap.idle.listener",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "sender",
+        "type": "string"
+      },
+      {
+        "name": "subject",
+        "type": "string"
+      },
+      {
+        "name": "attachments",
+        "type": "array"
+      }
+    ],
+    "properties": [
+      {
+        "name": "connection_id",
+        "label": "Email Connection",
+        "type": "select",
+        "description": null,
+        "default_value": "conn_exchange",
+        "required": false,
+        "options": [
+          {
+            "label": "Exchange Online",
+            "value": "conn_exchange"
+          },
+          {
+            "label": "Corporate IMAP",
+            "value": "conn_imap"
+          }
+        ],
+        "binding_allowed": true
+      },
+      {
+        "name": "subject_filter",
+        "label": "Subject Filter Pattern",
+        "type": "string",
+        "description": null,
+        "default_value": "Claim*",
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "save_attachments",
+        "label": "Auto-Download Attachments",
+        "type": "boolean",
+        "description": null,
+        "default_value": true,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_DATABASE_EVENT": {
+    "id": "TRG_DATABASE_EVENT",
+    "name": "Database Change Event",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "Database",
+    "description": "CDC trigger listening to PostgreSQL WAL or database change notification (LISTEN/NOTIFY).",
+    "reference_platform": "n8n Postgres Trigger",
+    "upstream_pattern": "pg_notify.wal.cdc",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "table",
+        "type": "string"
+      },
+      {
+        "name": "operation",
+        "type": "string"
+      },
+      {
+        "name": "record_data",
+        "type": "object"
+      }
+    ],
+    "properties": [
+      {
+        "name": "channel_name",
+        "label": "Notification Channel",
+        "type": "string",
+        "description": null,
+        "default_value": "claims_updates",
+        "required": true,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "table_name",
+        "label": "Watch Table",
+        "type": "string",
+        "description": null,
+        "default_value": "claims",
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_BUSINESS_EVENT": {
+    "id": "TRG_BUSINESS_EVENT",
+    "name": "Business Event (Kafka/EventGrid)",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "Radio",
+    "description": "Fires on domain CloudEvents envelope published to event mesh.",
+    "reference_platform": "Azure Event Grid / CloudEvents",
+    "upstream_pattern": "cloudevents.v1.envelope",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "event_type",
+        "type": "string"
+      },
+      {
+        "name": "source",
+        "type": "string"
+      },
+      {
+        "name": "data",
+        "type": "object"
+      }
+    ],
+    "properties": [
+      {
+        "name": "topic",
+        "label": "Event Topic",
+        "type": "string",
+        "description": null,
+        "default_value": "banking.operations.claims",
+        "required": true,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "schema_validation",
+        "label": "Validate CloudEvent Schema",
+        "type": "boolean",
+        "description": null,
+        "default_value": true,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_DOCUMENT_ARRIVAL": {
+    "id": "TRG_DOCUMENT_ARRIVAL",
+    "name": "Document Ingestion Arrival",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "FileCheck",
+    "description": "Fires when a new document is uploaded to the Document Studio intake repository.",
+    "reference_platform": "DocAI Pipeline Ingestion",
+    "upstream_pattern": "docai.pipeline.arrival",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "document_id",
+        "type": "string"
+      },
+      {
+        "name": "mime_type",
+        "type": "string"
+      },
+      {
+        "name": "page_count",
+        "type": "number"
+      }
+    ],
+    "properties": [
+      {
+        "name": "schema_id",
+        "label": "Target Schema",
+        "type": "string",
+        "description": null,
+        "default_value": "sch-dental-837d",
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      },
+      {
+        "name": "min_pages",
+        "label": "Min Pages",
+        "type": "number",
+        "description": null,
+        "default_value": 1,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  },
+  "TRG_CHILD_WORKFLOW_TRIGGER": {
+    "id": "TRG_CHILD_WORKFLOW_TRIGGER",
+    "name": "Child Workflow Invocation",
+    "category": "Triggers & Events",
+    "subcategory": null,
+    "studio": "flow",
+    "icon": "GitBranch",
+    "description": "Receives execution signal and typed parameters when called as a sub-workflow.",
+    "reference_platform": "Temporal Child Workflow",
+    "upstream_pattern": "temporal.child_workflow.invoked",
+    "license_model": "ArchitectIQ Proprietary / MIT Compatible",
+    "inputs": [
+      {
+        "name": "input_parameters",
+        "type": "object"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "parent_workflow_id",
+        "type": "string"
+      },
+      {
+        "name": "invocation_token",
+        "type": "string"
+      }
+    ],
+    "properties": [
+      {
+        "name": "strict_parameter_contract",
+        "label": "Enforce Parameter Schema",
+        "type": "boolean",
+        "description": null,
+        "default_value": true,
+        "required": false,
+        "options": null,
+        "binding_allowed": true
+      }
+    ],
+    "governance_tags": [],
+    "default_timeout_seconds": 300,
+    "supports_retry": true,
+    "supports_fallback": true,
+    "execution_handler": "builtin",
+    "status": "IMPLEMENTED",
+    "execution_kind": "ATOMIC",
+    "owns_scope": false,
+    "regions": [],
+    "capabilities": {
+      "timeout": true,
+      "retry": true,
+      "error_handling": true,
+      "screenshot_capture": false,
+      "pii_filtering": false,
+      "credentials": false,
+      "concurrency": false,
+      "compensation": false,
+      "test_workbench": true,
+      "debug_support": true,
+      "comments": true
+    }
+  }
+}

@@ -287,17 +287,17 @@ export default function DocumentStudio({
   }
 
   return (
-    <div className="document-studio-container" style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 120px)', minHeight: 600 }}>
+    <div className="document-studio-container professional-module" style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 120px)', minHeight: 600 }}>
       {/* Top Header */}
       <header className="glass" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 20px', borderRadius: 14, marginBottom: 14 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <span style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 10, background: 'rgba(236, 72, 153, 0.2)', color: '#f472b6' }}>
+          <span className="module-title-icon" style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 10 }}>
             <FileText size={20} />
           </span>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <h2 style={{ fontSize: 17, margin: 0, fontWeight: 700 }}>Document Intelligence Studio</h2>
-              <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 6, background: 'rgba(236, 72, 153, 0.2)', color: '#fbcfe8', border: '1px solid rgba(236, 72, 153, 0.4)' }}>
+              <span className="module-context-badge" style={{ fontWeight: 700, padding: '2px 8px', borderRadius: 6 }}>
                 INTELLIGENT DOCUMENT PROCESSING (IDP)
               </span>
             </div>
@@ -311,8 +311,8 @@ export default function DocumentStudio({
                     onClick={() => setActiveTab(tab)}
                     style={{
                       border: 'none',
-                      background: activeTab === tab ? 'rgba(255,255,255,0.1)' : 'transparent',
-                      color: activeTab === tab ? '#f8fafc' : '#94a3b8',
+                      background: activeTab === tab ? 'var(--interactive-active)' : 'transparent',
+                      color: activeTab === tab ? 'var(--text-primary)' : 'var(--text-secondary)',
                       padding: '3px 9px',
                       borderRadius: 6,
                       fontSize: 12,
@@ -337,10 +337,10 @@ export default function DocumentStudio({
               aria-label="Target Project"
               value={selectedProjectId || ''}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', padding: '6px 12px', borderRadius: 8, fontSize: 12 }}
+              style={{ background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', padding: '6px 12px', borderRadius: 8, fontSize: 12 }}
             >
               {projects.map((p) => (
-                <option key={p.id} value={p.id} style={{ background: '#0f172a' }}>
+                <option key={p.id} value={p.id} style={{ background: 'var(--surface-elevated)' }}>
                   {p.name}
                 </option>
               ))}
@@ -384,12 +384,12 @@ export default function DocumentStudio({
       <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: 14, flex: 1, minHeight: 0 }}>
         {/* Document Ingestion Queue Sidebar */}
         <aside className="glass" style={{ padding: 14, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+          <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
             Document Ingestion Queue ({documents.length})
           </h3>
 
           {documents.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px 10px', color: '#64748b', fontSize: 12 }}>
+            <div style={{ textAlign: 'center', padding: '30px 10px', color: 'var(--text-muted)', fontSize: 12 }}>
               No documents ingested. Click <strong>Ingest Document</strong> to start.
             </div>
           ) : (
@@ -409,11 +409,11 @@ export default function DocumentStudio({
                     gap: 6,
                     padding: 12,
                     borderRadius: 10,
-                    border: isSelected ? '1px solid #ec4899' : '1px solid rgba(255,255,255,0.06)',
-                    background: isSelected ? 'rgba(236, 72, 153, 0.12)' : 'rgba(255,255,255,0.02)',
+                    border: isSelected ? '1px solid var(--accent)' : '1px solid var(--border-main)',
+                    background: isSelected ? 'var(--interactive-active)' : 'var(--bg-element)',
                     textAlign: 'left',
                     cursor: 'pointer',
-                    color: '#f8fafc',
+                    color: 'var(--text-primary)',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -437,7 +437,7 @@ export default function DocumentStudio({
                       {doc.status}
                     </span>
                   </div>
-                  <div style={{ fontSize: 11, color: '#94a3b8', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span>{doc.classification || 'Unclassified'}</span>
                     <span>·</span>
                     <span>{(doc.overall_confidence * 100).toFixed(0)}% conf</span>
@@ -453,10 +453,10 @@ export default function DocumentStudio({
           {selectedDoc ? (
             <>
               {/* Doc Header Card */}
-              <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+              <div style={{ borderBottom: '1px solid var(--border-main)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                 <div>
                   <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>{selectedDoc.file_name}</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4, fontSize: 12, color: '#94a3b8' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4, fontSize: 12, color: 'var(--text-secondary)' }}>
                     <span>Classification: <strong>{selectedDoc.classification || 'Pending Extraction'}</strong></span>
                     <span>·</span>
                     <span>Pages: {selectedDoc.page_count}</span>
@@ -483,25 +483,25 @@ export default function DocumentStudio({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                     <div>
-                      <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>Raw OCR Text Stream</h4>
-                      <pre style={{ margin: 0, padding: 14, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: '#cbd5e1', whiteSpace: 'pre-wrap', maxHeight: 300, overflowY: 'auto' }}>
+                      <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>Raw OCR Text Stream</h4>
+                      <pre style={{ margin: 0, padding: 14, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: 'var(--text-primary)', whiteSpace: 'pre-wrap', maxHeight: 300, overflowY: 'auto' }}>
                         {selectedDoc.raw_text || 'No text content available'}
                       </pre>
                     </div>
 
                     <div>
-                      <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>Extracted Entities</h4>
+                      <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>Extracted Entities</h4>
                       {Object.keys(selectedDoc.extracted_entities).length === 0 ? (
-                        <div style={{ padding: 20, textAlign: 'center', color: '#64748b', fontSize: 12 }}>
+                        <div style={{ padding: 20, textAlign: 'center', color: 'var(--text-muted)', fontSize: 12 }}>
                           No entities extracted yet. Click <strong>Run Extraction</strong> above.
                         </div>
                       ) : (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                           {Object.entries(selectedDoc.extracted_entities).map(([key, item]) => (
-                            <div key={key} style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                            <div key={key} style={{ padding: 10, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                               <div>
-                                <small style={{ color: '#94a3b8', fontSize: 11 }}>{key}</small>
-                                <div style={{ fontSize: 14, fontWeight: 600, color: '#f8fafc' }}>
+                                <small style={{ color: 'var(--text-secondary)', fontSize: 11 }}>{key}</small>
+                                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)' }}>
                                   {String(item.value)}
                                 </div>
                               </div>
@@ -520,16 +520,16 @@ export default function DocumentStudio({
               {/* Tab: Extraction */}
               {activeTab === 'Extraction' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <div style={{ padding: 14, borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                  <div style={{ padding: 14, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                     <h4 style={{ margin: '0 0 10px 0', fontSize: 13 }}>OCR Extraction Engine Settings</h4>
-                    <div style={{ display: 'flex', gap: 16, fontSize: 12, color: '#cbd5e1' }}>
+                    <div style={{ display: 'flex', gap: 16, fontSize: 12, color: 'var(--text-primary)' }}>
                       <span>Engine: <strong>Tesseract OCR 5.4 + LayoutLMv3</strong></span>
                       <span>Segmentation: <strong>Hierarchical Text Blocks</strong></span>
                       <span>Confidence Threshold: <strong>85%</strong></span>
                     </div>
                   </div>
 
-                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>Structured Extraction JSON</h4>
+                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>Structured Extraction JSON</h4>
                   <pre style={{ margin: 0, padding: 14, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: '#4ade80', maxHeight: 300, overflowY: 'auto' }}>
                     {JSON.stringify(selectedDoc.extracted_entities, null, 2)}
                   </pre>
@@ -540,7 +540,7 @@ export default function DocumentStudio({
               {activeTab === 'Annotations' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ fontSize: 13, color: '#94a3b8' }}>
+                    <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                       Human-in-the-Loop review queue for low-confidence extracted entities. Correct values to mark document COMPLETED.
                     </div>
                   </div>
@@ -558,8 +558,8 @@ export default function DocumentStudio({
                           style={{
                             padding: 14,
                             borderRadius: 10,
-                            background: 'rgba(255,255,255,0.02)',
-                            border: '1px solid rgba(255,255,255,0.06)',
+                            background: 'var(--bg-element)',
+                            border: '1px solid var(--border-main)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
@@ -581,7 +581,7 @@ export default function DocumentStudio({
                                 {ann.status}
                               </span>
                             </div>
-                            <div style={{ fontSize: 12, color: '#cbd5e1', marginTop: 4 }}>
+                            <div style={{ fontSize: 12, color: 'var(--text-primary)', marginTop: 4 }}>
                               Extracted Value: <code>{ann.extracted_value || '(null)'}</code>
                               {ann.is_corrected && (
                                 <span style={{ color: '#4ade80', marginLeft: 10 }}>
@@ -627,19 +627,19 @@ export default function DocumentStudio({
               {/* Tab: Schemas */}
               {activeTab === 'Schemas' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>
+                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>
                     Configured Extraction Schemas ({schemas.length})
                   </h4>
                   {schemas.map((s) => (
-                    <div key={s.id} style={{ padding: 14, borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                    <div key={s.id} style={{ padding: 14, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div>
                           <strong style={{ fontSize: 14 }}>{s.name}</strong>
-                          <div style={{ fontSize: 11, color: '#94a3b8' }}>Confidence Threshold: {(s.confidence_threshold * 100).toFixed(0)}%</div>
+                          <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Confidence Threshold: {(s.confidence_threshold * 100).toFixed(0)}%</div>
                         </div>
                         <span style={{ fontSize: 11, color: '#60a5fa' }}>{s.fields_schema.length} Fields Defined</span>
                       </div>
-                      <pre style={{ margin: '8px 0 0 0', padding: 10, borderRadius: 6, background: 'rgba(0,0,0,0.3)', fontSize: 11, color: '#cbd5e1' }}>
+                      <pre style={{ margin: '8px 0 0 0', padding: 10, borderRadius: 6, background: 'rgba(0,0,0,0.3)', fontSize: 11, color: 'var(--text-primary)' }}>
                         {JSON.stringify(s.fields_schema, null, 2)}
                       </pre>
                     </div>
@@ -648,7 +648,7 @@ export default function DocumentStudio({
               )}
             </>
           ) : (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
               Select a document from the queue or upload one to start.
             </div>
           )}
@@ -663,24 +663,24 @@ export default function DocumentStudio({
 
             <form onSubmit={handleUploadDocument} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
-                <label htmlFor="doc-filename-input" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>File Name</label>
+                <label htmlFor="doc-filename-input" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>File Name</label>
                 <input
                   id="doc-filename-input"
                   required
                   value={newFileName}
                   onChange={(e) => setNewFileName(e.target.value)}
                   placeholder="e.g. Invoice_Acme_2026.pdf"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
               <div>
-                <label htmlFor="doc-schema-select" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Target Extraction Schema</label>
+                <label htmlFor="doc-schema-select" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Target Extraction Schema</label>
                 <select
                   id="doc-schema-select"
                   value={selectedSchemaId}
                   onChange={(e) => setSelectedSchemaId(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--surface-elevated)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 >
                   <option value="">Auto-Detect / Default Extraction</option>
                   {schemas.map((s) => (
@@ -692,14 +692,14 @@ export default function DocumentStudio({
               </div>
 
               <div>
-                <label htmlFor="doc-rawtext-input" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Document Text / OCR Payload</label>
+                <label htmlFor="doc-rawtext-input" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Document Text / OCR Payload</label>
                 <textarea
                   id="doc-rawtext-input"
                   rows={4}
                   value={newDocText}
                   onChange={(e) => setNewDocText(e.target.value)}
                   placeholder="Paste OCR text or document stream content..."
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
@@ -731,17 +731,17 @@ export default function DocumentStudio({
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', display: 'grid', placeItems: 'center', zIndex: 100 }}>
           <div className="glass" style={{ width: 440, padding: 20, borderRadius: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Human Field Validation</h3>
-            <p style={{ margin: 0, fontSize: 12, color: '#94a3b8' }}>
+            <p style={{ margin: 0, fontSize: 12, color: 'var(--text-secondary)' }}>
               Field: <strong>{selectedAnnotation.field_name}</strong>
             </p>
 
             <div>
-              <label htmlFor="correct-field-input" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Verified Value</label>
+              <label htmlFor="correct-field-input" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Verified Value</label>
               <input
                 id="correct-field-input"
                 value={correctionValue}
                 onChange={(e) => setCorrectionValue(e.target.value)}
-                style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 13 }}
+                style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 13 }}
               />
             </div>
 

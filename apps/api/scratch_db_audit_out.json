@@ -1,0 +1,3716 @@
+{
+  "alembic_version": [
+    "m184_unified_observability"
+  ],
+  "total_tables": 108,
+  "table_counts": {
+    "ai_agent_evaluations": 0,
+    "ai_agent_invocations": 0,
+    "ai_agents": 0,
+    "ai_model_routes": 90,
+    "alembic_version": 1,
+    "api_request_audit": 417517,
+    "approval_tasks": 0,
+    "artifacts": 6,
+    "audit_immutable_records": 0,
+    "business_rules": 0,
+    "capture_agent_enrollments": 17,
+    "capture_agents": 0,
+    "capture_application_catalog": 8,
+    "capture_events": 0,
+    "capture_evidence": 0,
+    "capture_policy_rules": 4,
+    "capture_process_steps": 0,
+    "capture_profiles": 3,
+    "capture_redaction_regions": 0,
+    "capture_session_applications": 0,
+    "capture_session_videos": 0,
+    "capture_sessions": 0,
+    "compliance_audit_reports": 2,
+    "compliance_policies": 2,
+    "connectors": 0,
+    "credential_references": 2,
+    "dead_letter_events": 0,
+    "document_annotations": 0,
+    "document_schemas": 0,
+    "documents": 0,
+    "error_records": 3,
+    "flow_registry_items": 27,
+    "folder_dependencies": 0,
+    "folder_memberships": 0,
+    "folders": 188,
+    "human_tasks": 0,
+    "incident_tickets": 7,
+    "integration_tools": 0,
+    "job_attempts": 0,
+    "job_definitions": 0,
+    "job_executions": 0,
+    "maintenance_targets": 1,
+    "maintenance_windows": 1,
+    "native_credentials": 2,
+    "native_sessions": 543,
+    "obs_archive_records": 0,
+    "obs_error_records": 0,
+    "obs_event": 0,
+    "obs_log_records": 0,
+    "obs_retention_policies": 6,
+    "obs_runtime_instances": 0,
+    "obs_runtime_placements": 0,
+    "obs_trace_spans": 0,
+    "organization_administrators": 3,
+    "organization_assets": 0,
+    "organization_environments": 31,
+    "organizations": 988,
+    "platform_audit_events": 2311,
+    "platform_break_glass_requests": 0,
+    "platform_feature_flags": 4,
+    "platform_infrastructure_pools": 3,
+    "platform_organizations": 2,
+    "platform_subscriptions": 1,
+    "project_environment_bindings": 0,
+    "project_environments": 0,
+    "project_memberships": 0,
+    "project_templates": 1,
+    "projects": 6,
+    "promotion_requests": 0,
+    "release_packages": 1,
+    "resource_dependencies": 0,
+    "runbooks": 4,
+    "runtime_assignments": 1,
+    "runtime_pools": 1,
+    "runtime_resources": 4,
+    "sla_breach_events": 4,
+    "supported_regions": 5,
+    "system_metrics": 3,
+    "tenant_deployments": 1,
+    "tenant_environments": 754,
+    "tenant_memberships": 1776,
+    "tenant_residency_migrations": 0,
+    "tenants": 1190,
+    "trigger_audit_events": 0,
+    "trigger_conditions": 0,
+    "trigger_definitions": 0,
+    "trigger_events": 0,
+    "trigger_revisions": 0,
+    "trigger_schedules": 0,
+    "trigger_sources": 0,
+    "user_external_identities": 0,
+    "users": 1937,
+    "workflow_collaboration_sessions": 0,
+    "workflow_comments": 0,
+    "workflow_compiled_plans": 0,
+    "workflow_debug_sessions": 0,
+    "workflow_definitions": 5,
+    "workflow_deployments": 3,
+    "workflow_queues": 0,
+    "workflow_runs": 26,
+    "workflow_schedules": 1,
+    "workflow_step_runs": 72,
+    "workflow_test_cases": 0,
+    "workflow_typed_events": 0,
+    "workflow_versions": 2,
+    "workspace_activity": 7380,
+    "workspace_memberships": 0,
+    "workspaces": 1099
+  },
+  "foreign_keys": {
+    "ai_agent_evaluations": [
+      {
+        "column": "agent_id",
+        "foreign_table": "ai_agents",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "ai_agent_invocations": [
+      {
+        "column": "agent_id",
+        "foreign_table": "ai_agents",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "caller_user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "ai_agents": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "ai_model_routes": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "approval_tasks": [
+      {
+        "column": "assigned_user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "resolved_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "run_id",
+        "foreign_table": "workflow_runs",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "step_run_id",
+        "foreign_table": "workflow_step_runs",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "artifacts": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "audit_immutable_records": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "business_rules": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_agent_enrollments": [
+      {
+        "column": "enrolled_by_user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_agents": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_application_catalog": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_events": [
+      {
+        "column": "evidence_id",
+        "foreign_table": "capture_evidence",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "session_id",
+        "foreign_table": "capture_sessions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_evidence": [
+      {
+        "column": "session_id",
+        "foreign_table": "capture_sessions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_policy_rules": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_process_steps": [
+      {
+        "column": "screenshot_evidence_id",
+        "foreign_table": "capture_evidence",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "session_id",
+        "foreign_table": "capture_sessions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_profiles": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_redaction_regions": [
+      {
+        "column": "evidence_id",
+        "foreign_table": "capture_evidence",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "reviewed_by_user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "capture_session_applications": [
+      {
+        "column": "session_id",
+        "foreign_table": "capture_sessions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_session_videos": [
+      {
+        "column": "session_id",
+        "foreign_table": "capture_sessions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "capture_sessions": [
+      {
+        "column": "agent_id",
+        "foreign_table": "capture_agents",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "created_by_user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "compliance_audit_reports": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "compliance_policies": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "connectors": [
+      {
+        "column": "credential_id",
+        "foreign_table": "credential_references",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "credential_references": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "dead_letter_events": [
+      {
+        "column": "event_id",
+        "foreign_table": "trigger_events",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "document_annotations": [
+      {
+        "column": "annotated_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "document_id",
+        "foreign_table": "documents",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "document_schemas": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "documents": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "schema_id",
+        "foreign_table": "document_schemas",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "error_records": [
+      {
+        "column": "environment_id",
+        "foreign_table": "tenant_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "resolved_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "flow_registry_items": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "folder_dependencies": [
+      {
+        "column": "folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "folder_memberships": [
+      {
+        "column": "folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "granted_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "folders": [
+      {
+        "column": "organization_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "organization_id",
+        "foreign_table": "folders",
+        "foreign_column": "organization_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "organization_id",
+        "foreign_table": "organizations",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "parent_folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "organization_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "parent_folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workspace_id",
+        "foreign_table": "workspaces",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "human_tasks": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "resolved_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "run_id",
+        "foreign_table": "workflow_runs",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "step_run_id",
+        "foreign_table": "workflow_step_runs",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "incident_tickets": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "integration_tools": [
+      {
+        "column": "connector_id",
+        "foreign_table": "connectors",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "job_attempts": [
+      {
+        "column": "job_execution_id",
+        "foreign_table": "job_executions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "job_definitions": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "runtime_pool_id",
+        "foreign_table": "runtime_pools",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "job_executions": [
+      {
+        "column": "job_definition_id",
+        "foreign_table": "job_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "runtime_pool_id",
+        "foreign_table": "runtime_pools",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "maintenance_targets": [
+      {
+        "column": "window_id",
+        "foreign_table": "maintenance_windows",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "maintenance_windows": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "native_credentials": [
+      {
+        "column": "user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "native_sessions": [
+      {
+        "column": "user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "obs_archive_records": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "obs_error_records": [
+      {
+        "column": "event_id",
+        "foreign_table": "obs_event",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "obs_event": [
+      {
+        "column": "folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "obs_log_records": [
+      {
+        "column": "event_id",
+        "foreign_table": "obs_event",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "obs_retention_policies": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "obs_runtime_instances": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "obs_runtime_placements": [
+      {
+        "column": "job_id",
+        "foreign_table": "job_executions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "obs_trace_spans": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "organization_administrators": [
+      {
+        "column": "organization_id",
+        "foreign_table": "platform_organizations",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "organization_assets": [
+      {
+        "column": "organization_id",
+        "foreign_table": "platform_organizations",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "organization_environments": [
+      {
+        "column": "organization_id",
+        "foreign_table": "organizations",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "organizations": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "platform_break_glass_requests": [
+      {
+        "column": "organization_id",
+        "foreign_table": "platform_organizations",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "platform_infrastructure_pools": [
+      {
+        "column": "assigned_org_id",
+        "foreign_table": "platform_organizations",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "platform_organizations": [
+      {
+        "column": "primary_admin_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "platform_subscriptions": [
+      {
+        "column": "organization_id",
+        "foreign_table": "platform_organizations",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "project_environment_bindings": [
+      {
+        "column": "environment_id",
+        "foreign_table": "organization_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "project_environments": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "project_memberships": [
+      {
+        "column": "granted_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenant_memberships",
+        "foreign_column": "tenant_id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenant_memberships",
+        "foreign_column": "user_id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "user_id",
+        "foreign_table": "tenant_memberships",
+        "foreign_column": "tenant_id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "user_id",
+        "foreign_table": "tenant_memberships",
+        "foreign_column": "user_id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "project_templates": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "projects": [
+      {
+        "column": "archived_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "owner_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "promotion_requests": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "requested_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "reviewed_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "source_environment_id",
+        "foreign_table": "organization_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "target_environment_id",
+        "foreign_table": "organization_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "release_packages": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "resource_dependencies": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "runbooks": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "runtime_assignments": [
+      {
+        "column": "environment_id",
+        "foreign_table": "tenant_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "pool_id",
+        "foreign_table": "runtime_pools",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "runtime_pools": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "runtime_resources": [
+      {
+        "column": "pool_id",
+        "foreign_table": "runtime_pools",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "sla_breach_events": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "system_metrics": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "tenant_deployments": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "tenant_environments": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "tenant_memberships": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "column": "user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "tenant_residency_migrations": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "trigger_audit_events": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "trigger_conditions": [
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "trigger_definitions": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "folder_id",
+        "foreign_table": "folders",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "trigger_events": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    ],
+    "trigger_revisions": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "trigger_schedules": [
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "trigger_sources": [
+      {
+        "column": "trigger_id",
+        "foreign_table": "trigger_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "user_external_identities": [
+      {
+        "column": "user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "workflow_collaboration_sessions": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_comments": [
+      {
+        "column": "author_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "resolved_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_compiled_plans": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_debug_sessions": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_definitions": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_deployments": [
+      {
+        "column": "approved_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "compiled_plan_id",
+        "foreign_table": "workflow_compiled_plans",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "environment_id",
+        "foreign_table": "tenant_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "promoted_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_queues": [
+      {
+        "column": "run_id",
+        "foreign_table": "workflow_runs",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_runs": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "environment_id",
+        "foreign_table": "organization_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_schedules": [
+      {
+        "column": "environment_id",
+        "foreign_table": "tenant_environments",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "workflow_step_runs": [
+      {
+        "column": "run_id",
+        "foreign_table": "workflow_runs",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_test_cases": [
+      {
+        "column": "project_id",
+        "foreign_table": "projects",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_typed_events": [
+      {
+        "column": "run_id",
+        "foreign_table": "workflow_runs",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workflow_versions": [
+      {
+        "column": "created_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workflow_id",
+        "foreign_table": "workflow_definitions",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "workspace_activity": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "workspace_memberships": [
+      {
+        "column": "granted_by",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      },
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      },
+      {
+        "column": "user_id",
+        "foreign_table": "users",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      },
+      {
+        "column": "workspace_id",
+        "foreign_table": "workspaces",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ],
+    "workspaces": [
+      {
+        "column": "tenant_id",
+        "foreign_table": "tenants",
+        "foreign_column": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    ]
+  },
+  "table_hierarchy_map": {
+    "ai_agent_evaluations": [
+      "tenant_id",
+      "project_id"
+    ],
+    "ai_agent_invocations": [
+      "tenant_id",
+      "project_id"
+    ],
+    "ai_agents": [
+      "tenant_id",
+      "project_id"
+    ],
+    "ai_model_routes": [
+      "tenant_id"
+    ],
+    "alembic_version": [],
+    "api_request_audit": [
+      "tenant_id"
+    ],
+    "approval_tasks": [
+      "tenant_id",
+      "project_id"
+    ],
+    "artifacts": [
+      "tenant_id",
+      "version"
+    ],
+    "audit_immutable_records": [
+      "tenant_id"
+    ],
+    "business_rules": [
+      "tenant_id",
+      "project_id",
+      "version"
+    ],
+    "capture_agent_enrollments": [
+      "tenant_id"
+    ],
+    "capture_agents": [
+      "tenant_id"
+    ],
+    "capture_application_catalog": [
+      "tenant_id"
+    ],
+    "capture_events": [],
+    "capture_evidence": [],
+    "capture_policy_rules": [
+      "tenant_id"
+    ],
+    "capture_process_steps": [],
+    "capture_profiles": [
+      "tenant_id"
+    ],
+    "capture_redaction_regions": [],
+    "capture_session_applications": [],
+    "capture_session_videos": [],
+    "capture_sessions": [
+      "tenant_id",
+      "folder_id"
+    ],
+    "compliance_audit_reports": [
+      "tenant_id"
+    ],
+    "compliance_policies": [
+      "tenant_id"
+    ],
+    "connectors": [
+      "tenant_id",
+      "project_id"
+    ],
+    "credential_references": [
+      "tenant_id"
+    ],
+    "dead_letter_events": [
+      "tenant_id"
+    ],
+    "document_annotations": [
+      "tenant_id"
+    ],
+    "document_schemas": [
+      "tenant_id",
+      "project_id"
+    ],
+    "documents": [
+      "tenant_id",
+      "project_id"
+    ],
+    "error_records": [
+      "tenant_id",
+      "environment_id",
+      "project_id",
+      "workflow_id"
+    ],
+    "flow_registry_items": [
+      "tenant_id"
+    ],
+    "folder_dependencies": [
+      "tenant_id",
+      "folder_id",
+      "version"
+    ],
+    "folder_memberships": [
+      "tenant_id",
+      "folder_id"
+    ],
+    "folders": [
+      "organization_id",
+      "tenant_id"
+    ],
+    "human_tasks": [
+      "tenant_id",
+      "project_id"
+    ],
+    "incident_tickets": [
+      "tenant_id",
+      "project_id"
+    ],
+    "integration_tools": [
+      "tenant_id",
+      "project_id"
+    ],
+    "job_attempts": [],
+    "job_definitions": [
+      "tenant_id",
+      "project_id"
+    ],
+    "job_executions": [
+      "tenant_id",
+      "project_id"
+    ],
+    "maintenance_targets": [],
+    "maintenance_windows": [
+      "tenant_id"
+    ],
+    "native_credentials": [],
+    "native_sessions": [],
+    "obs_archive_records": [
+      "tenant_id"
+    ],
+    "obs_error_records": [
+      "tenant_id"
+    ],
+    "obs_event": [
+      "tenant_id",
+      "environment_id",
+      "folder_id",
+      "project_id"
+    ],
+    "obs_log_records": [
+      "tenant_id"
+    ],
+    "obs_retention_policies": [
+      "tenant_id"
+    ],
+    "obs_runtime_instances": [
+      "tenant_id"
+    ],
+    "obs_runtime_placements": [
+      "tenant_id"
+    ],
+    "obs_trace_spans": [
+      "tenant_id"
+    ],
+    "organization_administrators": [
+      "organization_id"
+    ],
+    "organization_assets": [
+      "organization_id"
+    ],
+    "organization_environments": [
+      "organization_id"
+    ],
+    "organizations": [
+      "tenant_id"
+    ],
+    "platform_audit_events": [],
+    "platform_break_glass_requests": [
+      "organization_id"
+    ],
+    "platform_feature_flags": [],
+    "platform_infrastructure_pools": [],
+    "platform_organizations": [],
+    "platform_subscriptions": [
+      "organization_id"
+    ],
+    "project_environment_bindings": [
+      "tenant_id",
+      "environment_id",
+      "project_id"
+    ],
+    "project_environments": [
+      "project_id"
+    ],
+    "project_memberships": [
+      "tenant_id",
+      "project_id"
+    ],
+    "project_templates": [
+      "tenant_id"
+    ],
+    "projects": [
+      "tenant_id",
+      "folder_id"
+    ],
+    "promotion_requests": [
+      "tenant_id",
+      "project_id"
+    ],
+    "release_packages": [
+      "tenant_id",
+      "project_id",
+      "version"
+    ],
+    "resource_dependencies": [
+      "tenant_id"
+    ],
+    "runbooks": [
+      "tenant_id"
+    ],
+    "runtime_assignments": [
+      "environment_id",
+      "project_id"
+    ],
+    "runtime_pools": [
+      "tenant_id"
+    ],
+    "runtime_resources": [],
+    "sla_breach_events": [
+      "tenant_id",
+      "project_id"
+    ],
+    "supported_regions": [],
+    "system_metrics": [
+      "tenant_id"
+    ],
+    "tenant_deployments": [
+      "tenant_id"
+    ],
+    "tenant_environments": [
+      "tenant_id"
+    ],
+    "tenant_memberships": [
+      "tenant_id"
+    ],
+    "tenant_residency_migrations": [
+      "tenant_id"
+    ],
+    "tenants": [
+      "organization_id"
+    ],
+    "trigger_audit_events": [
+      "tenant_id",
+      "project_id"
+    ],
+    "trigger_conditions": [],
+    "trigger_definitions": [
+      "tenant_id",
+      "folder_id",
+      "project_id",
+      "version"
+    ],
+    "trigger_events": [
+      "tenant_id"
+    ],
+    "trigger_revisions": [
+      "version"
+    ],
+    "trigger_schedules": [],
+    "trigger_sources": [],
+    "user_external_identities": [],
+    "users": [],
+    "workflow_collaboration_sessions": [
+      "tenant_id",
+      "workflow_id"
+    ],
+    "workflow_comments": [
+      "tenant_id",
+      "workflow_id"
+    ],
+    "workflow_compiled_plans": [
+      "tenant_id",
+      "workflow_id",
+      "version"
+    ],
+    "workflow_debug_sessions": [
+      "tenant_id",
+      "project_id",
+      "workflow_id"
+    ],
+    "workflow_definitions": [
+      "tenant_id",
+      "project_id"
+    ],
+    "workflow_deployments": [
+      "tenant_id",
+      "environment_id",
+      "project_id",
+      "workflow_id"
+    ],
+    "workflow_queues": [
+      "tenant_id"
+    ],
+    "workflow_runs": [
+      "tenant_id",
+      "environment_id",
+      "project_id",
+      "workflow_id"
+    ],
+    "workflow_schedules": [
+      "tenant_id",
+      "environment_id",
+      "project_id",
+      "workflow_id"
+    ],
+    "workflow_step_runs": [
+      "tenant_id"
+    ],
+    "workflow_test_cases": [
+      "tenant_id",
+      "project_id",
+      "workflow_id"
+    ],
+    "workflow_typed_events": [
+      "tenant_id",
+      "workflow_id"
+    ],
+    "workflow_versions": [
+      "tenant_id",
+      "workflow_id",
+      "version"
+    ],
+    "workspace_activity": [
+      "tenant_id"
+    ],
+    "workspace_memberships": [
+      "tenant_id"
+    ],
+    "workspaces": [
+      "tenant_id"
+    ]
+  },
+  "table_columns": {
+    "ai_agent_evaluations": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "agent_id",
+      "eval_name",
+      "test_cases",
+      "results",
+      "pass_rate",
+      "created_at"
+    ],
+    "ai_agent_invocations": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "agent_id",
+      "caller_user_id",
+      "input_prompt",
+      "output_text",
+      "model_used",
+      "prompt_tokens",
+      "completion_tokens",
+      "total_tokens",
+      "estimated_cost_usd",
+      "duration_ms",
+      "status",
+      "error_message",
+      "created_at"
+    ],
+    "ai_agents": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "name",
+      "slug",
+      "description",
+      "system_prompt",
+      "model_provider",
+      "model_name",
+      "temperature",
+      "max_tokens",
+      "tools_config",
+      "budget_limit_usd",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "ai_model_routes": [
+      "id",
+      "tenant_id",
+      "route_key",
+      "display_name",
+      "primary_provider",
+      "primary_model",
+      "fallback_provider",
+      "fallback_model",
+      "timeout_ms",
+      "max_retries",
+      "cost_limit_daily",
+      "is_active",
+      "created_at",
+      "updated_at"
+    ],
+    "alembic_version": [
+      "version_num"
+    ],
+    "api_request_audit": [
+      "id",
+      "correlation_id",
+      "tenant_id",
+      "actor_id",
+      "http_method",
+      "normalized_route",
+      "status_code",
+      "duration_ms",
+      "error_code",
+      "happened_at"
+    ],
+    "approval_tasks": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "run_id",
+      "step_run_id",
+      "title",
+      "description",
+      "priority",
+      "status",
+      "required_role",
+      "assigned_user_id",
+      "resolution_notes",
+      "resolved_by",
+      "resolved_at",
+      "sla_deadline",
+      "payload",
+      "decision_payload",
+      "created_at",
+      "created_by"
+    ],
+    "artifacts": [
+      "id",
+      "tenant_id",
+      "scope_level",
+      "scope_id",
+      "name",
+      "artifact_type",
+      "version",
+      "content",
+      "metadata",
+      "created_at",
+      "created_by"
+    ],
+    "audit_immutable_records": [
+      "id",
+      "tenant_id",
+      "event_id",
+      "actor_id",
+      "actor_email",
+      "actor_role",
+      "action",
+      "target_type",
+      "target_id",
+      "target_name",
+      "decision",
+      "before_state_hash",
+      "after_state_hash",
+      "integrity_hash",
+      "details",
+      "ip_address",
+      "occurred_at"
+    ],
+    "business_rules": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "name",
+      "slug",
+      "description",
+      "version",
+      "status",
+      "rule_type",
+      "conditions_schema",
+      "actions_schema",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "capture_agent_enrollments": [
+      "id",
+      "device_code",
+      "user_code",
+      "tenant_id",
+      "enrolled_by_user_id",
+      "agent_hostname",
+      "hardware_fingerprint",
+      "status",
+      "client_ip",
+      "expires_at",
+      "created_at"
+    ],
+    "capture_agents": [
+      "id",
+      "tenant_id",
+      "agent_hostname",
+      "os_version",
+      "agent_version",
+      "status",
+      "hardware_fingerprint",
+      "pairing_token_hash",
+      "capabilities",
+      "last_heartbeat_at",
+      "created_at",
+      "updated_at"
+    ],
+    "capture_application_catalog": [
+      "id",
+      "tenant_id",
+      "name",
+      "executable_name",
+      "bundle_id",
+      "publisher_signature",
+      "classification",
+      "policy_action",
+      "created_at"
+    ],
+    "capture_events": [
+      "id",
+      "session_id",
+      "sequence_number",
+      "monotonic_offset_ms",
+      "event_type",
+      "process_name",
+      "window_title",
+      "window_class",
+      "ui_element_metadata",
+      "interaction_data",
+      "evidence_id",
+      "is_redacted",
+      "redaction_reason",
+      "is_approved",
+      "annotation_title",
+      "annotation_notes",
+      "business_rule_tag",
+      "created_at"
+    ],
+    "capture_evidence": [
+      "id",
+      "session_id",
+      "sequence_number",
+      "evidence_type",
+      "content_type",
+      "file_size_bytes",
+      "sha256_hash",
+      "data_base64",
+      "storage_path",
+      "timestamp_offset_ms",
+      "created_at"
+    ],
+    "capture_policy_rules": [
+      "id",
+      "tier_level",
+      "tenant_id",
+      "rule_name",
+      "pattern_type",
+      "pattern_expression",
+      "is_mandatory",
+      "applies_to_metadata",
+      "applies_to_images",
+      "created_at"
+    ],
+    "capture_process_steps": [
+      "id",
+      "session_id",
+      "step_number",
+      "title",
+      "description",
+      "application_name",
+      "window_title",
+      "screenshot_evidence_id",
+      "is_decision_point",
+      "decision_branches",
+      "created_at"
+    ],
+    "capture_profiles": [
+      "id",
+      "tenant_id",
+      "name",
+      "description",
+      "sampling_rate_hz",
+      "max_resolution",
+      "record_audio",
+      "capture_dom",
+      "capture_ui_automation",
+      "is_default",
+      "created_at"
+    ],
+    "capture_redaction_regions": [
+      "id",
+      "evidence_id",
+      "bounding_box",
+      "redaction_type",
+      "detected_category",
+      "confidence_score",
+      "is_reviewed",
+      "reviewed_by_user_id",
+      "reviewed_at",
+      "created_at"
+    ],
+    "capture_session_applications": [
+      "id",
+      "session_id",
+      "application_id",
+      "display_name",
+      "process_name",
+      "publisher",
+      "selected_windows",
+      "is_active",
+      "created_at"
+    ],
+    "capture_session_videos": [
+      "id",
+      "session_id",
+      "chunk_sequence",
+      "duration_ms",
+      "file_size_bytes",
+      "storage_path",
+      "sha256_hash",
+      "is_quarantined",
+      "created_at"
+    ],
+    "capture_sessions": [
+      "id",
+      "tenant_id",
+      "folder_id",
+      "created_by_user_id",
+      "agent_id",
+      "name",
+      "description",
+      "environment_name",
+      "target_application",
+      "status",
+      "security_exclusions",
+      "consent_given_at",
+      "consent_operator_name",
+      "started_at",
+      "ended_at",
+      "duration_seconds",
+      "total_steps",
+      "metadata",
+      "created_at",
+      "updated_at"
+    ],
+    "compliance_audit_reports": [
+      "id",
+      "tenant_id",
+      "report_type",
+      "generated_by",
+      "verdict",
+      "findings",
+      "score_pct",
+      "created_at"
+    ],
+    "compliance_policies": [
+      "id",
+      "tenant_id",
+      "name",
+      "policy_type",
+      "rules",
+      "retention_days",
+      "is_active",
+      "created_at",
+      "updated_at"
+    ],
+    "connectors": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "credential_id",
+      "name",
+      "slug",
+      "connector_type",
+      "base_url",
+      "auth_type",
+      "headers_template",
+      "timeout_seconds",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "credential_references": [
+      "id",
+      "tenant_id",
+      "name",
+      "vault_provider",
+      "vault_path",
+      "secret_key",
+      "environment",
+      "masked_preview",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "dead_letter_events": [
+      "id",
+      "tenant_id",
+      "trigger_id",
+      "event_id",
+      "reason",
+      "payload",
+      "failure_count",
+      "status",
+      "created_at",
+      "last_attempt_at"
+    ],
+    "document_annotations": [
+      "id",
+      "tenant_id",
+      "document_id",
+      "field_name",
+      "extracted_value",
+      "corrected_value",
+      "is_corrected",
+      "status",
+      "annotated_by",
+      "annotated_at",
+      "created_at"
+    ],
+    "document_schemas": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "name",
+      "slug",
+      "description",
+      "fields_schema",
+      "confidence_threshold",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "documents": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "schema_id",
+      "file_name",
+      "mime_type",
+      "file_size_bytes",
+      "storage_path",
+      "status",
+      "classification",
+      "page_count",
+      "raw_text",
+      "extracted_entities",
+      "overall_confidence",
+      "created_at",
+      "updated_at"
+    ],
+    "error_records": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "workflow_id",
+      "environment_id",
+      "error_code",
+      "message",
+      "stack_trace",
+      "root_cause",
+      "severity",
+      "status",
+      "occurred_at",
+      "resolved_at",
+      "resolved_by",
+      "retry_count",
+      "context_data"
+    ],
+    "flow_registry_items": [
+      "id",
+      "tenant_id",
+      "item_kind",
+      "slug",
+      "display_name",
+      "category",
+      "semver",
+      "package_digest",
+      "signature",
+      "review_status",
+      "is_privileged",
+      "adapter_status",
+      "manifest",
+      "created_at",
+      "updated_at"
+    ],
+    "folder_dependencies": [
+      "id",
+      "tenant_id",
+      "folder_id",
+      "name",
+      "dependency_type",
+      "version",
+      "source_url",
+      "metadata",
+      "created_at"
+    ],
+    "folder_memberships": [
+      "id",
+      "tenant_id",
+      "folder_id",
+      "user_id",
+      "role",
+      "created_at",
+      "granted_by"
+    ],
+    "folders": [
+      "id",
+      "organization_id",
+      "parent_folder_id",
+      "name",
+      "created_at",
+      "tenant_id",
+      "environment_name",
+      "description",
+      "settings",
+      "workspace_id",
+      "is_archived"
+    ],
+    "human_tasks": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "run_id",
+      "step_run_id",
+      "node_id",
+      "title",
+      "description",
+      "required_role",
+      "status",
+      "task_payload",
+      "resolution_payload",
+      "resolved_by",
+      "resolved_at",
+      "created_at"
+    ],
+    "incident_tickets": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "title",
+      "severity",
+      "status",
+      "summary",
+      "affected_resource_id",
+      "assigned_to",
+      "resolution_notes",
+      "created_at",
+      "updated_at"
+    ],
+    "integration_tools": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "connector_id",
+      "name",
+      "slug",
+      "description",
+      "method",
+      "endpoint_path",
+      "parameters_schema",
+      "response_schema",
+      "rate_limit_per_minute",
+      "is_governed",
+      "created_at",
+      "updated_at"
+    ],
+    "job_attempts": [
+      "id",
+      "job_execution_id",
+      "attempt_number",
+      "worker_id",
+      "status",
+      "started_at",
+      "completed_at",
+      "error_message"
+    ],
+    "job_definitions": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "trigger_id",
+      "name",
+      "target_type",
+      "target_id",
+      "target_version",
+      "entry_point",
+      "runtime_pool_id",
+      "priority",
+      "timeout_seconds",
+      "max_retries",
+      "created_at"
+    ],
+    "job_executions": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "trigger_id",
+      "job_definition_id",
+      "correlation_id",
+      "status",
+      "priority",
+      "inputs",
+      "outputs",
+      "worker_id",
+      "runtime_pool_id",
+      "queued_at",
+      "started_at",
+      "completed_at",
+      "duration_ms",
+      "retry_count",
+      "error_message",
+      "stack_trace",
+      "created_at"
+    ],
+    "maintenance_targets": [
+      "id",
+      "window_id",
+      "target_type",
+      "target_id"
+    ],
+    "maintenance_windows": [
+      "id",
+      "tenant_id",
+      "name",
+      "description",
+      "start_time",
+      "end_time",
+      "recurrence_rule",
+      "timezone",
+      "scope",
+      "policy",
+      "status",
+      "created_by",
+      "created_at"
+    ],
+    "native_credentials": [
+      "user_id",
+      "email",
+      "password_hash",
+      "created_at"
+    ],
+    "native_sessions": [
+      "id",
+      "user_id",
+      "expires_at",
+      "revoked_at",
+      "created_at"
+    ],
+    "obs_archive_records": [
+      "id",
+      "tenant_id",
+      "dataset",
+      "partition_range",
+      "record_count",
+      "storage_tier",
+      "storage_uri",
+      "checksum",
+      "legal_hold",
+      "retention_until",
+      "status",
+      "archived_at"
+    ],
+    "obs_error_records": [
+      "id",
+      "tenant_id",
+      "event_id",
+      "job_id",
+      "attempt_id",
+      "runtime_id",
+      "error_code",
+      "category",
+      "fingerprint",
+      "message",
+      "stack_trace",
+      "root_cause",
+      "retryable",
+      "status",
+      "resolved_at",
+      "resolved_by",
+      "occurred_at"
+    ],
+    "obs_event": [
+      "id",
+      "event_id",
+      "event_type",
+      "category",
+      "event_time",
+      "recorded_at",
+      "tenant_id",
+      "project_id",
+      "folder_id",
+      "environment_id",
+      "studio",
+      "severity",
+      "outcome",
+      "correlation_id",
+      "trace_id",
+      "span_id",
+      "actor_id",
+      "actor_email",
+      "resource_type",
+      "resource_id",
+      "summary",
+      "details",
+      "classification",
+      "is_archived",
+      "schema_version"
+    ],
+    "obs_log_records": [
+      "id",
+      "tenant_id",
+      "event_id",
+      "timestamp",
+      "severity",
+      "service_name",
+      "message",
+      "correlation_id",
+      "trace_id",
+      "span_id",
+      "runtime_id",
+      "job_id",
+      "activity_id",
+      "context_data"
+    ],
+    "obs_retention_policies": [
+      "id",
+      "tenant_id",
+      "category",
+      "environment",
+      "hot_retention_days",
+      "warm_retention_days",
+      "cold_archive_days",
+      "legal_hold",
+      "compliance_standard",
+      "updated_at"
+    ],
+    "obs_runtime_instances": [
+      "id",
+      "tenant_id",
+      "runtime_id",
+      "runtime_type",
+      "host_id",
+      "hostname",
+      "ip_address",
+      "os_platform",
+      "cluster",
+      "namespace",
+      "pod_uid",
+      "image_digest",
+      "agent_version",
+      "pool_id",
+      "status",
+      "available_slots",
+      "running_jobs",
+      "cpu_percent",
+      "memory_bytes",
+      "disk_bytes",
+      "last_heartbeat",
+      "registered_at"
+    ],
+    "obs_runtime_placements": [
+      "id",
+      "tenant_id",
+      "job_id",
+      "attempt_id",
+      "activity_id",
+      "activity_name",
+      "runtime_id",
+      "status",
+      "assigned_at",
+      "released_at",
+      "exit_code",
+      "failure_reason"
+    ],
+    "obs_trace_spans": [
+      "id",
+      "tenant_id",
+      "trace_id",
+      "span_id",
+      "parent_span_id",
+      "name",
+      "service_name",
+      "span_kind",
+      "started_at",
+      "completed_at",
+      "duration_ms",
+      "status",
+      "error_message",
+      "runtime_id",
+      "attributes"
+    ],
+    "organization_administrators": [
+      "id",
+      "organization_id",
+      "email",
+      "display_name",
+      "role",
+      "status",
+      "is_primary",
+      "created_at",
+      "updated_at"
+    ],
+    "organization_assets": [
+      "id",
+      "organization_id",
+      "asset_type",
+      "content_type",
+      "file_size_bytes",
+      "data_base64",
+      "created_at"
+    ],
+    "organization_environments": [
+      "id",
+      "organization_id",
+      "name",
+      "created_at"
+    ],
+    "organizations": [
+      "id",
+      "tenant_id",
+      "name",
+      "slug",
+      "created_at",
+      "folder_hierarchy_strategy"
+    ],
+    "platform_audit_events": [
+      "id",
+      "actor_id",
+      "actor_email",
+      "actor_role",
+      "action",
+      "target_type",
+      "target_id",
+      "outcome",
+      "details",
+      "ip_address",
+      "created_at"
+    ],
+    "platform_break_glass_requests": [
+      "id",
+      "organization_id",
+      "requester_email",
+      "reason",
+      "status",
+      "approver_email",
+      "lease_hours",
+      "lease_expires_at",
+      "session_token",
+      "created_at"
+    ],
+    "platform_feature_flags": [
+      "id",
+      "key",
+      "name",
+      "description",
+      "is_enabled",
+      "target_tier",
+      "created_at"
+    ],
+    "platform_infrastructure_pools": [
+      "id",
+      "name",
+      "region",
+      "cluster_type",
+      "total_cpu_cores",
+      "allocated_cpu_cores",
+      "total_memory_gb",
+      "allocated_memory_gb",
+      "active_pods",
+      "status",
+      "assigned_org_id",
+      "created_at"
+    ],
+    "platform_organizations": [
+      "id",
+      "name",
+      "slug",
+      "tier",
+      "region",
+      "status",
+      "contact_email",
+      "primary_admin_id",
+      "security_policy",
+      "created_at",
+      "updated_at",
+      "logo_url"
+    ],
+    "platform_subscriptions": [
+      "id",
+      "organization_id",
+      "tier",
+      "max_tenants",
+      "max_environments_per_tenant",
+      "max_concurrent_workers",
+      "monthly_token_budget",
+      "tokens_consumed",
+      "storage_quota_gb",
+      "storage_used_gb",
+      "renewal_date",
+      "status",
+      "created_at"
+    ],
+    "project_environment_bindings": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "environment_id",
+      "config_overrides",
+      "is_enabled",
+      "created_at",
+      "updated_at"
+    ],
+    "project_environments": [
+      "id",
+      "project_id",
+      "environment",
+      "created_at"
+    ],
+    "project_memberships": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "user_id",
+      "role",
+      "created_at",
+      "granted_by"
+    ],
+    "project_templates": [
+      "id",
+      "tenant_id",
+      "name",
+      "slug",
+      "category",
+      "package_bundle",
+      "created_at"
+    ],
+    "projects": [
+      "id",
+      "folder_id",
+      "name",
+      "created_at",
+      "lifecycle_status",
+      "description",
+      "tags",
+      "criticality",
+      "data_classification",
+      "cost_center",
+      "archived_at",
+      "archived_by",
+      "tenant_id",
+      "project_type",
+      "owner_id",
+      "is_archived"
+    ],
+    "promotion_requests": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "source_environment_id",
+      "target_environment_id",
+      "status",
+      "requested_by",
+      "reviewed_by",
+      "notes",
+      "review_notes",
+      "drift_detected",
+      "drift_details",
+      "created_at",
+      "reviewed_at",
+      "executed_at"
+    ],
+    "release_packages": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "version",
+      "package_manifest",
+      "checksum",
+      "artifact_bundle_url",
+      "created_by",
+      "created_at"
+    ],
+    "resource_dependencies": [
+      "id",
+      "tenant_id",
+      "source_type",
+      "source_id",
+      "target_type",
+      "target_id",
+      "relationship",
+      "created_at"
+    ],
+    "runbooks": [
+      "id",
+      "tenant_id",
+      "name",
+      "slug",
+      "category",
+      "description",
+      "steps",
+      "is_automated",
+      "last_executed_at",
+      "created_at",
+      "updated_at"
+    ],
+    "runtime_assignments": [
+      "id",
+      "pool_id",
+      "project_id",
+      "environment_id",
+      "assigned_at"
+    ],
+    "runtime_pools": [
+      "id",
+      "tenant_id",
+      "name",
+      "pool_type",
+      "min_workers",
+      "max_workers",
+      "current_workers",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "runtime_resources": [
+      "id",
+      "pool_id",
+      "hostname",
+      "ip_address",
+      "cpu_usage_pct",
+      "memory_usage_pct",
+      "status",
+      "last_heartbeat"
+    ],
+    "sla_breach_events": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "target_type",
+      "target_id",
+      "expected_sla_seconds",
+      "actual_duration_seconds",
+      "breach_severity",
+      "status",
+      "created_at"
+    ],
+    "supported_regions": [
+      "id",
+      "name",
+      "country",
+      "compliance_tags",
+      "is_active",
+      "created_at"
+    ],
+    "system_metrics": [
+      "id",
+      "tenant_id",
+      "metric_name",
+      "metric_value",
+      "dimensions",
+      "timestamp"
+    ],
+    "tenant_deployments": [
+      "id",
+      "tenant_id",
+      "deployment_model",
+      "hosting_region",
+      "cloud_provider",
+      "cloud_account_id",
+      "infrastructure_region",
+      "site_name",
+      "jurisdiction",
+      "isolated_network",
+      "ai_inference_allowed",
+      "residency_enforced",
+      "tenant_admins",
+      "created_at",
+      "updated_at"
+    ],
+    "tenant_environments": [
+      "id",
+      "tenant_id",
+      "name",
+      "display_name",
+      "is_enabled",
+      "is_default",
+      "created_at"
+    ],
+    "tenant_memberships": [
+      "id",
+      "user_id",
+      "tenant_id",
+      "status",
+      "created_at"
+    ],
+    "tenant_residency_migrations": [
+      "id",
+      "tenant_id",
+      "source_region",
+      "target_region",
+      "status",
+      "reason",
+      "requested_by",
+      "created_at",
+      "updated_at"
+    ],
+    "tenants": [
+      "id",
+      "name",
+      "slug",
+      "created_at",
+      "organization_id",
+      "status",
+      "description"
+    ],
+    "trigger_audit_events": [
+      "id",
+      "tenant_id",
+      "trigger_id",
+      "project_id",
+      "action",
+      "actor_email",
+      "actor_role",
+      "details",
+      "outcome",
+      "created_at"
+    ],
+    "trigger_conditions": [
+      "id",
+      "trigger_id",
+      "condition_type",
+      "field_path",
+      "operator",
+      "expected_value",
+      "logical_operator",
+      "is_active"
+    ],
+    "trigger_definitions": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "folder_id",
+      "name",
+      "description",
+      "trigger_type",
+      "status",
+      "health_status",
+      "version",
+      "target_type",
+      "target_id",
+      "target_version",
+      "entry_point",
+      "environment_name",
+      "concurrency_policy",
+      "max_parallel_jobs",
+      "retry_policy",
+      "timeout_seconds",
+      "is_deleted",
+      "deleted_at",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "trigger_events": [
+      "id",
+      "tenant_id",
+      "trigger_id",
+      "source_system",
+      "event_type",
+      "idempotency_key",
+      "correlation_id",
+      "headers",
+      "payload",
+      "status",
+      "error_message",
+      "received_at"
+    ],
+    "trigger_revisions": [
+      "id",
+      "trigger_id",
+      "version",
+      "configuration_json",
+      "change_summary",
+      "created_by",
+      "created_at"
+    ],
+    "trigger_schedules": [
+      "id",
+      "trigger_id",
+      "schedule_type",
+      "cron_expression",
+      "interval_seconds",
+      "timezone",
+      "start_date",
+      "end_date",
+      "misfire_policy",
+      "overlap_policy",
+      "business_calendar_rules",
+      "blackout_windows",
+      "next_run_at",
+      "last_run_at"
+    ],
+    "trigger_sources": [
+      "id",
+      "trigger_id",
+      "source_system",
+      "connector_id",
+      "event_type",
+      "subscription_config",
+      "auth_type",
+      "auth_secret_ref",
+      "webhook_secret",
+      "webhook_url_slug",
+      "polling_interval_seconds"
+    ],
+    "user_external_identities": [
+      "id",
+      "user_id",
+      "issuer",
+      "subject",
+      "created_at"
+    ],
+    "users": [
+      "id",
+      "display_name",
+      "status",
+      "created_at"
+    ],
+    "workflow_collaboration_sessions": [
+      "id",
+      "tenant_id",
+      "workflow_id",
+      "state_vector",
+      "crdt_document",
+      "presence_peers",
+      "revision_number",
+      "semantic_valid",
+      "last_diagnostics",
+      "updated_at"
+    ],
+    "workflow_comments": [
+      "id",
+      "tenant_id",
+      "workflow_id",
+      "anchor_type",
+      "anchor_id",
+      "position",
+      "content",
+      "mentions",
+      "status",
+      "author_id",
+      "author_email",
+      "resolved_by",
+      "resolved_at",
+      "created_at"
+    ],
+    "workflow_compiled_plans": [
+      "id",
+      "tenant_id",
+      "workflow_id",
+      "version",
+      "plan_sha256",
+      "signature",
+      "compiler_version",
+      "lockfile",
+      "execution_plan",
+      "diagnostics",
+      "policy_verdict",
+      "created_by",
+      "created_at"
+    ],
+    "workflow_debug_sessions": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "workflow_id",
+      "execution_mode",
+      "status",
+      "breakpoints",
+      "current_node_id",
+      "cursor_index",
+      "execution_order",
+      "variable_state",
+      "watches",
+      "step_trace",
+      "side_effects_blocked",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "workflow_definitions": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "name",
+      "slug",
+      "description",
+      "current_version",
+      "status",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "workflow_deployments": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "workflow_id",
+      "workflow_version",
+      "compiled_plan_id",
+      "source_environment",
+      "target_environment",
+      "status",
+      "canary_weight_pct",
+      "package_digest",
+      "signature",
+      "impact_analysis",
+      "promoted_by",
+      "approved_by",
+      "rolled_back_from_id",
+      "created_at",
+      "updated_at",
+      "environment_id"
+    ],
+    "workflow_queues": [
+      "id",
+      "tenant_id",
+      "run_id",
+      "queue_name",
+      "priority",
+      "status",
+      "locked_by",
+      "locked_at",
+      "lock_expires_at",
+      "attempts",
+      "max_attempts",
+      "payload",
+      "created_at"
+    ],
+    "workflow_runs": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "workflow_id",
+      "workflow_version",
+      "environment_id",
+      "status",
+      "trigger_type",
+      "trigger_payload",
+      "execution_context",
+      "started_at",
+      "completed_at",
+      "duration_ms",
+      "error_message",
+      "retry_count",
+      "max_retries",
+      "created_at",
+      "created_by",
+      "otel_trace_id",
+      "metrics"
+    ],
+    "workflow_schedules": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "workflow_id",
+      "environment_id",
+      "name",
+      "cron_expression",
+      "timezone",
+      "is_enabled",
+      "next_run_at",
+      "last_run_at",
+      "created_at",
+      "updated_at",
+      "assisted_config",
+      "business_calendar_rules",
+      "blackout_windows",
+      "misfire_policy",
+      "overlap_policy"
+    ],
+    "workflow_step_runs": [
+      "id",
+      "tenant_id",
+      "run_id",
+      "node_id",
+      "node_type",
+      "status",
+      "input_payload",
+      "output_payload",
+      "error_message",
+      "retry_count",
+      "started_at",
+      "completed_at",
+      "duration_ms",
+      "created_at",
+      "otel_span_id",
+      "parent_span_id",
+      "telemetry_logs",
+      "step_metrics"
+    ],
+    "workflow_test_cases": [
+      "id",
+      "tenant_id",
+      "project_id",
+      "workflow_id",
+      "name",
+      "fixture_payload",
+      "mock_node_outputs",
+      "assertions",
+      "last_status",
+      "last_result",
+      "created_at",
+      "updated_at"
+    ],
+    "workflow_typed_events": [
+      "id",
+      "tenant_id",
+      "workflow_id",
+      "run_id",
+      "event_type",
+      "correlation_id",
+      "payload",
+      "created_at"
+    ],
+    "workflow_versions": [
+      "id",
+      "tenant_id",
+      "workflow_id",
+      "version",
+      "definition",
+      "status",
+      "change_summary",
+      "created_at",
+      "created_by"
+    ],
+    "workspace_activity": [
+      "id",
+      "tenant_id",
+      "resource_kind",
+      "resource_id",
+      "operation",
+      "actor_id",
+      "happened_at",
+      "old_values",
+      "new_values"
+    ],
+    "workspace_memberships": [
+      "id",
+      "tenant_id",
+      "workspace_id",
+      "user_id",
+      "role",
+      "created_at",
+      "granted_by"
+    ],
+    "workspaces": [
+      "id",
+      "tenant_id",
+      "name",
+      "slug",
+      "description",
+      "is_default",
+      "lifecycle_status",
+      "created_at",
+      "updated_at"
+    ]
+  }
+}

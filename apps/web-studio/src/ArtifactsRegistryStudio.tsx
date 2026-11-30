@@ -431,7 +431,7 @@ export default function ArtifactsRegistryStudio({
                     border: '1px solid var(--border)',
                     fontSize: '0.7rem',
                     color: 'var(--muted-foreground)',
-                    fontFamily: 'monospace',
+                    fontFamily: 'var(--font-mono)',
                     wordBreak: 'break-all',
                     display: 'flex',
                     alignItems: 'center',

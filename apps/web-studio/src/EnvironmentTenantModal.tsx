@@ -47,7 +47,10 @@ export default function EnvironmentTenantModal({
   const isPlatformOrTenantAdmin =
     userRole.includes('Platform Administrator') ||
     userRole.includes('Tenant Administrator') ||
-    userRole.includes('Enterprise Administrator')
+    userRole.includes('Enterprise Administrator') ||
+    userRole.includes('Tenant Admin') ||
+    userRole.includes('Org Admin') ||
+    userRole.includes('Admin')
 
   const environments: EnvironmentInfo[] = [
     {

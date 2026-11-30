@@ -174,6 +174,8 @@ class Folder(Base):
     environment_name: Mapped[str] = mapped_column(String(20), default="DEV", server_default="DEV", nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     settings: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text('\'{"inheritance": true, "auto_scaling": true, "retention_days": 90, "audit_enabled": true}\'::jsonb'), nullable=False)
+    workspace_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    is_archived: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -221,6 +223,10 @@ class Project(Base):
     archived_by: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=True)
+    project_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    owner_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    is_archived: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now
     )
@@ -429,6 +435,308 @@ class WorkflowVersion(Base):
     created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
 
+class ScopedVariable(Base):
+    __tablename__ = "scoped_variables"
+    __table_args__ = (
+        CheckConstraint("scope_type IN ('GLOBAL', 'PROJECT', 'WORKFLOW', 'ACTIVITY')", name="ck_scoped_var_scope_type"),
+        CheckConstraint("item_kind IN ('VARIABLE', 'ARGUMENT')", name="ck_scoped_var_item_kind"),
+        CheckConstraint("argument_direction IS NULL OR argument_direction IN ('IN', 'OUT', 'IN_OUT')", name="ck_scoped_var_arg_direction"),
+        CheckConstraint("lifecycle_status IN ('ACTIVE', 'DEPRECATED', 'DELETED')", name="ck_scoped_var_lifecycle_status"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    legacy_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    scope_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    scope_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    workflow_version_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflow_versions.id", ondelete="SET NULL"), nullable=True)
+    is_design_time: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
+    name: Mapped[str] = mapped_column(String(128), nullable=False)
+    item_kind: Mapped[str] = mapped_column(String(32), default="VARIABLE", server_default="VARIABLE", nullable=False)
+    data_type: Mapped[str] = mapped_column(String(64), default="String", server_default="String", nullable=False)
+    argument_direction: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    default_expression: Mapped[str | None] = mapped_column(Text, nullable=True)
+    vault_secret_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    is_secret: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    is_constant: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    lifecycle_status: Mapped[str] = mapped_column(String(32), default="ACTIVE", server_default="ACTIVE", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+class DeploymentEnvironment(Base):
+    __tablename__ = "deployment_environments"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "name", name="uq_deployment_env_tenant_name"),
+        CheckConstraint("classification IN ('DEV', 'TEST', 'UAT', 'CANARY', 'PROD')", name="ck_deployment_env_classification"),
+        CheckConstraint("lifecycle_status IN ('ACTIVE', 'DRAINING', 'DEPRECATED', 'ARCHIVED')", name="ck_deployment_env_lifecycle"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+    display_name: Mapped[str] = mapped_column(String(128), nullable=False)
+    classification: Mapped[str] = mapped_column(String(32), nullable=False)
+    is_default: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    is_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
+    storage_config: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    policy_config: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    worker_pool_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    legacy_tenant_env_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    legacy_org_env_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    lifecycle_status: Mapped[str] = mapped_column(String(32), default="ACTIVE", server_default="ACTIVE", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class EnvironmentIdMap(Base):
+    __tablename__ = "environment_id_map"
+    __table_args__ = (
+        UniqueConstraint("source_system", "source_environment_id", name="uq_env_id_map_source"),
+        CheckConstraint("source_system IN ('TENANT_ENVIRONMENTS', 'ORGANIZATION_ENVIRONMENTS')", name="ck_env_map_source_system"),
+        CheckConstraint("mapping_status IN ('ACTIVE', 'AMBIGUOUS', 'UNRESOLVED', 'MERGED')", name="ck_env_map_status"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    source_system: Mapped[str] = mapped_column(String(64), nullable=False)
+    source_environment_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    canonical_environment_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("deployment_environments.id", ondelete="CASCADE"), nullable=False)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    mapping_status: Mapped[str] = mapped_column(String(32), default="ACTIVE", server_default="ACTIVE", nullable=False)
+    mapping_justification: Mapped[str] = mapped_column(Text, nullable=False)
+    verification_timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class RegistryPackage(Base):
+    __tablename__ = "registry_packages"
+    __table_args__ = (
+        CheckConstraint("package_type IN ('ACTIVITY_PACK', 'TOOL_PACK', 'SKILL_PACK', 'MODULE_PACK')", name="ck_reg_pkg_type"),
+        CheckConstraint("review_status IN ('DRAFT', 'PENDING_SCAN', 'APPROVED', 'REJECTED', 'REVOKED')", name="ck_reg_pkg_review"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=True)
+    package_slug: Mapped[str] = mapped_column(String(150), nullable=False)
+    display_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    package_type: Mapped[str] = mapped_column(String(40), default="ACTIVITY_PACK", server_default="ACTIVITY_PACK", nullable=False)
+    is_official: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    is_air_gapped: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    review_status: Mapped[str] = mapped_column(String(30), default="APPROVED", server_default="APPROVED", nullable=False)
+    signing_fingerprint: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class RegistryItem(Base):
+    __tablename__ = "registry_items"
+    __table_args__ = (
+        UniqueConstraint("package_id", "item_key", name="uq_reg_item_package_key"),
+        CheckConstraint("item_kind IN ('ACTIVITY', 'TOOL', 'SKILL', 'MODULE')", name="ck_reg_item_kind"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    package_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("registry_packages.id", ondelete="CASCADE"), nullable=False)
+    item_kind: Mapped[str] = mapped_column(String(30), default="ACTIVITY", server_default="ACTIVITY", nullable=False)
+    item_key: Mapped[str] = mapped_column(String(150), nullable=False)
+    display_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    category: Mapped[str] = mapped_column(String(80), nullable=False)
+    primary_studio: Mapped[str] = mapped_column(String(40), default="flow", server_default="flow", nullable=False)
+    compatible_studios: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[\"flow\"]'::jsonb"), nullable=False)
+    icon_name: Mapped[str] = mapped_column(String(80), default="Layers", server_default="Layers", nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    governance_tags: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    is_deprecated: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class RegistryItemRelease(Base):
+    __tablename__ = "registry_item_releases"
+    __table_args__ = (
+        UniqueConstraint("item_id", "semver", name="uq_reg_release_item_semver"),
+        CheckConstraint("execution_status IN ('EXECUTABLE', 'DECLARATIVE', 'MOCK', 'UNAVAILABLE')", name="ck_reg_release_exec_status"),
+        CheckConstraint("review_status IN ('DRAFT', 'PENDING_SCAN', 'APPROVED', 'REJECTED', 'REVOKED')", name="ck_reg_release_review"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    item_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("registry_items.id", ondelete="CASCADE"), nullable=False)
+    semver: Mapped[str] = mapped_column(String(40), default="1.0.0", server_default="1.0.0", nullable=False)
+    package_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    signature: Mapped[str] = mapped_column(String(255), nullable=False)
+    artifact_storage_uri: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    execution_status: Mapped[str] = mapped_column(String(30), default="DECLARATIVE", server_default="DECLARATIVE", nullable=False)
+    execution_contract: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    input_contract: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    output_contract: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    property_schema: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    reliability_policy: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    review_status: Mapped[str] = mapped_column(String(30), default="APPROVED", server_default="APPROVED", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class RegistryInstallationGrant(Base):
+    __tablename__ = "registry_installation_grants"
+    __table_args__ = (
+        UniqueConstraint("item_id", "tenant_id", "environment_id", name="uq_reg_grant_item_tenant_env"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    item_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("registry_items.id", ondelete="CASCADE"), nullable=False)
+    release_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("registry_item_releases.id", ondelete="CASCADE"), nullable=True)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("deployment_environments.id", ondelete="CASCADE"), nullable=True)
+    is_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
+    granted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    granted_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class FlowRegistryItem(Base):
+    __tablename__ = "flow_registry_items"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "item_kind", "slug", "semver", name="uq_flow_registry_tenant_kind_slug_ver"),
+        CheckConstraint("item_kind IN ('ACTIVITY', 'SKILL', 'TOOL', 'CONNECTOR', 'AGENT')", name="ck_flow_registry_item_kind"),
+        CheckConstraint("review_status IN ('APPROVED', 'UNREVIEWED', 'REVOKED')", name="ck_flow_registry_review_status"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    item_kind: Mapped[str] = mapped_column(String(30), default="ACTIVITY", server_default="ACTIVITY", nullable=False)
+    slug: Mapped[str] = mapped_column(String(150), nullable=False)
+    display_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    category: Mapped[str] = mapped_column(String(80), nullable=False)
+    semver: Mapped[str] = mapped_column(String(40), default="1.0.0", server_default="1.0.0", nullable=False)
+    package_digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    signature: Mapped[str] = mapped_column(String(255), nullable=False)
+    review_status: Mapped[str] = mapped_column(String(30), default="APPROVED", server_default="APPROVED", nullable=False)
+    is_privileged: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    adapter_status: Mapped[str] = mapped_column(String(40), default="AVAILABLE", server_default="AVAILABLE", nullable=False)
+    manifest: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class WorkflowCompiledPlan(Base):
+    __tablename__ = "workflow_compiled_plans"
+    __table_args__ = (
+        UniqueConstraint("workflow_id", "version", name="uq_workflow_compiled_plan_version"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    plan_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    signature: Mapped[str] = mapped_column(String(255), nullable=False)
+    compiler_version: Mapped[str] = mapped_column(String(30), default="4.0.0", server_default="4.0.0", nullable=False)
+    lockfile: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    execution_plan: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    diagnostics: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    policy_verdict: Mapped[str] = mapped_column(String(20), default="PASS", server_default="PASS", nullable=False)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class WorkflowCollaborationSession(Base):
+    __tablename__ = "workflow_collaboration_sessions"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=False)
+    state_vector: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    crdt_document: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    presence_peers: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    revision_number: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"), nullable=False)
+    semantic_valid: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
+    last_diagnostics: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class WorkflowComment(Base):
+    __tablename__ = "workflow_comments"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=False)
+    anchor_type: Mapped[str] = mapped_column(String(20), default="NODE", server_default="NODE", nullable=False)
+    anchor_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    position: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{\"x\": 0, \"y\": 0}'::jsonb"), nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    mentions: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), default="OPEN", server_default="OPEN", nullable=False)
+    author_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    author_email: Mapped[str] = mapped_column(String(200), default="architect@architectiq.io", server_default="architect@architectiq.io", nullable=False)
+    resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class WorkflowDebugSession(Base):
+    __tablename__ = "workflow_debug_sessions"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=False)
+    execution_mode: Mapped[str] = mapped_column(String(30), default="MOCK_DEBUG", server_default="MOCK_DEBUG", nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="STEPPING", server_default="STEPPING", nullable=False)
+    breakpoints: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    current_node_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    cursor_index: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"), nullable=False)
+    execution_order: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    variable_state: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    watches: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    step_trace: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    side_effects_blocked: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"), nullable=False)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class WorkflowTestCase(Base):
+    __tablename__ = "workflow_test_cases"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=False)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    fixture_payload: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    mock_node_outputs: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    assertions: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    last_status: Mapped[str] = mapped_column(String(20), default="UNTESTED", server_default="UNTESTED", nullable=False)
+    last_result: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class WorkflowDeployment(Base):
+    __tablename__ = "workflow_deployments"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=False)
+    workflow_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    compiled_plan_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflow_compiled_plans.id", ondelete="SET NULL"), nullable=True)
+    source_environment: Mapped[str] = mapped_column(String(20), default="DEV", server_default="DEV", nullable=False)
+    target_environment: Mapped[str] = mapped_column(String(20), default="TEST", server_default="TEST", nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="ACTIVE", server_default="ACTIVE", nullable=False)
+    canary_weight_pct: Mapped[int] = mapped_column(Integer, default=100, server_default=text("100"), nullable=False)
+    package_digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    signature: Mapped[str] = mapped_column(String(255), nullable=False)
+    impact_analysis: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    promoted_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    approved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    rolled_back_from_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+    environment_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    deployment_environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("deployment_environments.id", ondelete="RESTRICT"), nullable=True)
+
+
 class WorkflowRun(Base):
     __tablename__ = "workflow_runs"
     __table_args__ = (
@@ -444,6 +752,7 @@ class WorkflowRun(Base):
     workflow_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=False)
     workflow_version: Mapped[int] = mapped_column(Integer, nullable=False)
     environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("organization_environments.id", ondelete="SET NULL"), nullable=True)
+    deployment_environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("deployment_environments.id", ondelete="RESTRICT"), nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="PENDING", server_default="PENDING", nullable=False)
     trigger_type: Mapped[str] = mapped_column(String(50), default="MANUAL", server_default="MANUAL", nullable=False)
     trigger_payload: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
@@ -489,6 +798,19 @@ class WorkflowStepRun(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
 
 
+class WorkflowTypedEvent(Base):
+    __tablename__ = "workflow_typed_events"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="CASCADE"), nullable=True)
+    run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflow_runs.id", ondelete="CASCADE"), nullable=True)
+    event_type: Mapped[str] = mapped_column(String(80), nullable=False)
+    correlation_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
 class WorkflowQueue(Base):
     __tablename__ = "workflow_queues"
     __table_args__ = (
@@ -521,12 +843,8 @@ class ApprovalTask(Base):
             name="ck_approval_tasks_priority",
         ),
         CheckConstraint(
-            "status IN ('PENDING', 'APPROVED', 'REJECTED', 'EXPIRED', 'CANCELLED')",
+            "status IN ('PENDING', 'APPROVED', 'REJECTED', 'SENT_BACK', 'ON_HOLD', 'EXPIRED', 'CANCELLED', 'COMPLETED')",
             name="ck_approval_tasks_status",
-        ),
-        CheckConstraint(
-            "required_role IN ('OWNER', 'ADMIN', 'EDITOR', 'VIEWER')",
-            name="ck_approval_tasks_required_role",
         ),
     )
 
@@ -537,14 +855,26 @@ class ApprovalTask(Base):
     step_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflow_step_runs.id", ondelete="SET NULL"), nullable=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    task_type: Mapped[str] = mapped_column(String(50), default="APPROVAL", server_default="APPROVAL", nullable=False)
     priority: Mapped[str] = mapped_column(String(20), default="MEDIUM", server_default="MEDIUM", nullable=False)
     status: Mapped[str] = mapped_column(String(20), default="PENDING", server_default="PENDING", nullable=False)
-    required_role: Mapped[str] = mapped_column(String(20), default="ADMIN", server_default="ADMIN", nullable=False)
+    required_role: Mapped[str] = mapped_column(String(50), default="ADMIN", server_default="ADMIN", nullable=False)
     assigned_user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     resolution_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     sla_deadline: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    sla_duration_hours: Mapped[float | None] = mapped_column(Float, default=24.0, nullable=True)
+    target_completion_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    sla_clock_paused: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    cumulative_paused_seconds: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"), nullable=False)
+    paused_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    four_eyes_required: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    first_approver_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    second_approver_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    revision_number: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"), nullable=False)
+    parent_task_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("approval_tasks.id", ondelete="SET NULL"), nullable=True)
+    correction_instructions: Mapped[str | None] = mapped_column(Text, nullable=True)
     payload: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     decision_payload: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
@@ -962,7 +1292,7 @@ class AiModelRoute(Base):
 class HumanTask(Base):
     __tablename__ = "human_tasks"
     __table_args__ = (
-        CheckConstraint("status IN ('PENDING', 'APPROVED', 'REJECTED', 'EXPIRED')", name="ck_human_tasks_status"),
+        CheckConstraint("status IN ('PENDING', 'APPROVED', 'REJECTED', 'SENT_BACK', 'ON_HOLD', 'EXPIRED', 'CANCELLED', 'COMPLETED')", name="ck_human_tasks_status"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -973,8 +1303,22 @@ class HumanTask(Base):
     node_id: Mapped[str] = mapped_column(String(100), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    task_type: Mapped[str] = mapped_column(String(50), default="APPROVAL", server_default="APPROVAL", nullable=False)
+    priority: Mapped[str] = mapped_column(String(20), default="MEDIUM", server_default="MEDIUM", nullable=False)
     required_role: Mapped[str] = mapped_column(String(50), default="ADMIN", server_default="ADMIN", nullable=False)
     status: Mapped[str] = mapped_column(String(20), default="PENDING", server_default="PENDING", nullable=False)
+    assigned_user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    four_eyes_required: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    first_approver_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    second_approver_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    sla_duration_hours: Mapped[float | None] = mapped_column(Float, default=24.0, nullable=True)
+    target_completion_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    sla_clock_paused: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    cumulative_paused_seconds: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"), nullable=False)
+    paused_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    revision_number: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"), nullable=False)
+    parent_task_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("human_tasks.id", ondelete="SET NULL"), nullable=True)
+    correction_instructions: Mapped[str | None] = mapped_column(Text, nullable=True)
     task_payload: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     resolution_payload: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
@@ -1473,3 +1817,321 @@ class CaptureProcessStep(Base):
     is_decision_point: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
     decision_branches: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class Workspace(Base):
+    __tablename__ = "workspaces"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "name", name="uq_workspaces_tenant_name"),
+        UniqueConstraint("tenant_id", "slug", name="uq_workspaces_tenant_slug"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    slug: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_default: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    lifecycle_status: Mapped[str] = mapped_column(String(50), default="ACTIVE", server_default="ACTIVE", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class WorkspaceMembership(Base):
+    __tablename__ = "workspace_memberships"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "user_id", name="uq_workspace_user_membership"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    workspace_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workspaces.id", ondelete="RESTRICT"), nullable=False)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), default="VIEWER", server_default="VIEWER", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    granted_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class FolderMembership(Base):
+    __tablename__ = "folder_memberships"
+    __table_args__ = (
+        UniqueConstraint("folder_id", "user_id", name="uq_folder_user_membership"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    folder_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("folders.id", ondelete="RESTRICT"), nullable=False)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), default="VIEWER", server_default="VIEWER", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    granted_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class ReleasePackage(Base):
+    __tablename__ = "release_packages"
+    __table_args__ = (
+        UniqueConstraint("project_id", "version", name="uq_release_packages_project_version"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="RESTRICT"), nullable=False)
+    version: Mapped[str] = mapped_column(String(50), nullable=False)
+    package_manifest: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    artifact_bundle_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class RuntimePool(Base):
+    __tablename__ = "runtime_pools"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    pool_type: Mapped[str] = mapped_column(String(50), default="WORKER", server_default="WORKER", nullable=False)
+    min_workers: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"), nullable=False)
+    max_workers: Mapped[int] = mapped_column(Integer, default=10, server_default=text("10"), nullable=False)
+    current_workers: Mapped[int] = mapped_column(Integer, default=4, server_default=text("4"), nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="HEALTHY", server_default="HEALTHY", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class RuntimeResource(Base):
+    __tablename__ = "runtime_resources"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    pool_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("runtime_pools.id", ondelete="CASCADE"), nullable=False)
+    hostname: Mapped[str] = mapped_column(String(255), nullable=False)
+    ip_address: Mapped[str] = mapped_column(String(50), nullable=False)
+    cpu_usage_pct: Mapped[float] = mapped_column(Numeric(5, 2), default=0.0, nullable=False)
+    memory_usage_pct: Mapped[float] = mapped_column(Numeric(5, 2), default=0.0, nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="ONLINE", server_default="ONLINE", nullable=False)
+    last_heartbeat: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class RuntimeAssignment(Base):
+    __tablename__ = "runtime_assignments"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    pool_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("runtime_pools.id", ondelete="RESTRICT"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tenant_environments.id", ondelete="RESTRICT"), nullable=True)
+    deployment_environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("deployment_environments.id", ondelete="RESTRICT"), nullable=True)
+    assigned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class MaintenanceWindow(Base):
+    __tablename__ = "maintenance_windows"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    start_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    end_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    recurrence_rule: Mapped[str | None] = mapped_column(Text, nullable=True)
+    timezone: Mapped[str] = mapped_column(String(50), default="America/Denver", server_default="America/Denver", nullable=False)
+    scope: Mapped[str] = mapped_column(String(50), default="PROJECT", server_default="PROJECT", nullable=False)
+    policy: Mapped[str] = mapped_column(String(50), default="BLOCK_ALL", server_default="BLOCK_ALL", nullable=False)
+    status: Mapped[str] = mapped_column(String(50), default="SCHEDULED", server_default="SCHEDULED", nullable=False)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class MaintenanceTarget(Base):
+    __tablename__ = "maintenance_targets"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    window_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("maintenance_windows.id", ondelete="CASCADE"), nullable=False)
+    target_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    target_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+
+
+class ResourceDependency(Base):
+    __tablename__ = "resource_dependencies"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    source_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    source_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    target_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    target_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    relationship: Mapped[str] = mapped_column(String(50), default="USES", server_default="USES", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class ErrorRecord(Base):
+    __tablename__ = "error_records"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    workflow_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="SET NULL"), nullable=True)
+    environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tenant_environments.id", ondelete="RESTRICT"), nullable=True)
+    deployment_environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("deployment_environments.id", ondelete="RESTRICT"), nullable=True)
+    error_code: Mapped[str] = mapped_column(String(100), default="ERR_GENERAL", server_default="ERR_GENERAL", nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    stack_trace: Mapped[str | None] = mapped_column(Text, nullable=True)
+    root_cause: Mapped[str | None] = mapped_column(Text, nullable=True)
+    severity: Mapped[str] = mapped_column(String(20), default="ERROR", server_default="ERROR", nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="UNRESOLVED", server_default="UNRESOLVED", nullable=False)
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    retry_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"), nullable=False)
+    context_data: Mapped[dict | None] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=True)
+
+
+class WorkflowSchedule(Base):
+    __tablename__ = "workflow_schedules"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="RESTRICT"), nullable=False)
+    workflow_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflow_definitions.id", ondelete="RESTRICT"), nullable=True)
+    environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tenant_environments.id", ondelete="RESTRICT"), nullable=True)
+    deployment_environment_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("deployment_environments.id", ondelete="RESTRICT"), nullable=True)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    cron_expression: Mapped[str] = mapped_column(String(100), nullable=False)
+    timezone: Mapped[str] = mapped_column(String(50), default="America/Denver", server_default="America/Denver", nullable=False)
+    is_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
+    assisted_config: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    business_calendar_rules: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    blackout_windows: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    misfire_policy: Mapped[str] = mapped_column(String(50), default="SKIP", server_default="SKIP", nullable=False)
+    overlap_policy: Mapped[str] = mapped_column(String(50), default="SKIP", server_default="SKIP", nullable=False)
+    next_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+# ============================================================================
+# MODULE 17: CENTRALIZED APPLICATION REGISTRY & CONFIGURATION INHERITANCE
+# ============================================================================
+
+class ApplicationDefinition(Base):
+    __tablename__ = "application_definitions"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "app_key", name="uq_app_definitions_tenant_key"),
+        CheckConstraint(
+            "app_type IN ('WEB', 'DESKTOP', 'API', 'TERMINAL', 'VIRTUAL', 'FILESYSTEM')",
+            name="ck_app_definitions_type",
+        ),
+        CheckConstraint(
+            "business_criticality IN ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW')",
+            name="ck_app_definitions_criticality",
+        ),
+        CheckConstraint(
+            "status IN ('ACTIVE', 'DRAFT', 'DEPRECATED', 'ARCHIVED')",
+            name="ck_app_definitions_status",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    folder_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("folders.id", ondelete="CASCADE"), nullable=True)
+    project_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=True)
+    name: Mapped[str] = mapped_column(String(150), nullable=False)
+    app_key: Mapped[str] = mapped_column(String(100), nullable=False)
+    app_type: Mapped[str] = mapped_column(String(50), default="WEB", server_default="WEB", nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    business_criticality: Mapped[str] = mapped_column(String(30), default="HIGH", server_default="HIGH", nullable=False)
+    data_classification: Mapped[str] = mapped_column(String(30), default="CONFIDENTIAL", server_default="CONFIDENTIAL", nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="ACTIVE", server_default="ACTIVE", nullable=False)
+    current_version: Mapped[str] = mapped_column(String(30), default="V1.0", server_default="V1.0", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+    created_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+
+
+class ApplicationConfigurationVersion(Base):
+    __tablename__ = "application_configuration_versions"
+    __table_args__ = (
+        UniqueConstraint("application_id", "version", name="uq_app_config_versions_app_ver"),
+        CheckConstraint(
+            "change_classification IN ('COMPATIBLE', 'POTENTIALLY_INCOMPATIBLE', 'BREAKING')",
+            name="ck_app_config_versions_classification",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    application_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("application_definitions.id", ondelete="CASCADE"), nullable=False)
+    version: Mapped[str] = mapped_column(String(30), nullable=False)
+    change_description: Mapped[str] = mapped_column(String(500), default="Configuration update", nullable=False)
+    change_classification: Mapped[str] = mapped_column(String(50), default="COMPATIBLE", server_default="COMPATIBLE", nullable=False)
+    configuration: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    is_published: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    published_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class ProjectApplicationBinding(Base):
+    __tablename__ = "project_application_bindings"
+    __table_args__ = (
+        UniqueConstraint("project_id", "application_id", "environment", name="uq_project_app_bindings_env"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    application_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("application_definitions.id", ondelete="CASCADE"), nullable=False)
+    version_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("application_configuration_versions.id", ondelete="RESTRICT"), nullable=False)
+    environment: Mapped[str] = mapped_column(String(10), default="DEV", server_default="DEV", nullable=False)
+    binding_status: Mapped[str] = mapped_column(String(30), default="ACTIVE", server_default="ACTIVE", nullable=False)
+    previous_version_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("application_configuration_versions.id", ondelete="SET NULL"), nullable=True)
+    adopted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class ApplicationDependency(Base):
+    __tablename__ = "application_dependencies"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    application_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("application_definitions.id", ondelete="CASCADE"), nullable=False)
+    endpoint_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    consumer_type: Mapped[str] = mapped_column(String(50), default="WORKFLOW", nullable=False)
+    consumer_id: Mapped[str] = mapped_column(String(150), nullable=False)
+    consumer_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    activity_type: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+class ConfigurationRolloutPlan(Base):
+    __tablename__ = "configuration_rollout_plans"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False)
+    application_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("application_definitions.id", ondelete="CASCADE"), nullable=False)
+    source_version: Mapped[str] = mapped_column(String(30), nullable=False)
+    target_version: Mapped[str] = mapped_column(String(30), nullable=False)
+    target_environment: Mapped[str] = mapped_column(String(10), default="DEV", nullable=False)
+    strategy: Mapped[str] = mapped_column(String(30), default="SELECTIVE", nullable=False)
+    selected_project_ids: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'::jsonb"), nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="COMPLETED", nullable=False)
+    created_by: Mapped[str] = mapped_column(String(120), default="admin", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, server_default=func.now(), nullable=False)
+
+
+class ExecutionConfigurationSnapshot(Base):
+    __tablename__ = "execution_configuration_snapshots"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    execution_run_id: Mapped[str] = mapped_column(String(150), nullable=False, index=True)
+    project_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    environment: Mapped[str] = mapped_column(String(10), default="DEV", nullable=False)
+    snapshot_data: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, server_default=func.now(), nullable=False)
+
+
+# Observability Re-exports for control-plane compatibility
+from observability_models import ObsRetentionPolicy, ObsArchiveRecord

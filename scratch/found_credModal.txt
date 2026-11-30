@@ -1,0 +1,161 @@
+  // Audit Logs State
+  const [auditLogs, setAuditLogs] = useState<Array<{
+    id: string
+    actor_email: string
+    actor_role: string
+    action: string
+    target_type: string
+    target_id: string
+    outcome: string
+    details: any
+    created_at: string
+  }>>([])
+  const [isLoadingAuditLogs, setIsLoadingAuditLogs] = useState(false)
+
+  // Submenu Collections (Direct Real Data Linking)
+  const [credentialsList, setCredentialsList] = useState<Array<{
+    id: string
+    name: string
+    vault_provider: string
+    vault_path: string
+    secret_key: string
+    environment: string
+    masked_preview: string
+    status: string
+    updated_at?: string
+  }>>([])
+  const [assetsList, setAssetsList] = useState<Array<{
+    id: string
+    name: string
+    artifact_type: string
+    version: string
+    scope_level: string
+    scope_id: string
+    content?: string
+    metadata?: any
+    created_at?: string
+  }>>([])
+  const [librariesList, setLibrariesList] = useState<Array<{
+    id: string
+    name: string
+    artifact_type: string
+    version: string
+    scope_level: string
+    scope_id: string
+    metadata?: any
+    created_at?: string
+  }>>([])
+  const [jobsList, setJobsList] = useState<Array<{
+    id: string
+    project_id: string
+    project_name: string
+    status: string
+    trigger_type: string
+    started_at?: string
+    duration_ms?: number
+    error_message?: string
+    retry_count: number
+  }>>([])
+  const [schedulesList, setSchedulesList] = useState<Array<{
+    id: string
+    name: string
+    project_id: string
+    project_name: string
+    cron_expression: string
+    timezone: string
+    is_enabled: boolean
+    next_run_at?: string
+  }>>([])
+  const [runtimePoolsList, setRuntimePoolsList] = useState<Array<{
+    id: string
+    name: string
+    pool_type: string
+    min_workers: number
+    max_workers: number
+    current_workers: number
+    status: string
+    resources_count: number
+  }>>([])
+  const [maintenanceList, setMaintenanceList] = useState<Array<{
+    id: string
+    name: string
+    description?: string
+    start_time: string
+    end_time: string
+    timezone: string
+    scope: string
+    policy: string
+    status: string
+  }>>([])
+  const [governanceUsersList, setGovernanceUsersList] = useState<Array<{
+    id: string
+    user_id: string
+    principal_name: string
+    email: string
+    inherited_scope: string
+    effective_role: string
+    environment_overrides: string
+    status: string
+  }>>([])
+
+  // Interactive CRUD Modal States
+  const [credModal, setCredModal] = useState<{ isOpen: boolean; cred: any | null }>({ isOpen: false, cred: null })
+  const [credForm, setCredForm] = useState({
+    name: '',
+    vault_provider: 'INTERNAL_ENCRYPTED',
+    vault_path: '/secrets/app',
+    secret_key: '',
+    environment: 'DEV',
+    masked_preview: '********',
+    status: 'ACTIVE'
+  })
+
+  const [assetModal, setAssetModal] = useState<{ isOpen: boolean; asset: any | null; isLibrary?: boolean }>({ isOpen: false, asset: null })
+  const [assetForm, setAssetForm] = useState({
+    name: '',
+    artifact_type: 'DATASET',
+    version: '1.0.0',
+    description: ''
+  })
+
+  const [scheduleModal, setScheduleModal] = useState<{ isOpen: boolean; schedule: any | null }>({ isOpen: false, schedule: null })
+  const [scheduleForm, setScheduleForm] = useState({
+    name: '',
+    project_id: '',
+    cron_expression: '0 0 * * *',
+    timezone: 'America/Denver',
+    is_enabled: true
+  })
+
+  const [jobModal, setJobModal] = useState(false)
+  const [jobForm, setJobForm] = useState({ project_id: '', trigger_type: 'MANUAL' })
+
+  const [runtimeModal, setRuntimeModal] = useState<{ isOpen: boolean; pool: any | null }>({ isOpen: false, pool: null })
+  const [runtimeForm, setRuntimeForm] = useState({
+    name: '',
+    pool_type: 'WORKER',
+    min_workers: 1,
+    max_workers: 10,
+    current_workers: 2,
+    status: 'HEALTHY'
+  })
+
+  const [maintenanceModal, setMaintenanceModal] = useState<{ isOpen: boolean; window: any | null }>({ isOpen: false, window: null })
+  const [maintenanceForm, setMaintenanceForm] = useState({
+    name: '',
+    description: '',
+    start_time: '2026-11-20T22:00',
+    end_time: '2026-11-20T23:30',
+    policy: 'BLOCK_NEW',
+    scope: 'FOLDER',
+    status: 'SCHEDULED'
+  })
+
+  const [accessModal, setAccessModal] = useState(false)
+  const [accessForm, setAccessForm] = useState({
+    user_email: '',
+    principal_name: '',
+    role: 'EDITOR',
+    scope_type: 'FOLDER',
+    environment_overrides: 'DEV (Author)'
+  })

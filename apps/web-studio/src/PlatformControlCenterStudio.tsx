@@ -514,7 +514,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
   })
 
   return (
-    <div className="platform-control-center" style={{ padding: '24px 32px', color: 'var(--foreground)' }}>
+    <div className="platform-control-center professional-module" style={{ padding: '24px 32px', color: 'var(--foreground)' }}>
       {/* 1. Header Bar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
         <div>
@@ -529,7 +529,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
           <h1 style={{ margin: '4px 0 0 0', fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
             Platform Control Center
           </h1>
-          <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', color: 'var(--muted, #94a3b8)' }}>
+          <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
             Executive multi-organization fleet governance, canonical 5-tier environment lifecycle, shared infrastructure, and dual-custody break-glass controls.
           </p>
         </div>
@@ -589,7 +589,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
       {/* 2. Executive KPI Ribbon */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 14, marginBottom: 20 }}>
         <div className="metric-card glass" style={{ padding: 14, borderRadius: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted, #94a3b8)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
             <span>Organizations</span>
             <Building2 size={16} style={{ color: 'var(--accent, #BA9731)' }} />
           </div>
@@ -602,18 +602,18 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
         </div>
 
         <div className="metric-card glass" style={{ padding: 14, borderRadius: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted, #94a3b8)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
             <span>Tenant Fleet</span>
             <Layers size={16} style={{ color: '#3B82F6' }} />
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, marginTop: 4 }}>
             {metrics?.tenants_total ?? fleetTenants.length}
           </div>
-          <small style={{ color: 'var(--muted, #94a3b8)', fontSize: '0.75rem' }}>Across all orgs</small>
+          <small style={{ color: 'var(--text-secondary)', fontSize: '0.75rem' }}>Across all orgs</small>
         </div>
 
         <div className="metric-card glass" style={{ padding: 14, borderRadius: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted, #94a3b8)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
             <span>5 Canonical Envs</span>
             <HardDrive size={16} style={{ color: '#8B5CF6' }} />
           </div>
@@ -624,20 +624,20 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
         </div>
 
         <div className="metric-card glass" style={{ padding: 14, borderRadius: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted, #94a3b8)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
             <span>Compute Fleet</span>
             <Cpu size={16} style={{ color: '#EC4899' }} />
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, marginTop: 4 }}>
             {compute?.allocated_cpu_cores ?? 100} / {compute?.total_cpu_cores ?? 256}
           </div>
-          <small style={{ color: 'var(--muted, #94a3b8)', fontSize: '0.75rem' }}>
+          <small style={{ color: 'var(--text-secondary)', fontSize: '0.75rem' }}>
             {compute?.cpu_utilization_pct ?? 39.1}% vCPU Utilized
           </small>
         </div>
 
         <div className="metric-card glass" style={{ padding: 14, borderRadius: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted, #94a3b8)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
             <span>Monthly AI Tokens</span>
             <Radio size={16} style={{ color: '#10B981' }} />
           </div>
@@ -650,21 +650,21 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
         </div>
 
         <div className="metric-card glass" style={{ padding: 14, borderRadius: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted, #94a3b8)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
             <span>Dual-Custody Leases</span>
             <Flame size={16} style={{ color: '#EF4444' }} />
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 800, marginTop: 4 }}>
             {breakGlassReqs.filter(r => r.status === 'APPROVED').length}
           </div>
-          <small style={{ color: breakGlassReqs.filter(r => r.status === 'PENDING').length > 0 ? '#F59E0B' : 'var(--muted, #94a3b8)', fontSize: '0.75rem' }}>
+          <small style={{ color: breakGlassReqs.filter(r => r.status === 'PENDING').length > 0 ? '#F59E0B' : 'var(--text-secondary)', fontSize: '0.75rem' }}>
             {breakGlassReqs.filter(r => r.status === 'PENDING').length} Pending Approval
           </small>
         </div>
       </div>
 
       {/* 3. Section Navigation Tabs */}
-      <div style={{ display: 'flex', gap: 6, borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: 12, marginBottom: 20 }}>
+      <div style={{ display: 'flex', gap: 6, borderBottom: '1px solid var(--border-main)', paddingBottom: 12, marginBottom: 20 }}>
         {[
           { id: 'dashboard', label: 'Platform Dashboard', icon: Activity },
           { id: 'organizations', label: `Organizations (${orgs.length})`, icon: Building2 },
@@ -687,7 +687,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 padding: '8px 14px',
                 borderRadius: 8,
                 background: isAct ? 'rgba(186, 151, 49, 0.2)' : 'transparent',
-                color: isAct ? 'var(--accent, #BA9731)' : 'var(--muted, #94a3b8)',
+                color: isAct ? 'var(--accent, #BA9731)' : 'var(--text-secondary)',
                 border: isAct ? '1px solid rgba(186, 151, 49, 0.4)' : '1px solid transparent',
                 fontWeight: isAct ? 600 : 500,
                 fontSize: '0.84rem',
@@ -710,7 +710,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Fleet Health & SLA Status</h3>
-                  <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>Active regional clusters and multi-zone durability</p>
+                  <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Active regional clusters and multi-zone durability</p>
                 </div>
                 <span className="preview-pill" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10B981', padding: '3px 10px', borderRadius: 12, fontSize: '0.75rem', fontWeight: 600 }}>
                   99.98% FLEET SLA
@@ -718,20 +718,20 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
-                <div style={{ padding: 14, borderRadius: 8, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--muted, #94a3b8)', fontWeight: 600 }}>US EAST (N. VIRGINIA)</div>
+                <div style={{ padding: 14, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>US EAST (N. VIRGINIA)</div>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, marginTop: 4, color: '#10B981' }}>OPERATIONAL</div>
-                  <small style={{ fontSize: '0.72rem', color: 'var(--muted, #94a3b8)' }}>1 Dedicated Mesh · 42 Active Pods</small>
+                  <small style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>1 Dedicated Mesh · 42 Active Pods</small>
                 </div>
-                <div style={{ padding: 14, borderRadius: 8, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--muted, #94a3b8)', fontWeight: 600 }}>EUROPE (FRANKFURT)</div>
+                <div style={{ padding: 14, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>EUROPE (FRANKFURT)</div>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, marginTop: 4, color: '#10B981' }}>OPERATIONAL</div>
-                  <small style={{ fontSize: '0.72rem', color: 'var(--muted, #94a3b8)' }}>1 Shared Cluster · 24 Active Pods</small>
+                  <small style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>1 Shared Cluster · 24 Active Pods</small>
                 </div>
-                <div style={{ padding: 14, borderRadius: 8, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--muted, #94a3b8)', fontWeight: 600 }}>ASIA PACIFIC (SINGAPORE)</div>
+                <div style={{ padding: 14, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>ASIA PACIFIC (SINGAPORE)</div>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, marginTop: 4, color: '#10B981' }}>OPERATIONAL</div>
-                  <small style={{ fontSize: '0.72rem', color: 'var(--muted, #94a3b8)' }}>1 Shared Cluster · 16 Active Pods</small>
+                  <small style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>1 Shared Cluster · 16 Active Pods</small>
                 </div>
               </div>
 
@@ -741,7 +741,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   <span>Compute Capacity (vCPU Cores)</span>
                   <strong>{compute?.allocated_cpu_cores ?? 100} / {compute?.total_cpu_cores ?? 256} Cores ({compute?.cpu_utilization_pct ?? 39.1}%)</strong>
                 </div>
-                <div style={{ width: '100%', height: 8, borderRadius: 4, background: 'rgba(255, 255, 255, 0.08)', overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: 8, borderRadius: 4, background: 'var(--interactive-active)', overflow: 'hidden' }}>
                   <div style={{ width: `${compute?.cpu_utilization_pct ?? 39.1}%`, height: '100%', background: 'linear-gradient(90deg, #10B981, #BA9731)' }} />
                 </div>
               </div>
@@ -751,7 +751,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   <span>Memory Allocation (RAM GB)</span>
                   <strong>{compute?.allocated_memory_gb ?? 400} / {compute?.total_memory_gb ?? 1024} GB ({compute?.memory_utilization_pct ?? 39.1}%)</strong>
                 </div>
-                <div style={{ width: '100%', height: 8, borderRadius: 4, background: 'rgba(255, 255, 255, 0.08)', overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: 8, borderRadius: 4, background: 'var(--interactive-active)', overflow: 'hidden' }}>
                   <div style={{ width: `${compute?.memory_utilization_pct ?? 39.1}%`, height: '100%', background: 'linear-gradient(90deg, #3B82F6, #8B5CF6)' }} />
                 </div>
               </div>
@@ -768,7 +768,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
 
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
                 <thead>
-                  <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.08)', color: 'var(--muted, #94a3b8)' }}>
+                  <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border-main)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '8px 6px' }}>Organization</th>
                     <th style={{ padding: '8px 6px' }}>Tier</th>
                     <th style={{ padding: '8px 6px' }}>Region</th>
@@ -778,21 +778,21 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 </thead>
                 <tbody>
                   {orgs.slice(0, 5).map(o => (
-                    <tr key={o.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                    <tr key={o.id} style={{ borderBottom: '1px solid var(--border-main)' }}>
                       <td style={{ padding: '10px 6px', fontWeight: 600 }}>{o.name}</td>
                       <td style={{ padding: '10px 6px' }}>
                         <span style={{ padding: '2px 8px', borderRadius: 6, fontSize: '0.72rem', fontWeight: 600, background: o.tier.includes('ULTRA') ? 'rgba(186,151,49,0.2)' : 'rgba(59,130,246,0.2)', color: o.tier.includes('ULTRA') ? 'var(--accent, #BA9731)' : '#3B82F6' }}>
                           {o.tier}
                         </span>
                       </td>
-                      <td style={{ padding: '10px 6px', color: 'var(--muted, #94a3b8)' }}>{o.region}</td>
+                      <td style={{ padding: '10px 6px', color: 'var(--text-secondary)' }}>{o.region}</td>
                       <td style={{ padding: '10px 6px' }}>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: o.status === 'ENABLED' ? '#10B981' : '#F59E0B' }}>
                           <span style={{ width: 6, height: 6, borderRadius: '50%', background: o.status === 'ENABLED' ? '#10B981' : '#F59E0B' }} />
                           {o.status}
                         </span>
                       </td>
-                      <td style={{ padding: '10px 6px', color: 'var(--muted, #94a3b8)' }}>{o.contact_email}</td>
+                      <td style={{ padding: '10px 6px', color: 'var(--text-secondary)' }}>{o.contact_email}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -808,25 +808,25 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 <Flame size={18} />
                 <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 700 }}>Break-Glass Leases</h4>
               </div>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--muted, #94a3b8)', marginBottom: 12 }}>
+              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: 12 }}>
                 Dual-custody emergency platform access for Sev-1 incident triage.
               </p>
 
               {breakGlassReqs.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '16px 0', color: 'var(--muted, #94a3b8)', fontSize: '0.8rem' }}>
+                <div style={{ textAlign: 'center', padding: '16px 0', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>
                   No active emergency leases.
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {breakGlassReqs.slice(0, 3).map(r => (
-                    <div key={r.id} style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', fontSize: '0.78rem' }}>
+                    <div key={r.id} style={{ padding: 10, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)', fontSize: '0.78rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                         <strong>{r.organization_name}</strong>
                         <span style={{ padding: '2px 6px', borderRadius: 4, fontSize: '0.68rem', fontWeight: 700, background: r.status === 'APPROVED' ? 'rgba(16,185,129,0.2)' : r.status === 'PENDING' ? 'rgba(245,158,11,0.2)' : 'rgba(239,68,68,0.2)', color: r.status === 'APPROVED' ? '#10B981' : r.status === 'PENDING' ? '#F59E0B' : '#EF4444' }}>
                           {r.status}
                         </span>
                       </div>
-                      <div style={{ color: 'var(--muted, #94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {r.reason}
                       </div>
                     </div>
@@ -850,13 +850,13 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {auditEvents.slice(0, 5).map(ev => (
-                  <div key={ev.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: '0.78rem', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: 8 }}>
+                  <div key={ev.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: '0.78rem', borderBottom: '1px solid var(--border-main)', paddingBottom: 8 }}>
                     <span style={{ marginTop: 2, padding: '2px 4px', borderRadius: 4, fontSize: '0.65rem', fontWeight: 700, background: ev.outcome === 'SUCCESS' ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)', color: ev.outcome === 'SUCCESS' ? '#10B981' : '#EF4444' }}>
                       {ev.outcome}
                     </span>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontWeight: 600 }}>{ev.action}</div>
-                      <div style={{ color: 'var(--muted, #94a3b8)', fontSize: '0.72rem' }}>{ev.actor_email} · {ev.target_type}</div>
+                      <div style={{ color: 'var(--text-secondary)', fontSize: '0.72rem' }}>{ev.actor_email} · {ev.target_type}</div>
                     </div>
                   </div>
                 ))}
@@ -873,20 +873,20 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <div style={{ position: 'relative', width: 280 }}>
-                <Search size={14} style={{ position: 'absolute', left: 10, top: 10, color: 'var(--muted, #94a3b8)' }} />
+                <Search size={14} style={{ position: 'absolute', left: 10, top: 10, color: 'var(--text-secondary)' }} />
                 <input
                   type="text"
                   placeholder="Search organizations or slug..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  style={{ width: '100%', padding: '7px 10px 7px 32px', borderRadius: 8, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--foreground)', fontSize: '0.84rem' }}
+                  style={{ width: '100%', padding: '7px 10px 7px 32px', borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)', fontSize: '0.84rem' }}
                 />
               </div>
 
               <select
                 value={tierFilter}
                 onChange={e => setTierFilter(e.target.value)}
-                style={{ padding: '7px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--foreground)', fontSize: '0.84rem' }}
+                style={{ padding: '7px 12px', borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)', fontSize: '0.84rem' }}
               >
                 <option value="ALL">All Tiers</option>
                 <option value="ENTERPRISE_STARTER">Starter</option>
@@ -907,7 +907,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
           {/* Organizations Table */}
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
             <thead>
-              <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.08)', color: 'var(--muted, #94a3b8)' }}>
+              <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border-main)', color: 'var(--text-secondary)' }}>
                 <th style={{ padding: '10px 8px' }}>Organization Name</th>
                 <th style={{ padding: '10px 8px' }}>Slug</th>
                 <th style={{ padding: '10px 8px' }}>Tier</th>
@@ -919,14 +919,14 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
             </thead>
             <tbody>
               {filteredOrgs.map(o => (
-                <tr key={o.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                <tr key={o.id} style={{ borderBottom: '1px solid var(--border-main)' }}>
                   <td style={{ padding: '12px 8px', fontWeight: 600 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       {o.logo_url ? (
                         <img
                           src={o.logo_url}
                           alt={o.name}
-                          style={{ width: 22, height: 22, objectFit: 'contain', borderRadius: 4, background: 'rgba(255,255,255,0.06)', padding: 1 }}
+                          style={{ width: 22, height: 22, objectFit: 'contain', borderRadius: 4, background: 'var(--bg-element)', padding: 1 }}
                         />
                       ) : (
                         <div style={{ width: 22, height: 22, borderRadius: 4, background: 'rgba(186,151,49,0.15)', display: 'grid', placeItems: 'center', color: 'var(--accent, #BA9731)' }}>
@@ -936,20 +936,20 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                       <span>{o.name}</span>
                     </div>
                   </td>
-                  <td style={{ padding: '12px 8px', color: 'var(--muted, #94a3b8)', fontFamily: 'monospace' }}>{o.slug}</td>
+                  <td style={{ padding: '12px 8px', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>{o.slug}</td>
                   <td style={{ padding: '12px 8px' }}>
                     <span style={{ padding: '2px 8px', borderRadius: 6, fontSize: '0.72rem', fontWeight: 600, background: o.tier.includes('ULTRA') ? 'rgba(186,151,49,0.2)' : 'rgba(59,130,246,0.2)', color: o.tier.includes('ULTRA') ? 'var(--accent, #BA9731)' : '#3B82F6' }}>
                       {o.tier}
                     </span>
                   </td>
-                  <td style={{ padding: '12px 8px', color: 'var(--muted, #94a3b8)' }}>{o.region}</td>
+                  <td style={{ padding: '12px 8px', color: 'var(--text-secondary)' }}>{o.region}</td>
                   <td style={{ padding: '12px 8px' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '2px 8px', borderRadius: 12, fontSize: '0.72rem', fontWeight: 600, background: o.status === 'ENABLED' ? 'rgba(16,185,129,0.15)' : 'rgba(245,158,11,0.15)', color: o.status === 'ENABLED' ? '#10B981' : '#F59E0B' }}>
                       <span style={{ width: 6, height: 6, borderRadius: '50%', background: o.status === 'ENABLED' ? '#10B981' : '#F59E0B' }} />
                       {o.status}
                     </span>
                   </td>
-                  <td style={{ padding: '12px 8px', color: 'var(--muted, #94a3b8)' }}>{o.contact_email}</td>
+                  <td style={{ padding: '12px 8px', color: 'var(--text-secondary)' }}>{o.contact_email}</td>
                   <td style={{ padding: '12px 8px', textAlign: 'right' }}>
                     <div style={{ display: 'inline-flex', gap: 6 }}>
                       <button
@@ -988,7 +988,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <div>
               <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Cross-Organization Tenant Fleet</h3>
-              <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                 Every tenant is provisioned with all 5 canonical environments: DEV, TEST, UAT, CANARY, and PROD.
               </p>
             </div>
@@ -1003,12 +1003,12 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {fleetTenants.map(t => (
-              <div key={t.id} style={{ padding: 16, borderRadius: 10, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div key={t.id} style={{ padding: 16, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span style={{ fontSize: '1rem', fontWeight: 700 }}>{t.name}</span>
-                      <span style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(255, 255, 255, 0.06)', color: 'var(--muted, #94a3b8)', fontSize: '0.72rem', fontFamily: 'monospace' }}>
+                      <span style={{ padding: '2px 8px', borderRadius: 6, background: 'var(--bg-element)', color: 'var(--text-secondary)', fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>
                         {t.slug}
                       </span>
                     </div>
@@ -1026,8 +1026,8 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                       style={{
                         padding: 10,
                         borderRadius: 8,
-                        background: env.is_enabled ? 'rgba(255,255,255,0.03)' : 'rgba(239, 68, 68, 0.05)',
-                        border: env.is_enabled ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(239, 68, 68, 0.2)',
+                        background: env.is_enabled ? 'var(--bg-element)' : 'rgba(239, 68, 68, 0.05)',
+                        border: env.is_enabled ? '1px solid var(--border-main)' : '1px solid rgba(239, 68, 68, 0.2)',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
@@ -1036,7 +1036,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                         </strong>
                         <span style={{ width: 6, height: 6, borderRadius: '50%', background: env.is_enabled ? '#10B981' : '#EF4444' }} />
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--muted, #94a3b8)', marginBottom: 8 }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginBottom: 8 }}>
                         {env.display_name}
                       </div>
 
@@ -1070,7 +1070,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <div>
               <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Infrastructure & Compute Fleet</h3>
-              <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                 Dedicated Kubernetes node groups and shared multi-tenant execution clusters.
               </p>
             </div>
@@ -1078,7 +1078,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
             {infraPools.map(pool => (
-              <div key={pool.id} style={{ padding: 16, borderRadius: 10, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div key={pool.id} style={{ padding: 16, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                   <strong style={{ fontSize: '0.92rem' }}>{pool.name}</strong>
                   <span style={{ padding: '2px 6px', borderRadius: 4, fontSize: '0.68rem', fontWeight: 700, background: pool.cluster_type === 'DEDICATED' ? 'rgba(186, 151, 49, 0.2)' : 'rgba(59, 130, 246, 0.2)', color: pool.cluster_type === 'DEDICATED' ? 'var(--accent, #BA9731)' : '#3B82F6' }}>
@@ -1086,7 +1086,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   </span>
                 </div>
 
-                <div style={{ fontSize: '0.75rem', color: 'var(--muted, #94a3b8)', marginBottom: 12 }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: 12 }}>
                   Region: {pool.region} · Active Pods: {pool.active_pods}
                 </div>
 
@@ -1095,7 +1095,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                     <span>CPU Cores</span>
                     <strong>{pool.allocated_cpu_cores} / {pool.total_cpu_cores}</strong>
                   </div>
-                  <div style={{ width: '100%', height: 6, borderRadius: 3, background: 'rgba(255, 255, 255, 0.08)', overflow: 'hidden' }}>
+                  <div style={{ width: '100%', height: 6, borderRadius: 3, background: 'var(--interactive-active)', overflow: 'hidden' }}>
                     <div style={{ width: `${(pool.allocated_cpu_cores / pool.total_cpu_cores) * 100}%`, height: '100%', background: '#10B981' }} />
                   </div>
                 </div>
@@ -1105,7 +1105,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                     <span>Memory (GB)</span>
                     <strong>{pool.allocated_memory_gb} / {pool.total_memory_gb} GB</strong>
                   </div>
-                  <div style={{ width: '100%', height: 6, borderRadius: 3, background: 'rgba(255, 255, 255, 0.08)', overflow: 'hidden' }}>
+                  <div style={{ width: '100%', height: 6, borderRadius: 3, background: 'var(--interactive-active)', overflow: 'hidden' }}>
                     <div style={{ width: `${(pool.allocated_memory_gb / pool.total_memory_gb) * 100}%`, height: '100%', background: '#3B82F6' }} />
                   </div>
                 </div>
@@ -1119,13 +1119,13 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
       {activeTab === 'subscriptions' && (
         <div className="workspace-panel glass" style={{ padding: 20, borderRadius: 12 }}>
           <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, marginBottom: 4 }}>Organization Entitlements & Token Quotas</h3>
-          <p style={{ margin: '0 0 16px 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>
+          <p style={{ margin: '0 0 16px 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
             Enterprise license tracking, max tenant caps, concurrent worker allocations, and monthly token budgets.
           </p>
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
             <thead>
-              <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.08)', color: 'var(--muted, #94a3b8)' }}>
+              <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border-main)', color: 'var(--text-secondary)' }}>
                 <th style={{ padding: '10px 8px' }}>Organization</th>
                 <th style={{ padding: '10px 8px' }}>Tier</th>
                 <th style={{ padding: '10px 8px' }}>Max Tenants</th>
@@ -1137,7 +1137,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
             </thead>
             <tbody>
               {orgs.map(o => (
-                <tr key={o.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                <tr key={o.id} style={{ borderBottom: '1px solid var(--border-main)' }}>
                   <td style={{ padding: '12px 8px', fontWeight: 600 }}>{o.name}</td>
                   <td style={{ padding: '12px 8px' }}>
                     <span style={{ padding: '2px 8px', borderRadius: 6, fontSize: '0.72rem', fontWeight: 600, background: o.tier.includes('ULTRA') ? 'rgba(186,151,49,0.2)' : 'rgba(59,130,246,0.2)', color: o.tier.includes('ULTRA') ? 'var(--accent, #BA9731)' : '#3B82F6' }}>
@@ -1174,7 +1174,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#EF4444', display: 'flex', alignItems: 'center', gap: 8 }}>
                   <Flame size={18} /> Dual-Custody Break-Glass Emergency Leases
                 </h3>
-                <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>
+                <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                   Enforces zero-standing privileged access. Any lease requires SecOps co-approval and automatically expires.
                 </p>
               </div>
@@ -1188,7 +1188,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
 
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
               <thead>
-                <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.08)', color: 'var(--muted, #94a3b8)' }}>
+                <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border-main)', color: 'var(--text-secondary)' }}>
                   <th style={{ padding: '8px 6px' }}>Organization</th>
                   <th style={{ padding: '8px 6px' }}>Requester</th>
                   <th style={{ padding: '8px 6px' }}>Incident Reason</th>
@@ -1199,9 +1199,9 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
               </thead>
               <tbody>
                 {breakGlassReqs.map(r => (
-                  <tr key={r.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                  <tr key={r.id} style={{ borderBottom: '1px solid var(--border-main)' }}>
                     <td style={{ padding: '10px 6px', fontWeight: 600 }}>{r.organization_name}</td>
-                    <td style={{ padding: '10px 6px', color: 'var(--muted, #94a3b8)' }}>{r.requester_email}</td>
+                    <td style={{ padding: '10px 6px', color: 'var(--text-secondary)' }}>{r.requester_email}</td>
                     <td style={{ padding: '10px 6px', maxWidth: 260, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.reason}</td>
                     <td style={{ padding: '10px 6px' }}>{r.lease_hours}h</td>
                     <td style={{ padding: '10px 6px' }}>
@@ -1246,7 +1246,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <div>
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Platform Audit Trail</h3>
-                <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>
+                <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                   Tamper-evident log of SUCCESS, FAILED, and DENIED administrative actions.
                 </p>
               </div>
@@ -1254,7 +1254,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
               <select
                 value={auditOutcomeFilter}
                 onChange={e => setAuditOutcomeFilter(e.target.value)}
-                style={{ padding: '6px 12px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--foreground)', fontSize: '0.8rem' }}
+                style={{ padding: '6px 12px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)', fontSize: '0.8rem' }}
               >
                 <option value="ALL">All Outcomes</option>
                 <option value="SUCCESS">Success Only</option>
@@ -1265,7 +1265,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
 
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
               <thead>
-                <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.08)', color: 'var(--muted, #94a3b8)' }}>
+                <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border-main)', color: 'var(--text-secondary)' }}>
                   <th style={{ padding: '8px 6px' }}>Timestamp</th>
                   <th style={{ padding: '8px 6px' }}>Actor</th>
                   <th style={{ padding: '8px 6px' }}>Action</th>
@@ -1276,19 +1276,19 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
               </thead>
               <tbody>
                 {filteredAudits.map(ev => (
-                  <tr key={ev.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
-                    <td style={{ padding: '10px 6px', color: 'var(--muted, #94a3b8)', whiteSpace: 'nowrap' }}>
+                  <tr key={ev.id} style={{ borderBottom: '1px solid var(--border-main)' }}>
+                    <td style={{ padding: '10px 6px', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
                       {new Date(ev.created_at).toLocaleTimeString()}
                     </td>
                     <td style={{ padding: '10px 6px', fontWeight: 500 }}>{ev.actor_email}</td>
-                    <td style={{ padding: '10px 6px', fontFamily: 'monospace', fontWeight: 600 }}>{ev.action}</td>
-                    <td style={{ padding: '10px 6px', color: 'var(--muted, #94a3b8)' }}>{ev.target_type}:{ev.target_id.slice(0, 8)}</td>
+                    <td style={{ padding: '10px 6px', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{ev.action}</td>
+                    <td style={{ padding: '10px 6px', color: 'var(--text-secondary)' }}>{ev.target_type}:{ev.target_id.slice(0, 8)}</td>
                     <td style={{ padding: '10px 6px' }}>
                       <span style={{ padding: '2px 8px', borderRadius: 4, fontSize: '0.7rem', fontWeight: 700, background: ev.outcome === 'SUCCESS' ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)', color: ev.outcome === 'SUCCESS' ? '#10B981' : '#EF4444' }}>
                         {ev.outcome}
                       </span>
                     </td>
-                    <td style={{ padding: '10px 6px', color: 'var(--muted, #94a3b8)', fontSize: '0.74rem', maxWidth: 300, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <td style={{ padding: '10px 6px', color: 'var(--text-secondary)', fontSize: '0.74rem', maxWidth: 300, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {JSON.stringify(ev.details)}
                     </td>
                   </tr>
@@ -1305,16 +1305,16 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
           {/* Feature Flags */}
           <div className="workspace-panel glass" style={{ padding: 20, borderRadius: 12 }}>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, marginBottom: 4 }}>Global Feature Flags</h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
               Dynamically activate platform capabilities across organization tiers.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {featureFlags.map(f => (
-                <div key={f.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 12, borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <div key={f.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 12, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                   <div>
                     <div style={{ fontWeight: 600, fontSize: '0.86rem' }}>{f.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--muted, #94a3b8)', marginTop: 2 }}>{f.description}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: 2 }}>{f.description}</div>
                     <div style={{ fontSize: '0.7rem', color: 'var(--accent, #BA9731)', marginTop: 4 }}>Tier: {f.target_tier}</div>
                   </div>
 
@@ -1325,8 +1325,8 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                       borderRadius: 6,
                       fontSize: '0.75rem',
                       fontWeight: 700,
-                      background: f.is_enabled ? '#10B981' : 'rgba(255,255,255,0.1)',
-                      color: f.is_enabled ? '#fff' : 'var(--muted, #94a3b8)',
+                      background: f.is_enabled ? '#10B981' : 'var(--interactive-active)',
+                      color: f.is_enabled ? '#fff' : 'var(--text-secondary)',
                       border: 'none',
                       cursor: 'pointer',
                     }}
@@ -1344,7 +1344,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Continuous Backup Verification</h3>
-                  <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--muted, #94a3b8)' }}>
+                  <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                     Automated PITR restore testing validating RPO &lt; 15m and RTO &lt; 1h SLAs.
                   </p>
                 </div>
@@ -1358,15 +1358,15 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 14 }}>
-                <div style={{ padding: 12, borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--muted, #94a3b8)' }}>RPO ACTUAL</div>
+                <div style={{ padding: 12, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>RPO ACTUAL</div>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#10B981', marginTop: 2 }}>8 Minutes</div>
-                  <small style={{ fontSize: '0.7rem', color: 'var(--muted, #94a3b8)' }}>Target: &lt; 15m (Exceeded)</small>
+                  <small style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Target: &lt; 15m (Exceeded)</small>
                 </div>
-                <div style={{ padding: 12, borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--muted, #94a3b8)' }}>RTO ACTUAL</div>
+                <div style={{ padding: 12, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>RTO ACTUAL</div>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#10B981', marginTop: 2 }}>19 Minutes</div>
-                  <small style={{ fontSize: '0.7rem', color: 'var(--muted, #94a3b8)' }}>Target: &lt; 60m (Exceeded)</small>
+                  <small style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Target: &lt; 60m (Exceeded)</small>
                 </div>
               </div>
             </div>
@@ -1374,16 +1374,16 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
             <div className="workspace-panel glass" style={{ padding: 20, borderRadius: 12 }}>
               <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, marginBottom: 8 }}>Database & Cache Health</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.82rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                  <span style={{ color: 'var(--muted, #94a3b8)' }}>PostgreSQL Engine</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--border-main)' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>PostgreSQL Engine</span>
                   <strong>PostgreSQL 17 Enterprise (SYNC_ACTIVE)</strong>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                  <span style={{ color: 'var(--muted, #94a3b8)' }}>Redis Cache Cluster</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--border-main)' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>Redis Cache Cluster</span>
                   <strong>3 Nodes Online (1.4ms latency)</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0' }}>
-                  <span style={{ color: 'var(--muted, #94a3b8)' }}>Storage Encryption</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>Storage Encryption</span>
                   <strong>AES-256-GCM (Hardware HSM)</strong>
                 </div>
               </div>
@@ -1395,9 +1395,9 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
       {/* MODAL: NEW ORGANIZATION */}
       {showNewOrgModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', display: 'grid', placeItems: 'center', zIndex: 9999 }}>
-          <form onSubmit={handleCreateOrg} style={{ width: 440, background: 'var(--card, #1e293b)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
+          <form onSubmit={handleCreateOrg} style={{ width: 440, background: 'var(--bg-card)', border: '1px solid var(--border-main)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.15rem', fontWeight: 700 }}>Provision New Organization</h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--muted, #94a3b8)' }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               Establishes a top-level enterprise boundary with automated subscription entitlements.
             </p>
 
@@ -1410,7 +1410,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   placeholder="e.g. Goldman Sachs Global"
                   value={newOrgName}
                   onChange={e => setNewOrgName(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
 
@@ -1421,7 +1421,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   placeholder="e.g. goldman-sachs"
                   value={newOrgSlug}
                   onChange={e => setNewOrgSlug(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
 
@@ -1430,7 +1430,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 <select
                   value={newOrgTier}
                   onChange={e => setNewOrgTier(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 >
                   <option value="ENTERPRISE_STARTER">Enterprise Starter (10 Tenants, 25 Workers)</option>
                   <option value="ENTERPRISE_CORE">Enterprise Core (25 Tenants, 50 Workers)</option>
@@ -1443,7 +1443,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 <select
                   value={newOrgRegion}
                   onChange={e => setNewOrgRegion(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 >
                   <option value="us-east-1">US East (N. Virginia)</option>
                   <option value="us-west-2">US West (Oregon)</option>
@@ -1460,7 +1460,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   placeholder="admin@enterprise.example.com"
                   value={newOrgEmail}
                   onChange={e => setNewOrgEmail(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
 
@@ -1472,13 +1472,13 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                     placeholder="https://example.com/logo.svg"
                     value={newOrgLogoUrl}
                     onChange={e => setNewOrgLogoUrl(e.target.value)}
-                    style={{ flex: 1, padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                    style={{ flex: 1, padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                   />
                   {newOrgLogoUrl ? (
                     <img
                       src={newOrgLogoUrl}
                       alt="Logo preview"
-                      style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 6, background: 'rgba(255,255,255,0.08)', padding: 2 }}
+                      style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 6, background: 'var(--interactive-active)', padding: 2 }}
                     />
                   ) : null}
                 </div>
@@ -1500,9 +1500,9 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
       {/* MODAL: EDIT ORGANIZATION */}
       {editingOrg && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', display: 'grid', placeItems: 'center', zIndex: 9999 }}>
-          <form onSubmit={handleUpdateOrg} style={{ width: 440, background: 'var(--card, #1e293b)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
+          <form onSubmit={handleUpdateOrg} style={{ width: 440, background: 'var(--bg-card)', border: '1px solid var(--border-main)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.15rem', fontWeight: 700 }}>Edit Organization</h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--muted, #94a3b8)' }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               Update organization attributes, subscription tier, and custom platform logo.
             </p>
 
@@ -1514,7 +1514,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   required
                   value={editOrgName}
                   onChange={e => setEditOrgName(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
 
@@ -1523,7 +1523,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 <select
                   value={editOrgTier}
                   onChange={e => setEditOrgTier(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 >
                   <option value="ENTERPRISE_STARTER">Enterprise Starter</option>
                   <option value="ENTERPRISE_CORE">Enterprise Core</option>
@@ -1536,7 +1536,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 <select
                   value={editOrgRegion}
                   onChange={e => setEditOrgRegion(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 >
                   <option value="us-east-1">US East (N. Virginia)</option>
                   <option value="us-west-2">US West (Oregon)</option>
@@ -1552,7 +1552,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   required
                   value={editOrgEmail}
                   onChange={e => setEditOrgEmail(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
 
@@ -1564,13 +1564,13 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                     placeholder="https://example.com/logo.svg"
                     value={editOrgLogoUrl}
                     onChange={e => setEditOrgLogoUrl(e.target.value)}
-                    style={{ flex: 1, padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                    style={{ flex: 1, padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                   />
                   {editOrgLogoUrl ? (
                     <img
                       src={editOrgLogoUrl}
                       alt="Logo preview"
-                      style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 6, background: 'rgba(255,255,255,0.08)', padding: 2 }}
+                      style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 6, background: 'var(--interactive-active)', padding: 2 }}
                     />
                   ) : null}
                 </div>
@@ -1592,9 +1592,9 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
       {/* MODAL: PROVISION TENANT */}
       {showNewTenantModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', display: 'grid', placeItems: 'center', zIndex: 9999 }}>
-          <form onSubmit={handleProvisionTenant} style={{ width: 440, background: 'var(--card, #1e293b)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
+          <form onSubmit={handleProvisionTenant} style={{ width: 440, background: 'var(--bg-card)', border: '1px solid var(--border-main)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.15rem', fontWeight: 700 }}>Provision Tenant &amp; Canonical Fleet</h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--muted, #94a3b8)' }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               Automatically provisions DEV, TEST, UAT, CANARY, and PROD environments.
             </p>
 
@@ -1605,7 +1605,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   required
                   value={newTenantOrgId}
                   onChange={e => setNewTenantOrgId(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 >
                   <option value="">Select Organization...</option>
                   {orgs.filter(o => o.status === 'ENABLED').map(o => (
@@ -1622,7 +1622,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   placeholder="e.g. Payments Gateway"
                   value={newTenantName}
                   onChange={e => setNewTenantName(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
 
@@ -1633,7 +1633,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   placeholder="e.g. payments-gateway"
                   value={newTenantSlug}
                   onChange={e => setNewTenantSlug(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
             </div>
@@ -1653,11 +1653,11 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
       {/* MODAL: BREAK GLASS REQUEST */}
       {showBreakGlassModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', display: 'grid', placeItems: 'center', zIndex: 9999 }}>
-          <form onSubmit={handleRequestBreakGlass} style={{ width: 440, background: 'var(--card, #1e293b)', border: '1px solid rgba(239,68,68,0.4)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
+          <form onSubmit={handleRequestBreakGlass} style={{ width: 440, background: 'var(--bg-card)', border: '1px solid rgba(239,68,68,0.4)', borderRadius: 12, padding: 24, color: 'var(--foreground)' }}>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.15rem', fontWeight: 700, color: '#EF4444', display: 'flex', alignItems: 'center', gap: 8 }}>
               <Flame size={18} /> Request Emergency Break-Glass Lease
             </h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--muted, #94a3b8)' }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               Dual-custody approval is strictly mandated. Every access action is logged into the immutable audit trail.
             </p>
 
@@ -1668,7 +1668,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   required
                   value={bgOrgId}
                   onChange={e => setBgOrgId(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 >
                   <option value="">Select Organization...</option>
                   {orgs.map(o => (
@@ -1685,7 +1685,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   placeholder="sre-oncall@architectiq.io"
                   value={bgEmail}
                   onChange={e => setBgEmail(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 />
               </div>
 
@@ -1697,7 +1697,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                   placeholder="Sev-1 Incident #INC-94821: Triage database latency spike and memory exhaustion"
                   value={bgReason}
                   onChange={e => setBgReason(e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)', resize: 'none' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)', resize: 'none' }}
                 />
               </div>
 
@@ -1706,7 +1706,7 @@ export default function PlatformControlCenterStudio({ token, initialTab = 'dashb
                 <select
                   value={bgHours}
                   onChange={e => setBgHours(Number(e.target.value))}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--foreground)' }}
+                  style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--foreground)' }}
                 >
                   <option value={1}>1 Hour</option>
                   <option value={2}>2 Hours</option>

@@ -1,0 +1,15 @@
+﻿ArchitectIQ M190 preflight â€” read-only checks
+Timestamp: 2026-10-29T11:02:27.9052501-06:00
+Branch: feature/m40-workspace-management
+HEAD: 19b0aefaf78e340caa422d4a73c96dbaaedcb886
+Dirty tracked files: 108
+Untracked paths: 502
+M170 present: True
+M180 present: True
+M190 present: False
+CI workflow present: True
+Working snapshot exists: True
+Git bundle exists: True
+Potential sensitive paths in working tree: 2 (names intentionally omitted)
+Docker image ID: sha256:4ef8d81d0ca1ef764ed6f7c8de446d9882ee3566beba881fc229c22100e2e473
+No Git branch created. No files staged or committed. No databases contacted.

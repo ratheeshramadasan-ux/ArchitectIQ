@@ -175,7 +175,7 @@ const DEFAULT_ROLES: RoleItem[] = [
     scope: 'Tenant',
     isSystem: true,
     isCustom: false,
-    color: '#64748B',
+    color: 'var(--text-muted)',
     icon: 'Shield',
     userCount: 4,
     permissions: {

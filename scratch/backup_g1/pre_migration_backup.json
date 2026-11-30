@@ -1,0 +1,538 @@
+{
+  "workflow_definitions": [
+    {
+      "id": "d31d7a6a-3a88-4f1f-8312-7403c489fca9",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "project_id": "22222222-3333-4444-5555-666666666661",
+      "name": "ClaimsProcessingFlow",
+      "slug": "claims-processing-flow",
+      "description": "Claims Processing Flow",
+      "current_version": "4",
+      "status": "PUBLISHED",
+      "created_at": "2026-11-17T21:59:41.893011+00:00",
+      "updated_at": "2026-11-17T21:59:41.893011+00:00",
+      "created_by": null
+    },
+    {
+      "id": "fc788356-4455-4160-abf2-fc2805013b9c",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "project_id": "22222222-3333-4444-5555-666666666662",
+      "name": "ProviderValidation",
+      "slug": "provider-validation",
+      "description": "Provider Validation Agent",
+      "current_version": "2",
+      "status": "PUBLISHED",
+      "created_at": "2026-11-17T21:59:41.893011+00:00",
+      "updated_at": "2026-11-17T21:59:41.893011+00:00",
+      "created_by": null
+    },
+    {
+      "id": "b61a76fa-f42e-41d3-9665-836cfc323bfd",
+      "tenant_id": "242c817b-d701-4583-8e29-c22c99b381e6",
+      "project_id": "22222222-3333-4444-5555-666666666663",
+      "name": "ClaimsReconciliation",
+      "slug": "claims-reconciliation",
+      "description": "Claims Reconciliation Flow",
+      "current_version": "3",
+      "status": "PUBLISHED",
+      "created_at": "2026-11-17T21:59:41.893011+00:00",
+      "updated_at": "2026-11-17T21:59:41.893011+00:00",
+      "created_by": null
+    },
+    {
+      "id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "project_id": "4f1b6403-6934-4518-a378-1fa4fd6500ed",
+      "name": "Hello Message-Flow",
+      "slug": "hello-message-flow",
+      "description": "Enterprise flow artifact.",
+      "current_version": "1",
+      "status": "DRAFT",
+      "created_at": "2026-11-20T19:03:02.664049+00:00",
+      "updated_at": "2026-11-23T03:03:15.356864+00:00",
+      "created_by": null
+    },
+    {
+      "id": "4a3cac26-e2ee-492b-8a00-5a3db1ca899b",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "project_id": "6d80a27e-ec3f-40d8-ad4a-b195ef1250af",
+      "name": "BG-Guarantee-Service-8609.flow",
+      "slug": "bg-guarantee-service-8609.flow-4a3cac",
+      "description": "FLOW artifact for BG-Guarantee-Service-8609",
+      "current_version": "1",
+      "status": "DRAFT",
+      "created_at": "2026-11-20T19:37:23.064870+00:00",
+      "updated_at": "2026-11-20T19:37:23.064873+00:00",
+      "created_by": null
+    }
+  ],
+  "workflow_versions": [
+    {
+      "id": "9c17f17f-b9b2-4789-a68a-74b783d1f6c5",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "workflow_id": "4a3cac26-e2ee-492b-8a00-5a3db1ca899b",
+      "version": "1",
+      "definition": {
+        "edges": [],
+        "nodes": [],
+        "metadata": {
+          "name": "BG-Guarantee-Service-8609.flow",
+          "template": "empty",
+          "created_at": "2026-11-20T19:37:23.060749+00:00",
+          "folder_path": "/Bank Guarantees",
+          "file_extension": ".flow.json"
+        },
+        "arguments": [],
+        "variables": []
+      },
+      "status": "DRAFT",
+      "change_summary": "Initial artifact creation",
+      "created_at": "2026-11-20T19:37:23.068528+00:00",
+      "created_by": null
+    },
+    {
+      "id": "417d630c-92e6-463b-9086-61334ac3aabe",
+      "tenant_id": "6b0db258-a561-46ae-9772-baa50cc0732a",
+      "workflow_id": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+      "version": "1",
+      "definition": {
+        "edges": [
+          {
+            "id": "edge-node-1795395945281-node-1795395950957",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-1795395945281",
+            "target": "node-1795395950957",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-right",
+            "targetHandle": "handle-left"
+          },
+          {
+            "id": "xy-edge__node-1795395950957handle-right-node-message-boxhandle-top",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-1795395950957",
+            "target": "node-message-box",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-right",
+            "targetHandle": "handle-top"
+          },
+          {
+            "id": "xy-edge__node-1795282085377-646handle-right-node-1795395945281handle-left",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-1795282085377-646",
+            "target": "node-1795395945281",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-right",
+            "targetHandle": "handle-left"
+          },
+          {
+            "id": "xy-edge__node-message-boxhandle-top-left-node-1795395950957handle-bottom-left",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-message-box",
+            "target": "node-1795395950957",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-top-left",
+            "targetHandle": "handle-bottom-left"
+          },
+          {
+            "id": "xy-edge__node-1795395950957handle-left-node-1795395945281handle-bottom-left",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-1795395950957",
+            "target": "node-1795395945281",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-left",
+            "targetHandle": "handle-bottom-left"
+          },
+          {
+            "id": "xy-edge__node-message-boxhandle-right-node-1795398887472handle-left",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-message-box",
+            "target": "node-1795398887472",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-right",
+            "targetHandle": "handle-left"
+          },
+          {
+            "id": "xy-edge__node-1795398887472handle-bottom-right-node-1795311638333handle-right",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-1795398887472",
+            "target": "node-1795311638333",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-bottom-right",
+            "targetHandle": "handle-right"
+          },
+          {
+            "id": "xy-edge__node-1795395945281handle-left-node-message-boxhandle-top",
+            "data": {
+              "syncMode": "SYNC",
+              "commentsCount": 0,
+              "connectorType": "ONE_DIRECTIONAL",
+              "executionMode": "SYNC"
+            },
+            "type": "advancedFlowEdge",
+            "source": "node-1795395945281",
+            "target": "node-message-box",
+            "animated": true,
+            "markerEnd": {
+              "type": "arrowclosed",
+              "color": "var(--accent, #BA9731)"
+            },
+            "sourceHandle": "handle-left",
+            "targetHandle": "handle-top",
+            "reconnectable": true
+          }
+        ],
+        "nodes": [
+          {
+            "id": "node-1795282085377-646",
+            "data": {
+              "label": "Start",
+              "config": {},
+              "comment": "Validate response schema and mask PII",
+              "comments": [
+                {
+                  "id": "comm-ent-1795283380208",
+                  "text": "Enterprise security policy: FIPS-140-3 & AES-256 GCM enforced",
+                  "author": "Ratheesh Ramadasan",
+                  "resolved": false,
+                  "timestamp": "2026-11-21T17:49:40.208Z"
+                }
+              ],
+              "nodeType": "FLOW_START",
+              "hasBreakpoint": false,
+              "debugStepIndex": 7,
+              "debugTotalSteps": 7,
+              "executionStatus": "COMPLETED",
+              "isSelectedRange": false,
+              "isCurrentDebugStep": false
+            },
+            "type": "triggerNode",
+            "config": {},
+            "dragging": false,
+            "measured": {
+              "width": 76,
+              "height": 53
+            },
+            "position": {
+              "x": 400,
+              "y": -48
+            },
+            "selected": false
+          },
+          {
+            "id": "node-message-box",
+            "data": {
+              "name": "Message Box",
+              "label": "Message Box",
+              "config": {
+                "title": "Notification",
+                "buttons": "OK",
+                "message": "Workflow execution step completed. ${sum(${val1},${val2})}",
+                "icon_type": "INFO",
+                "error_policy": {
+                  "log_failure": true,
+                  "max_retries": 2,
+                  "capture_timing": "FINAL_ATTEMPT",
+                  "failure_action": "STOP_FLOW",
+                  "screenshot_folder": "${Global.ScreenshotFolder}",
+                  "capture_screenshot": false
+                },
+                "output_variable": "strMessageOutput",
+                "timeout_seconds": 0
+              },
+              "nodeType": "MESSAGE_BOX",
+              "hasBreakpoint": false,
+              "debugStepIndex": 7,
+              "debugTotalSteps": 7,
+              "executionStatus": "COMPLETED",
+              "isSelectedRange": false,
+              "isCurrentDebugStep": false
+            },
+            "type": "actionNode",
+            "config": {
+              "title": "Notification",
+              "buttons": "OK",
+              "message": "Workflow execution step completed.  ${val1} , ${val2}  ",
+              "icon_type": "INFO",
+              "error_policy": {
+                "log_failure": true,
+                "max_retries": 2,
+                "capture_timing": "FINAL_ATTEMPT",
+                "failure_action": "STOP_FLOW",
+                "screenshot_folder": "${Global.ScreenshotFolder}",
+                "capture_screenshot": false
+              },
+              "output_variable": "strMessageOutput",
+              "timeout_seconds": 0
+            },
+            "dragging": false,
+            "measured": {
+              "width": 76,
+              "height": 53
+            },
+            "position": {
+              "x": 352,
+              "y": 144
+            },
+            "selected": false
+          },
+          {
+            "id": "node-1795311638333",
+            "data": {
+              "label": "End",
+              "config": {},
+              "nodeType": "FLOW_END",
+              "hasBreakpoint": false,
+              "debugStepIndex": 7,
+              "debugTotalSteps": 7,
+              "executionStatus": "COMPLETED",
+              "isSelectedRange": false,
+              "isCurrentDebugStep": false
+            },
+            "type": "terminalNode",
+            "config": {},
+            "measured": {
+              "width": 76,
+              "height": 53
+            },
+            "position": {
+              "x": 592,
+              "y": 144
+            },
+            "selected": false
+          },
+          {
+            "id": "node-1795395945281",
+            "data": {
+              "label": "Set Variable",
+              "config": {
+                "expression": "${val1}+500",
+                "variable_name": "${val1} "
+              },
+              "nodeType": "DATA_SET_VARIABLE",
+              "hasBreakpoint": false,
+              "debugStepIndex": 7,
+              "debugTotalSteps": 7,
+              "executionStatus": "COMPLETED",
+              "isSelectedRange": false,
+              "isCurrentDebugStep": false
+            },
+            "type": "variableNode",
+            "config": {
+              "expression": "=${val1}+200",
+              "variable_name": "${val1}"
+            },
+            "measured": {
+              "width": 76,
+              "height": 53
+            },
+            "position": {
+              "x": 256,
+              "y": 48
+            },
+            "selected": true
+          },
+          {
+            "id": "node-1795395950957",
+            "data": {
+              "label": "Set Variable",
+              "config": {
+                "expression": "${val1}+${val2}",
+                "variable_name": "${val2} "
+              },
+              "nodeType": "DATA_SET_VARIABLE",
+              "hasBreakpoint": false,
+              "debugStepIndex": 7,
+              "debugTotalSteps": 7,
+              "executionStatus": "COMPLETED",
+              "isSelectedRange": false,
+              "isCurrentDebugStep": false
+            },
+            "type": "variableNode",
+            "config": {
+              "expression": "=variables.val1+ variables.Val2",
+              "variable_name": ""
+            },
+            "measured": {
+              "width": 76,
+              "height": 53
+            },
+            "position": {
+              "x": 464,
+              "y": 48
+            },
+            "selected": false
+          },
+          {
+            "id": "node-1795398887472",
+            "data": {
+              "label": "Message Box",
+              "config": {
+                "message": " ${strMessageOutput} - Test Scucess"
+              },
+              "nodeType": "MESSAGE_BOX",
+              "hasBreakpoint": false,
+              "debugStepIndex": 7,
+              "debugTotalSteps": 7,
+              "executionStatus": "COMPLETED",
+              "isSelectedRange": false,
+              "isCurrentDebugStep": false
+            },
+            "type": "actionNode",
+            "config": {
+              "message": " ${strMessageOutput} - Test Scucess"
+            },
+            "measured": {
+              "width": 76,
+              "height": 53
+            },
+            "position": {
+              "x": 704,
+              "y": 48
+            },
+            "selected": false
+          },
+          {
+            "id": "node-1795399015924",
+            "data": {
+              "label": "=",
+              "config": {},
+              "nodeType": "ACTION",
+              "hasBreakpoint": false,
+              "debugStepIndex": 7,
+              "debugTotalSteps": 7,
+              "executionStatus": "COMPLETED",
+              "isSelectedRange": false,
+              "isCurrentDebugStep": false
+            },
+            "type": "actionNode",
+            "config": {},
+            "measured": {
+              "width": 76,
+              "height": 53
+            },
+            "position": {
+              "x": 1120,
+              "y": 144
+            },
+            "selected": false
+          }
+        ],
+        "comments": [
+          {
+            "id": "comm-ent-1795283380208",
+            "text": "Enterprise security policy: FIPS-140-3 & AES-256 GCM enforced",
+            "author": "Ratheesh Ramadasan",
+            "flowId": "91664fdd-7ea2-4082-9902-279f52ab3be4",
+            "objectId": "node-1795282085377-646",
+            "resolved": false,
+            "timestamp": "2026-11-21T17:49:40.208Z",
+            "objectType": "NODE"
+          }
+        ],
+        "arguments": [],
+        "variables": [
+          {
+            "id": "var-strMessageOutput",
+            "name": "strMessageOutput",
+            "type": "string",
+            "scope": "WORKFLOW",
+            "description": "Variable for Message Box (output_variable)",
+            "defaultValue": "OK"
+          },
+          {
+            "id": "var-1795401279520",
+            "name": "val1",
+            "type": "number",
+            "scope": "WORKFLOW",
+            "isSecret": false,
+            "description": "",
+            "defaultValue": 200
+          },
+          {
+            "id": "var-1795401291728",
+            "name": "val2",
+            "type": "number",
+            "scope": "WORKFLOW",
+            "isSecret": false,
+            "description": "",
+            "defaultValue": 300
+          }
+        ]
+      },
+      "status": "DRAFT",
+      "change_summary": "Initial artifact creation",
+      "created_at": "2026-11-20T19:03:02.668507+00:00",
+      "created_by": null
+    }
+  ]
+}

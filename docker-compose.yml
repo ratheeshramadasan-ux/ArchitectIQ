@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   postgres:
@@ -34,6 +33,9 @@ services:
       NATIVE_JWT_SECRET: XrMxVsb414/3Pr3YxHz/JmCumkY3HsISj9VbLF6s7ejz/4Cni6WUjDN8qzAFWPKi
     ports:
       - "8000:8000"
+    volumes:
+      - ./apps/api:/app
+      - C:\Users:/c/Users
 
   web-studio:
     build:
@@ -44,3 +46,5 @@ services:
       - api
     ports:
       - "8080:80"
+    volumes:
+      - ./apps/web-studio/dist:/usr/share/nginx/html:ro

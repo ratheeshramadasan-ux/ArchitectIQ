@@ -71,7 +71,7 @@ describe('ThemeAppearanceStudio — Full Functionality Verification', () => {
       />
     )
 
-    const slider = screen.getByRole('slider')
+    const slider = screen.getAllByRole('slider')[0]
     expect(slider).toBeDefined()
     expect(screen.getByText('85%')).toBeDefined()
 
@@ -198,13 +198,17 @@ describe('ThemeAppearanceStudio — Full Functionality Verification', () => {
 
     const nebula = screen.getByText('Nebula Dreams').closest('button')
     fireEvent.click(nebula!)
-    expect(mockOnChange).toHaveBeenCalledWith({
-      activeBackground: '/backgrounds/dashboard/nebula-dreams.png',
-    })
+    expect(mockOnChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        activeBackground: '/backgrounds/dashboard/nebula-dreams.png',
+      })
+    )
 
     const defaultBtn = screen.getByText('DEFAULT').closest('button')
     fireEvent.click(defaultBtn!)
-    expect(mockOnChange).toHaveBeenCalledWith({ activeBackground: null })
+    expect(mockOnChange).toHaveBeenCalledWith(
+      expect.objectContaining({ activeBackground: null })
+    )
   })
 
   it('renders and selects new high-resolution platform backgrounds', () => {
@@ -222,8 +226,10 @@ describe('ThemeAppearanceStudio — Full Functionality Verification', () => {
 
     const tiger = screen.getByText('Bengal Tiger Sanctuary').closest('button')
     fireEvent.click(tiger!)
-    expect(mockOnChange).toHaveBeenCalledWith({
-      activeBackground: '/backgrounds/dashboard/bengal-tiger.png',
-    })
+    expect(mockOnChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        activeBackground: '/backgrounds/dashboard/bengal-tiger.png',
+      })
+    )
   })
 })

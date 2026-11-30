@@ -1767,7 +1767,7 @@ export default function OrganizationTenantStudio({
             className="hero-banner-card"
             style={{
               borderRadius: 16,
-              background: 'color-mix(in srgb, var(--card, #1e293b) 85%, transparent)',
+              background: 'color-mix(in srgb, var(--bg-card) 85%, transparent)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
               border: '1px solid var(--border)',
@@ -1821,7 +1821,7 @@ export default function OrganizationTenantStudio({
                 <div
                   style={{
                     borderRadius: 12,
-                    background: 'color-mix(in srgb, var(--card, #1e293b) 60%, transparent)',
+                    background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
                     border: '1px solid var(--border)',
                     padding: '12px 14px',
                     display: 'flex',
@@ -1853,7 +1853,7 @@ export default function OrganizationTenantStudio({
                 <div
                   style={{
                     borderRadius: 12,
-                    background: 'color-mix(in srgb, var(--card, #1e293b) 60%, transparent)',
+                    background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
                     border: '1px solid var(--border)',
                     padding: '12px 14px',
                     display: 'flex',
@@ -1885,7 +1885,7 @@ export default function OrganizationTenantStudio({
                 <div
                   style={{
                     borderRadius: 12,
-                    background: 'color-mix(in srgb, var(--card, #1e293b) 60%, transparent)',
+                    background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
                     border: '1px solid var(--border)',
                     padding: '12px 14px',
                     display: 'flex',
@@ -1917,7 +1917,7 @@ export default function OrganizationTenantStudio({
                 <div
                   style={{
                     borderRadius: 12,
-                    background: 'color-mix(in srgb, var(--card, #1e293b) 60%, transparent)',
+                    background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
                     border: '1px solid var(--border)',
                     padding: '12px 14px',
                     display: 'flex',
@@ -2125,7 +2125,7 @@ export default function OrganizationTenantStudio({
             className="management-workspace-card"
             style={{
               borderRadius: 16,
-              background: 'color-mix(in srgb, var(--card, #1e293b) 85%, transparent)',
+              background: 'color-mix(in srgb, var(--bg-card) 85%, transparent)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
               border: '1px solid var(--border)',
@@ -2216,7 +2216,7 @@ export default function OrganizationTenantStudio({
                         padding: '6px 12px 6px 32px',
                         borderRadius: 8,
                         border: '1px solid var(--border)',
-                        background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                        background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                         color: 'var(--foreground)',
                         fontSize: '0.82rem',
                         outline: 'none',
@@ -2232,7 +2232,7 @@ export default function OrganizationTenantStudio({
                       padding: '6px 10px',
                       borderRadius: 8,
                       border: '1px solid var(--border)',
-                      background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                      background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                       color: 'var(--foreground)',
                       fontSize: '0.82rem',
                       outline: 'none',
@@ -2255,7 +2255,7 @@ export default function OrganizationTenantStudio({
                       height: 32,
                       borderRadius: 8,
                       border: '1px solid var(--border)',
-                      background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                      background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                       color: 'var(--foreground)',
                       cursor: 'pointer',
                     }}
@@ -2311,7 +2311,7 @@ export default function OrganizationTenantStudio({
                       padding: '6px 12px',
                       borderRadius: 8,
                       border: '1px solid var(--border)',
-                      background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                      background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                       color: 'var(--foreground)',
                       fontSize: '0.82rem',
                       fontWeight: 600,
@@ -2349,7 +2349,7 @@ export default function OrganizationTenantStudio({
                         padding: '6px 12px 6px 32px',
                         borderRadius: 8,
                         border: '1px solid var(--border)',
-                        background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                        background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                         color: 'var(--foreground)',
                         fontSize: '0.82rem',
                         outline: 'none',
@@ -2365,7 +2365,7 @@ export default function OrganizationTenantStudio({
                       padding: '6px 10px',
                       borderRadius: 8,
                       border: '1px solid var(--border)',
-                      background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                      background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                       color: 'var(--foreground)',
                       fontSize: '0.82rem',
                       outline: 'none',
@@ -2391,7 +2391,7 @@ export default function OrganizationTenantStudio({
                       height: 32,
                       borderRadius: 8,
                       border: '1px solid var(--border)',
-                      background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                      background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                       color: 'var(--foreground)',
                       cursor: 'pointer',
                     }}
@@ -3179,7 +3179,7 @@ export default function OrganizationTenantStudio({
                     gap: 12,
                     padding: '10px 14px',
                     borderRadius: 10,
-                    background: 'color-mix(in srgb, var(--card, #1e293b) 50%, transparent)',
+                    background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
                     border: '1px solid var(--border)',
                   }}
                 >
@@ -3251,7 +3251,7 @@ export default function OrganizationTenantStudio({
                     minHeight: 460,
                     borderRadius: 12,
                     border: '1px solid var(--border)',
-                    background: 'color-mix(in srgb, var(--card, #1e293b) 40%, transparent)',
+                    background: 'color-mix(in srgb, var(--bg-card) 40%, transparent)',
                     overflow: 'hidden',
                   }}
                 >
@@ -3686,7 +3686,7 @@ export default function OrganizationTenantStudio({
                                     <>
                                       {users.map((u: any, idx: number) => {
                                         const role = (u.role || 'OPERATOR').toUpperCase()
-                                        const roleColor = role === 'ADMIN' ? '#10b981' : role === 'DEVELOPER' ? '#0284c7' : role === 'OPERATOR' ? '#a855f7' : '#64748b'
+                                        const roleColor = role === 'ADMIN' ? '#10b981' : role === 'DEVELOPER' ? '#0284c7' : role === 'OPERATOR' ? '#a855f7' : 'var(--text-muted)'
                                         return (
                                           <tr key={`user-${idx}`} style={{ borderBottom: '1px solid color-mix(in srgb, var(--border) 60%, transparent)' }}>
                                             <td style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--foreground)', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -3712,7 +3712,7 @@ export default function OrganizationTenantStudio({
                                       })}
                                       {groups.map((g: any, idx: number) => {
                                         const role = (g.role || 'OPERATOR').toUpperCase()
-                                        const roleColor = role === 'ADMIN' ? '#10b981' : role === 'DEVELOPER' ? '#0284c7' : role === 'OPERATOR' ? '#a855f7' : '#64748b'
+                                        const roleColor = role === 'ADMIN' ? '#10b981' : role === 'DEVELOPER' ? '#0284c7' : role === 'OPERATOR' ? '#a855f7' : 'var(--text-muted)'
                                         return (
                                           <tr key={`group-${idx}`} style={{ borderBottom: '1px solid color-mix(in srgb, var(--border) 60%, transparent)' }}>
                                             <td style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--foreground)', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -3898,7 +3898,7 @@ export default function OrganizationTenantStudio({
             style={{
               padding: 22,
               borderRadius: 16,
-              background: 'color-mix(in srgb, var(--card, #1e293b) 85%, transparent)',
+              background: 'color-mix(in srgb, var(--bg-card) 85%, transparent)',
               backdropFilter: 'blur(20px)',
               border: '1px solid var(--border)',
               display: 'flex',
@@ -3989,7 +3989,7 @@ export default function OrganizationTenantStudio({
             style={{
               padding: 22,
               borderRadius: 16,
-              background: 'color-mix(in srgb, var(--card, #1e293b) 85%, transparent)',
+              background: 'color-mix(in srgb, var(--bg-card) 85%, transparent)',
               backdropFilter: 'blur(20px)',
               border: '1px solid var(--border)',
               display: 'flex',
@@ -4058,7 +4058,7 @@ export default function OrganizationTenantStudio({
             style={{
               padding: 22,
               borderRadius: 16,
-              background: 'color-mix(in srgb, var(--card, #1e293b) 85%, transparent)',
+              background: 'color-mix(in srgb, var(--bg-card) 85%, transparent)',
               backdropFilter: 'blur(20px)',
               border: '1px solid var(--border)',
               display: 'flex',
@@ -4105,7 +4105,7 @@ export default function OrganizationTenantStudio({
             style={{
               padding: 22,
               borderRadius: 16,
-              background: 'color-mix(in srgb, var(--card, #1e293b) 85%, transparent)',
+              background: 'color-mix(in srgb, var(--bg-card) 85%, transparent)',
               backdropFilter: 'blur(20px)',
               border: '1px solid var(--border)',
               display: 'flex',
@@ -4163,7 +4163,7 @@ export default function OrganizationTenantStudio({
             style={{
               padding: 22,
               borderRadius: 16,
-              background: 'color-mix(in srgb, var(--card, #1e293b) 85%, transparent)',
+              background: 'color-mix(in srgb, var(--bg-card) 85%, transparent)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
               border: '1px solid var(--border)',
@@ -4472,7 +4472,7 @@ export default function OrganizationTenantStudio({
               width: '100%',
               maxWidth: 580,
               borderRadius: 14,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               padding: 22,
               display: 'flex',
@@ -4512,7 +4512,7 @@ export default function OrganizationTenantStudio({
                 fontSize: '0.78rem',
                 maxHeight: 280,
                 overflowY: 'auto',
-                fontFamily: 'monospace',
+                fontFamily: 'var(--font-mono)',
               }}
             >
               {JSON.stringify(selectedAuditLog.details || {}, null, 2)}
@@ -4564,7 +4564,7 @@ export default function OrganizationTenantStudio({
               maxHeight: '90vh',
               overflowY: 'auto',
               borderRadius: 16,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               padding: 24,
               boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
@@ -5411,7 +5411,7 @@ export default function OrganizationTenantStudio({
               width: '100%',
               maxWidth: 480,
               borderRadius: 16,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               padding: 22,
               boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
@@ -5554,7 +5554,7 @@ export default function OrganizationTenantStudio({
               width: '100%',
               maxWidth: 480,
               height: '100%',
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               borderLeft: '1px solid var(--border)',
               padding: 24,
               boxShadow: '-10px 0 30px rgba(0,0,0,0.5)',
@@ -5726,7 +5726,7 @@ export default function OrganizationTenantStudio({
               width: '100%',
               maxWidth: 520,
               borderRadius: 14,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               padding: 24,
               boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
@@ -5870,7 +5870,7 @@ export default function OrganizationTenantStudio({
               width: '100%',
               maxWidth: 520,
               borderRadius: 16,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               padding: 22,
               boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
@@ -5953,7 +5953,7 @@ export default function OrganizationTenantStudio({
               maxHeight: '90vh',
               overflowY: 'auto',
               borderRadius: 14,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               padding: 24,
               display: 'flex',
@@ -6071,7 +6071,7 @@ export default function OrganizationTenantStudio({
                       width: 52,
                       height: 52,
                       borderRadius: 10,
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      background: 'var(--bg-element)',
                       border: '1px solid var(--border)',
                       display: 'flex',
                       alignItems: 'center',
@@ -6401,7 +6401,7 @@ export default function OrganizationTenantStudio({
               maxHeight: '90vh',
               overflowY: 'auto',
               borderRadius: 14,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               padding: 24,
               display: 'flex',
@@ -6515,7 +6515,7 @@ export default function OrganizationTenantStudio({
                       width: 52,
                       height: 52,
                       borderRadius: 10,
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      background: 'var(--bg-element)',
                       border: '1px solid var(--border)',
                       display: 'flex',
                       alignItems: 'center',
@@ -6840,7 +6840,7 @@ export default function OrganizationTenantStudio({
             style={{
               width: '100%',
               maxWidth: 520,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 14,
               padding: 24,
@@ -6960,7 +6960,7 @@ export default function OrganizationTenantStudio({
                     padding: '8px 18px',
                     borderRadius: 8,
                     border: 'none',
-                    background: orgToDelete.slug === 'citibank-global' || (dependencyReport && !dependencyReport.can_delete) ? '#64748b' : '#ef4444',
+                    background: orgToDelete.slug === 'citibank-global' || (dependencyReport && !dependencyReport.can_delete) ? 'var(--text-muted)' : '#ef4444',
                     color: '#fff',
                     cursor: orgToDelete.slug === 'citibank-global' || (dependencyReport && !dependencyReport.can_delete) ? 'not-allowed' : 'pointer',
                     fontWeight: 600,
@@ -6994,7 +6994,7 @@ export default function OrganizationTenantStudio({
             style={{
               width: '100%',
               maxWidth: 540,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 14,
               padding: 24,
@@ -7207,7 +7207,7 @@ export default function OrganizationTenantStudio({
             style={{
               width: '100%',
               maxWidth: 440,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 14,
               padding: 24,
@@ -7299,7 +7299,7 @@ export default function OrganizationTenantStudio({
             style={{
               width: '100%',
               maxWidth: 420,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 14,
               padding: 24,
@@ -7368,7 +7368,7 @@ export default function OrganizationTenantStudio({
             style={{
               width: '100%',
               maxWidth: 440,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 14,
               padding: 24,
@@ -7444,7 +7444,7 @@ export default function OrganizationTenantStudio({
               top: menuAnchor.top,
               left: menuAnchor.left,
               zIndex: 99999,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 10,
               boxShadow: '0 12px 36px rgba(0,0,0,0.4)',
@@ -7552,7 +7552,7 @@ export default function OrganizationTenantStudio({
               top: folderContextMenu.y,
               left: folderContextMenu.x,
               zIndex: 99999,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 10,
               boxShadow: '0 16px 40px rgba(0,0,0,0.5)',
@@ -7674,7 +7674,7 @@ export default function OrganizationTenantStudio({
             style={{
               width: '100%',
               maxWidth: 480,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 14,
               padding: 24,
@@ -7898,7 +7898,7 @@ export default function OrganizationTenantStudio({
             style={{
               width: '100%',
               maxWidth: 540,
-              background: 'var(--card, #1e293b)',
+              background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 14,
               padding: 24,

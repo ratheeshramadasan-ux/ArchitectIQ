@@ -1,0 +1,60 @@
+﻿docker : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+At line:32 char:1
++ docker run --rm `
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> e5b2130ca6a6, initial architectiq hierarchy
+INFO  [alembic.runtime.migration] Running upgrade e5b2130ca6a6 -> 77a4f812ece6, Enforce project environment values.
+INFO  [alembic.runtime.migration] Running upgrade 77a4f812ece6 -> 4ab5a219229f, Enforce folder hierarchy integrity.
+INFO  [alembic.runtime.migration] Running upgrade 4ab5a219229f -> fbe4556e3af8, Prevent circular folder hierarchies.
+INFO  [alembic.runtime.migration] Running upgrade fbe4556e3af8 -> 6780bf6d7862, Enable tenant row-level security.
+INFO  [alembic.runtime.migration] Running upgrade 6780bf6d7862 -> c62a4fca77b9, add users and tenant memberships
+INFO  [alembic.runtime.migration] Running upgrade c62a4fca77b9 -> 1b9623dcbb26, add secure IAM membership verification function
+INFO  [alembic.runtime.migration] Running upgrade 1b9623dcbb26 -> d86fd4e88ca7, add user external identities
+INFO  [alembic.runtime.migration] Running upgrade d86fd4e88ca7 -> 9376adb6347c, add restricted external identity resolver
+INFO  [alembic.runtime.migration] Running upgrade 9376adb6347c -> a3c1d90e7b22, Permit tenant-bound workspace writes for the restricted runtime role.
+INFO  [alembic.runtime.migration] Running upgrade a3c1d90e7b22 -> b7e24a91c0f3, Native credential and revocable session storage.
+INFO  [alembic.runtime.migration] Running upgrade b7e24a91c0f3 -> c8e9a22b1f04, Authorized tenant-name discovery through restricted IAM.
+INFO  [alembic.runtime.migration] Running upgrade c8e9a22b1f04 -> d4a6c901e2b7, Persist tenant-discovery privileges and RLS policy.
+INFO  [alembic.runtime.migration] Running upgrade d4a6c901e2b7 -> e7b42c91a603, Organization-level environments and folder strategy, additive foundation.
+INFO  [alembic.runtime.migration] Running upgrade e7b42c91a603 -> f9c6210d8e44, Tenant-scoped immutable resource activity, including moves and deletes.
+INFO  [alembic.runtime.migration] Running upgrade f9c6210d8e44 -> m31_api_request_audit, M3.1 HTTP request audit table and access policies.
+INFO  [alembic.runtime.migration] Running upgrade m31_api_request_audit -> m32_hierarchy_read_grants, Restore RLS-governed hierarchy SELECT privileges.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/.local/lib/python3.12/site-packages/alembic/__main__.py", line 4, in <module>
+    main(prog="alembic")
+  File "/root/.local/lib/python3.12/site-packages/alembic/config.py", line 1039, in main
+    CommandLine(prog=prog).main(argv=argv)
+  File "/root/.local/lib/python3.12/site-packages/alembic/config.py", line 1029, in main
+    self.run_cmd(cfg, options)
+  File "/root/.local/lib/python3.12/site-packages/alembic/config.py", line 963, in run_cmd
+    fn(
+  File "/root/.local/lib/python3.12/site-packages/alembic/command.py", line 487, in upgrade
+    script.run_env()
+  File "/root/.local/lib/python3.12/site-packages/alembic/script/base.py", line 550, in run_env
+    util.load_python_file(self.dir, "env.py")
+  File "/root/.local/lib/python3.12/site-packages/alembic/util/pyfiles.py", line 114, in load_python_file
+    module = load_module_py(module_id, path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/lib/python3.12/site-packages/alembic/util/pyfiles.py", line 132, in load_module_py
+    spec.loader.exec_module(module)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/app/migrations/env.py", line 56, in <module>
+    run_migrations_online()
+  File "/app/migrations/env.py", line 48, in run_migrations_online
+    context.run_migrations()
+  File "<string>", line 8, in run_migrations
+  File "/root/.local/lib/python3.12/site-packages/alembic/runtime/environment.py", line 970, in run_migrations
+    self.get_context().run_migrations(**kw)
+  File "/root/.local/lib/python3.12/site-packages/alembic/runtime/migration.py", line 616, in run_migrations
+    step.migration_fn(**kw)
+  File "/app/migrations/versions/m32_restore_hierarchy_read_grants.py", line 30, in upgrade
+    raise RuntimeError(
+RuntimeError: This migration is authorized only for architectiq_test

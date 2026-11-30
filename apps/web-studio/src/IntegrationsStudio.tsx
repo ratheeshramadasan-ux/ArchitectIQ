@@ -391,8 +391,8 @@ export default function IntegrationsStudio({
                     onClick={() => setActiveTab(tab)}
                     style={{
                       border: 'none',
-                      background: activeTab === tab ? 'rgba(255,255,255,0.1)' : 'transparent',
-                      color: activeTab === tab ? '#f8fafc' : '#94a3b8',
+                      background: activeTab === tab ? 'var(--interactive-active)' : 'transparent',
+                      color: activeTab === tab ? 'var(--text-primary)' : 'var(--text-secondary)',
                       padding: '3px 9px',
                       borderRadius: 6,
                       fontSize: 12,
@@ -417,10 +417,10 @@ export default function IntegrationsStudio({
               aria-label="Target Project"
               value={selectedProjectId || ''}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', padding: '6px 12px', borderRadius: 8, fontSize: 12 }}
+              style={{ background: 'var(--bg-element)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', padding: '6px 12px', borderRadius: 8, fontSize: 12 }}
             >
               {projects.map((p) => (
-                <option key={p.id} value={p.id} style={{ background: '#0f172a' }}>
+                <option key={p.id} value={p.id} style={{ background: 'var(--surface-elevated)' }}>
                   {p.name}
                 </option>
               ))}
@@ -503,11 +503,11 @@ export default function IntegrationsStudio({
         <aside className="glass" style={{ padding: 14, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {activeTab === 'Connectors' && (
             <>
-              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                 Connectors ({connectors.length})
               </h3>
               {connectors.length === 0 ? (
-                <div style={{ padding: '30px 10px', textAlign: 'center', color: '#64748b', fontSize: 12 }}>
+                <div style={{ padding: '30px 10px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 12 }}>
                   No connectors configured. Click <strong>New Connector</strong> above.
                 </div>
               ) : (
@@ -524,11 +524,11 @@ export default function IntegrationsStudio({
                         gap: 4,
                         padding: 12,
                         borderRadius: 10,
-                        border: isSelected ? '1px solid #a855f7' : '1px solid rgba(255,255,255,0.06)',
-                        background: isSelected ? 'rgba(168, 85, 247, 0.12)' : 'rgba(255,255,255,0.02)',
+                        border: isSelected ? '1px solid #a855f7' : '1px solid var(--border-main)',
+                        background: isSelected ? 'rgba(168, 85, 247, 0.12)' : 'var(--bg-element)',
                         textAlign: 'left',
                         cursor: 'pointer',
-                        color: '#f8fafc',
+                        color: 'var(--text-primary)',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -537,7 +537,7 @@ export default function IntegrationsStudio({
                           {conn.connector_type}
                         </span>
                       </div>
-                      <div style={{ fontSize: 11, color: '#94a3b8', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-secondary)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                         {conn.base_url}
                       </div>
                     </button>
@@ -549,11 +549,11 @@ export default function IntegrationsStudio({
 
           {activeTab === 'Tools' && (
             <>
-              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                 Integration Tools ({tools.length})
               </h3>
               {tools.length === 0 ? (
-                <div style={{ padding: '30px 10px', textAlign: 'center', color: '#64748b', fontSize: 12 }}>
+                <div style={{ padding: '30px 10px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 12 }}>
                   No tools registered. Click <strong>Register Tool</strong> above.
                 </div>
               ) : (
@@ -570,11 +570,11 @@ export default function IntegrationsStudio({
                         gap: 4,
                         padding: 12,
                         borderRadius: 10,
-                        border: isSelected ? '1px solid #a855f7' : '1px solid rgba(255,255,255,0.06)',
-                        background: isSelected ? 'rgba(168, 85, 247, 0.12)' : 'rgba(255,255,255,0.02)',
+                        border: isSelected ? '1px solid #a855f7' : '1px solid var(--border-main)',
+                        background: isSelected ? 'rgba(168, 85, 247, 0.12)' : 'var(--bg-element)',
                         textAlign: 'left',
                         cursor: 'pointer',
-                        color: '#f8fafc',
+                        color: 'var(--text-primary)',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -583,7 +583,7 @@ export default function IntegrationsStudio({
                           {t.method}
                         </span>
                       </div>
-                      <div style={{ fontSize: 11, color: '#94a3b8' }}>{t.endpoint_path}</div>
+                      <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{t.endpoint_path}</div>
                     </button>
                   )
                 })
@@ -593,18 +593,18 @@ export default function IntegrationsStudio({
 
           {activeTab === 'Credentials' && (
             <>
-              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                 Secrets Vault References ({credentials.length})
               </h3>
               {credentials.map((c) => (
-                <div key={c.id} style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <div key={c.id} style={{ padding: 10, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <strong style={{ fontSize: 13 }}>{c.name}</strong>
                     <span style={{ fontSize: 9, padding: '2px 6px', borderRadius: 4, background: 'rgba(34, 197, 94, 0.2)', color: '#86efac' }}>
                       {c.environment}
                     </span>
                   </div>
-                  <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>{c.vault_provider} · {c.masked_preview}</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>{c.vault_provider} · {c.masked_preview}</div>
                 </div>
               ))}
             </>
@@ -612,18 +612,18 @@ export default function IntegrationsStudio({
 
           {activeTab === 'Templates' && (
             <>
-              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+              <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                 Marketplace Templates ({templates.length})
               </h3>
               {templates.map((tpl) => (
-                <div key={tpl.id} style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <div key={tpl.id} style={{ padding: 10, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <strong style={{ fontSize: 13 }}>{tpl.name}</strong>
                     <span style={{ fontSize: 9, padding: '2px 6px', borderRadius: 4, background: 'rgba(234, 179, 8, 0.2)', color: '#fde047' }}>
                       {tpl.category}
                     </span>
                   </div>
-                  <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>{tpl.slug}</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>{tpl.slug}</div>
                 </div>
               ))}
             </>
@@ -635,10 +635,10 @@ export default function IntegrationsStudio({
           {activeTab === 'Connectors' && (
             selectedConnector ? (
               <>
-                <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+                <div style={{ borderBottom: '1px solid var(--border-main)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                   <div>
                     <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>{selectedConnector.name}</h3>
-                    <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>
                       Protocol: <strong>{selectedConnector.connector_type}</strong> · Auth: {selectedConnector.auth_type}
                     </div>
                   </div>
@@ -654,21 +654,21 @@ export default function IntegrationsStudio({
                 </div>
 
                 <div>
-                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>Base URL & Target</h4>
-                  <pre style={{ margin: 0, padding: 12, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: '#cbd5e1' }}>
+                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>Base URL & Target</h4>
+                  <pre style={{ margin: 0, padding: 12, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: 'var(--text-primary)' }}>
                     {selectedConnector.base_url}
                   </pre>
                 </div>
 
                 <div>
-                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>Default Headers Template</h4>
+                  <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>Default Headers Template</h4>
                   <pre style={{ margin: 0, padding: 12, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 12, color: '#4ade80' }}>
                     {JSON.stringify(selectedConnector.headers_template, null, 2)}
                   </pre>
                 </div>
               </>
             ) : (
-              <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
+              <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
                 Select a connector from the sidebar to inspect or test.
               </div>
             )
@@ -677,10 +677,10 @@ export default function IntegrationsStudio({
           {activeTab === 'Tools' && (
             selectedTool ? (
               <>
-                <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+                <div style={{ borderBottom: '1px solid var(--border-main)', paddingBottom: 14, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                   <div>
                     <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>{selectedTool.name}</h3>
-                    <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>
                       Method: <strong>{selectedTool.method}</strong> · Path: <code>{selectedTool.endpoint_path}</code> · Governed: <strong>{selectedTool.is_governed ? 'Yes' : 'No'}</strong>
                     </div>
                   </div>
@@ -696,7 +696,7 @@ export default function IntegrationsStudio({
                 </div>
 
                 <div>
-                  <label htmlFor="tool-args-input" style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: 6 }}>
+                  <label htmlFor="tool-args-input" style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>
                     Arguments Payload (JSON)
                   </label>
                   <textarea
@@ -704,13 +704,13 @@ export default function IntegrationsStudio({
                     rows={4}
                     value={toolArgumentsJson}
                     onChange={(e) => setToolArgumentsJson(e.target.value)}
-                    style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                   />
                 </div>
 
                 {toolInvokeResult && (
                   <div>
-                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 6px 0' }}>Execution Response Verdict</h4>
+                    <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>Execution Response Verdict</h4>
                     <pre style={{ margin: 0, padding: 14, borderRadius: 8, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(34, 197, 94, 0.2)', fontSize: 12, color: '#4ade80', maxHeight: 250, overflowY: 'auto' }}>
                       {JSON.stringify(toolInvokeResult, null, 2)}
                     </pre>
@@ -718,7 +718,7 @@ export default function IntegrationsStudio({
                 )}
               </>
             ) : (
-              <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
+              <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
                 Select a tool from the registry to invoke or review schemas.
               </div>
             )
@@ -727,7 +727,7 @@ export default function IntegrationsStudio({
           {activeTab === 'Credentials' && (
             <div>
               <h3 style={{ fontSize: 16, margin: '0 0 8px 0', fontWeight: 700 }}>Secrets Management & Identity Vaults</h3>
-              <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 16px 0' }}>
+              <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '0 0 16px 0' }}>
                 Secure external references to HashiCorp Vault, CyberArk Enterprise Vault, AWS Secrets Manager, and Azure Key Vault. Live values are resolved only inside isolated runtime workers.
               </p>
             </div>
@@ -736,7 +736,7 @@ export default function IntegrationsStudio({
           {activeTab === 'Templates' && (
             <div>
               <h3 style={{ fontSize: 16, margin: '0 0 8px 0', fontWeight: 700 }}>Project Packaging & Templates (WS-04)</h3>
-              <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 16px 0' }}>
+              <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '0 0 16px 0' }}>
                 Export whole automation projects as canonical packages, publish reusable solution templates, and clone projects with full dependency rebinding.
               </p>
             </div>
@@ -751,35 +751,35 @@ export default function IntegrationsStudio({
             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Register New Connector</h3>
             <form onSubmit={handleCreateConnector} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
-                <label htmlFor="conn-name" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Connector Name</label>
+                <label htmlFor="conn-name" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Connector Name</label>
                 <input
                   id="conn-name"
                   required
                   value={newConnName}
                   onChange={(e) => setNewConnName(e.target.value)}
                   placeholder="e.g. Stripe Payments API"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px', gap: 10 }}>
                 <div>
-                  <label htmlFor="conn-slug" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Identifier Slug</label>
+                  <label htmlFor="conn-slug" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Identifier Slug</label>
                   <input
                     id="conn-slug"
                     value={newConnSlug}
                     onChange={(e) => setNewConnSlug(e.target.value)}
                     placeholder="stripe-payments"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                   />
                 </div>
                 <div>
-                  <label htmlFor="conn-type" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Type</label>
+                  <label htmlFor="conn-type" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Type</label>
                   <select
                     id="conn-type"
                     value={newConnType}
                     onChange={(e) => setNewConnType(e.target.value)}
-                    style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                    style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--surface-elevated)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                   >
                     <option value="REST">REST</option>
                     <option value="GRAPHQL">GraphQL</option>
@@ -789,13 +789,13 @@ export default function IntegrationsStudio({
               </div>
 
               <div>
-                <label htmlFor="conn-url" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Base Endpoint URL</label>
+                <label htmlFor="conn-url" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Base Endpoint URL</label>
                 <input
                   id="conn-url"
                   required
                   value={newConnUrl}
                   onChange={(e) => setNewConnUrl(e.target.value)}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
@@ -819,36 +819,36 @@ export default function IntegrationsStudio({
             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Register Governed Tool</h3>
             <form onSubmit={handleCreateTool} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
-                <label htmlFor="tool-name" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Tool Name</label>
+                <label htmlFor="tool-name" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Tool Name</label>
                 <input
                   id="tool-name"
                   required
                   value={newToolName}
                   onChange={(e) => setNewToolName(e.target.value)}
                   placeholder="e.g. Create Charge"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
               <div>
-                <label htmlFor="tool-slug" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Identifier Slug</label>
+                <label htmlFor="tool-slug" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Identifier Slug</label>
                 <input
                   id="tool-slug"
                   value={newToolSlug}
                   onChange={(e) => setNewToolSlug(e.target.value)}
                   placeholder="create-charge"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: 10 }}>
                 <div>
-                  <label htmlFor="tool-method" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Method</label>
+                  <label htmlFor="tool-method" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Method</label>
                   <select
                     id="tool-method"
                     value={newToolMethod}
                     onChange={(e) => setNewToolMethod(e.target.value)}
-                    style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                    style={{ width: '100%', padding: '8px 10px', borderRadius: 6, background: 'var(--surface-elevated)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                   >
                     <option value="GET">GET</option>
                     <option value="POST">POST</option>
@@ -858,13 +858,13 @@ export default function IntegrationsStudio({
                 </div>
 
                 <div>
-                  <label htmlFor="tool-path" style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>Endpoint Path</label>
+                  <label htmlFor="tool-path" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>Endpoint Path</label>
                   <input
                     id="tool-path"
                     required
                     value={newToolPath}
                     onChange={(e) => setNewToolPath(e.target.value)}
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', fontSize: 12 }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: 12 }}
                   />
                 </div>
               </div>

@@ -519,7 +519,7 @@ export default function AccessDirectoryStudio({
                 <tbody>
                   {mappings.map((m) => (
                     <tr key={m.id}>
-                      <td style={{ fontWeight: 800, fontFamily: 'monospace', color: 'var(--primary)' }}>
+                      <td style={{ fontWeight: 800, fontFamily: 'var(--font-mono)', color: 'var(--primary)' }}>
                         {m.idpClaim}
                       </td>
                       <td>

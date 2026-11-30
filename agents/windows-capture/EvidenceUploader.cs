@@ -19,6 +19,7 @@ namespace ArchitectIQ.Capture.Agent
         private Task? _flushTask;
 
         public event Action<string>? LogMessage;
+        public int PendingQueueCount => _eventQueue.Count;
 
         public EvidenceUploader(AgentConfig config)
         {

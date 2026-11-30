@@ -276,14 +276,14 @@ export default function JobsMonitor({
       case 'FAILED':
         return '#f87171'
       case 'CANCELLED':
-        return '#94a3b8'
+        return 'var(--text-secondary)'
       default:
-        return '#cbd5e1'
+        return 'var(--text-primary)'
     }
   }
 
   return (
-    <div className="jobs-monitor-container" style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 120px)', minHeight: 600 }}>
+    <div className="jobs-monitor-container professional-module" style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 120px)', minHeight: 600 }}>
       {/* Top Header */}
       <header
         className="glass"
@@ -297,20 +297,20 @@ export default function JobsMonitor({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <span style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 10, background: 'rgba(96, 152, 255, 0.2)', color: '#6098ff' }}>
+          <span className="module-title-icon" style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 10 }}>
             <Play size={20} />
           </span>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <h2 style={{ fontSize: 17, margin: 0, fontWeight: 700 }}>Jobs & Orchestration Engine</h2>
-              <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 6, background: 'rgba(34, 197, 94, 0.2)', color: '#4ade80', border: '1px solid rgba(34, 197, 94, 0.4)' }}>
+              <span className="module-context-badge" style={{ fontWeight: 700, padding: '2px 8px', borderRadius: 6 }}>
                 DURABLE RUNTIME · ACTIVE
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 3 }}>
               {projects.length > 0 && !propProjectId && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <span style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>PROJECT:</span>
+                  <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>PROJECT:</span>
                   <select
                     aria-label="Select project"
                     value={selectedProjectId || ''}
@@ -318,7 +318,7 @@ export default function JobsMonitor({
                       setSelectedProjectId(e.target.value)
                       setSelectedRun(null)
                     }}
-                    style={{ fontSize: 11, background: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', color: '#cbd5e1', borderRadius: 4, padding: '2px 6px', cursor: 'pointer' }}
+                    style={{ fontSize: 11, background: 'var(--surface-elevated)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', borderRadius: 4, padding: '2px 6px', cursor: 'pointer' }}
                   >
                     {projects.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -328,7 +328,7 @@ export default function JobsMonitor({
                   </select>
                 </div>
               )}
-              <span style={{ fontSize: 11, color: '#94a3b8' }}>
+              <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
                 Queue Depth: <strong>{queues.length}</strong>
               </span>
             </div>
@@ -348,13 +348,13 @@ export default function JobsMonitor({
             </span>
           )}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.03)', padding: '4px 8px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.06)' }}>
-            <Filter size={13} color="#94a3b8" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'var(--bg-element)', padding: '4px 8px', borderRadius: 8, border: '1px solid var(--border-main)' }}>
+            <Filter size={13} color="var(--text-secondary)" />
             <select
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              style={{ background: 'transparent', border: 'none', color: '#cbd5e1', fontSize: 12, cursor: 'pointer' }}
+              style={{ background: 'transparent', border: 'none', color: 'var(--text-primary)', fontSize: 12, cursor: 'pointer' }}
             >
               <option value="ALL">All Statuses</option>
               <option value="RUNNING">Running</option>
@@ -382,13 +382,13 @@ export default function JobsMonitor({
         {/* Left: Execution Runs List */}
         <aside className="glass" style={{ padding: 14, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-            <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+            <h3 style={{ fontSize: 12, margin: 0, textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
               Execution History ({runs.length})
             </h3>
           </div>
 
           {runs.length === 0 ? (
-            <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
+            <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-secondary)', fontSize: 13 }}>
               No execution runs found for this project.
             </div>
           ) : (
@@ -406,9 +406,9 @@ export default function JobsMonitor({
                     gap: 6,
                     padding: 12,
                     borderRadius: 10,
-                    border: isSelected ? '1px solid #6098ff' : '1px solid rgba(255,255,255,0.06)',
-                    background: isSelected ? 'rgba(96, 152, 255, 0.1)' : 'rgba(255,255,255,0.02)',
-                    color: '#f8fafc',
+                    border: isSelected ? '1px solid var(--accent)' : '1px solid var(--border-main)',
+                    background: isSelected ? 'var(--interactive-active)' : 'var(--bg-element)',
+                    color: 'var(--text-primary)',
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.15s',
@@ -433,7 +433,7 @@ export default function JobsMonitor({
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 11, color: '#94a3b8' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 11, color: 'var(--text-secondary)' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                       <Clock size={12} /> {r.duration_ms ? `${r.duration_ms}ms` : '—'}
                     </span>
@@ -451,7 +451,7 @@ export default function JobsMonitor({
           {selectedRun ? (
             <>
               {/* Header Details */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-main)', paddingBottom: 14 }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>Run Detail: {selectedRun.id.slice(0, 8)}</h3>
@@ -469,7 +469,7 @@ export default function JobsMonitor({
                       {selectedRun.status}
                     </span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 12, color: '#94a3b8', marginTop: 4 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>
                     <span>Workflow Version: v{selectedRun.workflow_version}</span>
                     <span>Duration: {selectedRun.duration_ms ? `${selectedRun.duration_ms} ms` : '—'}</span>
                     <span>Retries: {selectedRun.retry_count}</span>
@@ -520,7 +520,7 @@ export default function JobsMonitor({
 
               {/* Step Execution Timeline */}
               <div>
-                <h4 style={{ fontSize: 14, margin: '0 0 12px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+                <h4 style={{ fontSize: 14, margin: '0 0 12px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                   Execution Step Timeline
                 </h4>
                 {selectedRun.steps && selectedRun.steps.length > 0 ? (
@@ -533,8 +533,8 @@ export default function JobsMonitor({
                           style={{
                             padding: 12,
                             borderRadius: 10,
-                            background: 'rgba(255,255,255,0.02)',
-                            border: '1px solid rgba(255,255,255,0.06)',
+                            background: 'var(--bg-element)',
+                            border: '1px solid var(--border-main)',
                             display: 'flex',
                             flexDirection: 'column',
                             gap: 8,
@@ -542,15 +542,15 @@ export default function JobsMonitor({
                         >
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                              <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b' }}>#{idx + 1}</span>
+                              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)' }}>#{idx + 1}</span>
                               <strong style={{ fontSize: 13 }}>{step.node_id}</strong>
-                              <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: 'rgba(255,255,255,0.06)', color: '#94a3b8' }}>
+                              <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: 'var(--bg-element)', color: 'var(--text-secondary)' }}>
                                 {step.node_type}
                               </span>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                               {step.duration_ms !== null && step.duration_ms !== undefined && (
-                                <span style={{ fontSize: 11, color: '#94a3b8' }}>{step.duration_ms} ms</span>
+                                <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{step.duration_ms} ms</span>
                               )}
                               <span
                                 style={{
@@ -576,7 +576,7 @@ export default function JobsMonitor({
                                 borderRadius: 6,
                                 background: 'rgba(0,0,0,0.3)',
                                 fontSize: 11,
-                                color: '#cbd5e1',
+                                color: 'var(--text-primary)',
                                 overflowX: 'auto',
                               }}
                             >
@@ -588,14 +588,14 @@ export default function JobsMonitor({
                     })}
                   </div>
                 ) : (
-                  <p style={{ fontSize: 12, color: '#94a3b8' }}>No individual step logs recorded for this execution.</p>
+                  <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>No individual step logs recorded for this execution.</p>
                 )}
               </div>
 
               {/* Execution Context & Variables */}
               {selectedRun.execution_context && (
                 <div>
-                  <h4 style={{ fontSize: 14, margin: '10px 0 10px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+                  <h4 style={{ fontSize: 14, margin: '10px 0 10px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                     Runtime Context & Variables
                   </h4>
                   <pre
@@ -615,7 +615,7 @@ export default function JobsMonitor({
               )}
             </>
           ) : (
-            <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>
+            <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-secondary)' }}>
               Select an execution run from the list to inspect steps and runtime state.
             </div>
           )}
@@ -637,7 +637,7 @@ export default function JobsMonitor({
         >
           <div className="glass" style={{ width: 440, padding: 22, borderRadius: 16 }}>
             <h3 style={{ margin: '0 0 8px 0', fontSize: 16 }}>Resolve Approval Gate</h3>
-            <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 14px 0' }}>
+            <p style={{ fontSize: 12, color: 'var(--text-secondary)', margin: '0 0 14px 0' }}>
               This workflow run is currently SUSPENDED waiting for human signoff. Approving resumes execution from the pending step.
             </p>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12 }}>
@@ -649,11 +649,11 @@ export default function JobsMonitor({
                 value={resumeNotes}
                 onChange={(e) => setResumeNotes(e.target.value)}
                 style={{
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'var(--bg-element)',
+                  border: '1px solid var(--border-main)',
                   borderRadius: 8,
                   padding: 8,
-                  color: '#f8fafc',
+                  color: 'var(--text-primary)',
                 }}
               />
             </label>

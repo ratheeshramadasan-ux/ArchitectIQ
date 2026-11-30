@@ -2,8 +2,9 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import App from './App'
 
-describe('App Sidebar Menu — Collapse/Expand Groups & Icon Rail', () => {
+describe('App Sidebar Menu — Canonical Navigation V5.0 & Icon Rail', () => {
   beforeEach(() => {
+    localStorage.clear()
     sessionStorage.setItem('architectiq.native.session.v1', JSON.stringify({ token: 'mock-token', tenant: 'Citibank' }))
     globalThis.fetch = vi.fn().mockImplementation((url: string) => {
       if (typeof url === 'string' && url.includes('/api/v1/me/tenants')) {
@@ -39,7 +40,7 @@ describe('App Sidebar Menu — Collapse/Expand Groups & Icon Rail', () => {
     }) as any
   })
 
-  it('renders sidebar navigation with collapsible groups and horizontal scroll container', async () => {
+  it('renders canonical 8 primary groups with collapsible headers and count badges', async () => {
     const { container } = render(<App />)
 
     await waitFor(() => {
@@ -49,30 +50,30 @@ describe('App Sidebar Menu — Collapse/Expand Groups & Icon Rail', () => {
     const navScroll = container.querySelector('.sidebar-nav-scroll')
     expect(navScroll).toBeDefined()
 
-    expect(screen.getByTitle('Collapse DESIGN STUDIOS')).toBeDefined()
+    expect(screen.getByTitle('Collapse DESIGN & DEVELOPMENT')).toBeDefined()
     expect(screen.getByTitle('Collapse DEPLOYMENT & RELEASES')).toBeDefined()
     expect(screen.getByTitle('Collapse OPERATIONS & ORCHESTRATION')).toBeDefined()
-    expect(screen.getByTitle('Collapse MONITORING & SUPPORT')).toBeDefined()
+    expect(screen.getByTitle('Collapse MONITORING & ANALYTICS')).toBeDefined()
     expect(screen.getByTitle('Collapse ADMINISTRATION')).toBeDefined()
-    expect(screen.getByTitle('Collapse SECURITY & GOVERNANCE')).toBeDefined()
+    expect(screen.getByTitle('Collapse GOVERNANCE & SECURITY')).toBeDefined()
     expect(screen.getByTitle('Collapse PLATFORM MANAGEMENT')).toBeDefined()
   })
 
-  it('collapses and expands DESIGN STUDIOS, DEPLOYMENT & RELEASES, and OPERATIONS & ORCHESTRATION', async () => {
+  it('collapses and expands DESIGN & DEVELOPMENT, DEPLOYMENT & RELEASES, and OPERATIONS & ORCHESTRATION', async () => {
     render(<App />)
 
     await waitFor(() => {
-      expect(screen.getByTitle('Collapse DESIGN STUDIOS')).toBeDefined()
+      expect(screen.getByTitle('Collapse DESIGN & DEVELOPMENT')).toBeDefined()
     })
 
     expect(screen.getByRole('button', { name: /^Flow Studio$/i })).toBeDefined()
 
-    const studioHeaderBtn = screen.getByTitle('Collapse DESIGN STUDIOS')
+    const studioHeaderBtn = screen.getByTitle('Collapse DESIGN & DEVELOPMENT')
     fireEvent.click(studioHeaderBtn)
 
     expect(screen.queryByRole('button', { name: /^Flow Studio$/i })).toBeNull()
 
-    const expandStudioBtn = screen.getByTitle('Expand DESIGN STUDIOS')
+    const expandStudioBtn = screen.getByTitle('Expand DESIGN & DEVELOPMENT')
     fireEvent.click(expandStudioBtn)
     expect(screen.getByRole('button', { name: /^Flow Studio$/i })).toBeDefined()
 
@@ -87,22 +88,43 @@ describe('App Sidebar Menu — Collapse/Expand Groups & Icon Rail', () => {
     expect(screen.queryByRole('button', { name: /^Execution Center$/i })).toBeNull()
   })
 
-  it('collapses Menu Bar into icon rail and expands back', async () => {
+  it('filters destinations in-place using the compact navigation search bar', async () => {
+    render(<App />)
+
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText('Search 51 destinations...')).toBeDefined()
+    })
+
+    const searchInput = screen.getByPlaceholderText('Search 51 destinations...')
+    fireEvent.change(searchInput, { target: { value: 'temporal' } })
+
+    // Execution Center should match keyword temporal
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /^Execution Center/i })).toBeDefined()
+    })
+
+    // Clear search
+    const clearBtn = screen.getByTitle('Clear search')
+    fireEvent.click(clearBtn)
+    expect(searchInput).toHaveValue('')
+  })
+
+  it('collapses Menu Bar into icon rail and expands back with single icon control', async () => {
     const { container } = render(<App />)
 
     await waitFor(() => {
-      expect(screen.getAllByTitle('Collapse Menu Bar into Icons').length).toBeGreaterThanOrEqual(1)
+      expect(screen.getAllByTitle('Collapse sidebar').length).toBeGreaterThanOrEqual(1)
     })
 
     const aside = container.querySelector('aside.nextgen-sidebar')
     expect(aside?.classList.contains('collapsed')).toBe(false)
 
-    const toggleBtns = screen.getAllByTitle('Collapse Menu Bar into Icons')
+    const toggleBtns = screen.getAllByTitle('Collapse sidebar')
     fireEvent.click(toggleBtns[0])
 
     expect(aside?.classList.contains('collapsed')).toBe(true)
 
-    const expandBtns = screen.getAllByTitle('Expand Menu Bar')
+    const expandBtns = screen.getAllByTitle('Expand sidebar')
     fireEvent.click(expandBtns[0])
     expect(aside?.classList.contains('collapsed')).toBe(false)
   })

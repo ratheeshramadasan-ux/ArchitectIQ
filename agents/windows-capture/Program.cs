@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
@@ -16,103 +18,198 @@ namespace ArchitectIQ.Capture.Agent
         [STAThread]
         public static void Main(string[] args)
         {
-            Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-
-            Console.WriteLine("=========================================================");
-            Console.WriteLine("  ArchitectIQ Windows Process Capture Agent (PCA-01)");
-            Console.WriteLine("  Governed Process Intelligence & Native Capture Runtime");
-            Console.WriteLine("=========================================================");
-
-            var config = LoadOrCreateConfig();
-
-            // Check if enrollment is needed
-            var enrollmentClient = new EnrollmentClient(config.ServerUrl);
-            enrollmentClient.LogMessage += Console.WriteLine;
-
-            if (enrollmentClient.TryLoadStoredToken(out var token, out var agentId, out var tenantId))
+            // Configure crash resilience and logging
+            AppDomain.CurrentDomain.UnhandledException += (s, e) =>
             {
-                config.PairingToken = token;
-                if (agentId.HasValue) config.AgentId = agentId;
-                if (tenantId.HasValue) config.TenantId = tenantId.Value;
-                Console.WriteLine($"[PCS Agent] Device authenticated for Tenant: {config.TenantId}");
-            }
-            else
+                string msg = e.ExceptionObject?.ToString() ?? "Unknown unhandled exception";
+                Log("FATAL_CRASH", msg);
+                MessageBox.Show(
+                    $"ArchitectIQ Process Capture Agent encountered an unhandled exception:\n\n{msg}\n\nLog file written to: {GetLogFilePath()}",
+                    "ArchitectIQ Process Capture - Critical Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            };
+
+            Application.ThreadException += (s, e) =>
             {
-                Console.WriteLine("[PCS Agent] Device not yet enrolled. Starting RFC 8628 activation flow...");
-                var enrollTask = Task.Run(async () =>
+                Log("UI_EXCEPTION", e.Exception.ToString());
+                MessageBox.Show(
+                    $"ArchitectIQ UI error:\n\n{e.Exception.Message}",
+                    "ArchitectIQ UI Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            };
+
+            TaskScheduler.UnobservedTaskException += (s, e) =>
+            {
+                Log("ASYNC_EXCEPTION", e.Exception.ToString());
+                e.SetObserved();
+            };
+
+            try
+            {
+                Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+
+                Log("STARTUP", $"ArchitectIQ Process Capture Agent starting. Args: {string.Join(" ", args)}");
+
+                var config = LoadOrCreateConfig();
+
+                bool startMinimized = args.Any(a =>
+                    a.Equals("--tray", StringComparison.OrdinalIgnoreCase) ||
+                    a.Equals("/tray", StringComparison.OrdinalIgnoreCase) ||
+                    a.Equals("-tray", StringComparison.OrdinalIgnoreCase));
+
+                var offlineBuffer = new OfflineBuffer();
+                offlineBuffer.LogMessage += msg => Log("BUFFER", msg);
+
+                using var uploader = new EvidenceUploader(config);
+                uploader.LogMessage += msg => Log("UPLOADER", msg);
+                uploader.Start();
+
+                using var recorder = new AutomationRecorder(uploader);
+                recorder.LogMessage += msg => Log("RECORDER", msg);
+
+                var banner = new ConsentBanner(recorder);
+                banner.StopRequested += () =>
                 {
-                    var res = await enrollmentClient.StartInteractiveEnrollmentAsync(
-                        config.AgentHostname,
-                        config.HardwareFingerprint ?? "hw_unknown");
+                    recorder.Stop();
+                    banner.HideBanner();
+                    Log("BANNER", "Operator manually terminated recording from sticky banner.");
+                };
 
-                    if (res != null)
+                recorder.RecordingStateChanged += isRecording =>
+                {
+                    banner.Invoke((MethodInvoker)delegate
                     {
-                        config.PairingToken = res.access_token;
-                        if (Guid.TryParse(res.agent_id, out var aid)) config.AgentId = aid;
-                        if (Guid.TryParse(res.tenant_id, out var tid)) config.TenantId = tid;
-                    }
-                });
-                enrollTask.Wait();
-            }
+                        if (isRecording)
+                            banner.ShowBanner();
+                        else
+                            banner.HideBanner();
+                    });
+                };
 
-            var offlineBuffer = new OfflineBuffer();
-            offlineBuffer.LogMessage += Console.WriteLine;
+                // Check or initiate enrollment in the background without blocking the UI
+                var enrollmentClient = new EnrollmentClient(config.ServerUrl);
+                enrollmentClient.LogMessage += msg => Log("ENROLLMENT", msg);
 
-            using var uploader = new EvidenceUploader(config);
-            uploader.LogMessage += Console.WriteLine;
-            uploader.Start();
-
-            using var recorder = new AutomationRecorder(uploader);
-            recorder.LogMessage += Console.WriteLine;
-
-            var banner = new ConsentBanner(recorder);
-            banner.StopRequested += () =>
-            {
-                recorder.Stop();
-                banner.HideBanner();
-                Console.WriteLine("[PCS Agent] Operator manually terminated recording from sticky banner.");
-            };
-
-            recorder.RecordingStateChanged += isRecording =>
-            {
-                banner.Invoke((MethodInvoker)delegate
+                if (enrollmentClient.TryLoadStoredToken(out var token, out var agentId, out var tenantId))
                 {
-                    if (isRecording)
-                        banner.ShowBanner();
-                    else
-                        banner.HideBanner();
-                });
-            };
+                    config.PairingToken = token;
+                    if (agentId.HasValue) config.AgentId = agentId;
+                    if (tenantId.HasValue) config.TenantId = tenantId.Value;
+                    Log("AUTH", $"Device authenticated for Tenant: {config.TenantId} (Agent ID: {config.AgentId})");
+                }
+                else
+                {
+                    Log("AUTH", "Device not yet enrolled. Starting background device authorization listener...");
+                    Task.Run(async () =>
+                    {
+                        try
+                        {
+                            var res = await enrollmentClient.StartInteractiveEnrollmentAsync(
+                                config.AgentHostname,
+                                config.HardwareFingerprint ?? "hw_unknown");
 
-            // Start background heartbeat loop
-            var cts = new CancellationTokenSource();
-            Task.Run(() => HeartbeatLoopAsync(config, recorder, uploader, banner, cts.Token));
+                            if (res != null)
+                            {
+                                config.PairingToken = res.access_token;
+                                if (Guid.TryParse(res.agent_id, out var aid)) config.AgentId = aid;
+                                if (Guid.TryParse(res.tenant_id, out var tid)) config.TenantId = tid;
+                                uploader.UpdateToken(res.access_token);
+                                Log("AUTH", $"Enrollment completed successfully. Agent ID: {config.AgentId}");
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log("ENROLL_TASK_ERR", ex.ToString());
+                        }
+                    });
+                }
 
-            // Run with System Tray Application Context
-            var trayContext = new TrayApplicationContext(recorder, config);
-            Application.Run(trayContext);
+                // Start background heartbeat loop
+                var cts = new CancellationTokenSource();
+                Task.Run(() => HeartbeatLoopAsync(config, recorder, uploader, banner, cts.Token));
 
-            cts.Cancel();
+                // Initialize Primary Desktop GUI Window
+                var mainForm = new AgentControlCenterForm(recorder, uploader, enrollmentClient, config);
+                if (startMinimized)
+                {
+                    mainForm.WindowState = FormWindowState.Minimized;
+                    mainForm.ShowInTaskbar = false;
+                    mainForm.Hide();
+                }
+                else
+                {
+                    mainForm.WindowState = FormWindowState.Normal;
+                    mainForm.ShowInTaskbar = true;
+                    mainForm.Show();
+                    mainForm.BringToFront();
+                    mainForm.Activate();
+                }
+
+                Application.Run(mainForm);
+
+                cts.Cancel();
+                Log("SHUTDOWN", "ArchitectIQ Process Capture Agent terminated cleanly.");
+            }
+            catch (Exception ex)
+            {
+                Log("FATAL_MAIN", ex.ToString());
+                MessageBox.Show(
+                    $"Failed to start ArchitectIQ Process Capture Agent:\n\n{ex.Message}\n\nDetails logged to:\n{GetLogFilePath()}",
+                    "ArchitectIQ Startup Failure",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private static string GetLogFilePath()
+        {
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArchitectIQ", "ProcessCaptureAgent");
+            Directory.CreateDirectory(dir);
+            return Path.Combine(dir, "agent.log");
+        }
+
+        private static void Log(string tag, string message)
+        {
+            try
+            {
+                string path = GetLogFilePath();
+                string line = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff}] [{tag}] {message}";
+                Console.WriteLine(line);
+                File.AppendAllText(path, line + Environment.NewLine);
+            }
+            catch { }
         }
 
         private static AgentConfig LoadOrCreateConfig()
         {
-            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "agent-config.json");
+            string configDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArchitectIQ", "ProcessCaptureAgent");
+            Directory.CreateDirectory(configDir);
+            string configPath = Path.Combine(configDir, "agent-config.json");
+
             AgentConfig config;
 
             if (File.Exists(configPath))
             {
-                string json = File.ReadAllText(configPath);
-                config = JsonSerializer.Deserialize<AgentConfig>(json) ?? new AgentConfig();
+                try
+                {
+                    string json = File.ReadAllText(configPath);
+                    config = JsonSerializer.Deserialize<AgentConfig>(json) ?? new AgentConfig();
+                }
+                catch
+                {
+                    config = new AgentConfig();
+                }
             }
             else
             {
                 config = new AgentConfig
                 {
                     ServerUrl = "http://localhost:8000",
-                    TenantId = Guid.Empty, // Populated during enrollment
+                    TenantId = Guid.Empty,
                     HardwareFingerprint = GenerateHardwareFingerprint(),
                 };
                 File.WriteAllText(configPath, JsonSerializer.Serialize(config, new JsonSerializerOptions { WriteIndented = true }));
@@ -153,7 +250,7 @@ namespace ArchitectIQ.Capture.Agent
                         var req = new AgentHeartbeatRequest
                         {
                             AgentId = config.AgentId.Value,
-                            PairingToken = config.PairingToken ?? string.Empty,
+                            PairingToken = config.PairingToken,
                             Status = "ONLINE",
                             ActiveSessionId = recorder.CurrentSessionId,
                         };
@@ -169,7 +266,6 @@ namespace ArchitectIQ.Capture.Agent
                             var respJson = await resp.Content.ReadAsStringAsync(ct);
                             var ack = JsonSerializer.Deserialize<AgentHeartbeatResponse>(respJson);
 
-                            // Handle remote control command dispatch from ArchitectIQ
                             if (ack?.Command == "START" && ack.Session != null)
                             {
                                 recorder.StartSession(
@@ -192,12 +288,9 @@ namespace ArchitectIQ.Capture.Agent
                         }
                     }
                 }
-                catch (Exception ex)
-                {
-                    // Fail-silent in background loop
-                }
+                catch { }
 
-                await Task.Delay(5000, ct);
+                await Task.Delay(TimeSpan.FromSeconds(5), ct);
             }
         }
     }

@@ -23,27 +23,12 @@ from sqlalchemy.orm import Session
 from authentication import get_authorized_tenant_db
 from project_rbac import require_project_capability
 from models import WorkflowDefinition, WorkflowVersion, Project, AiModelRoute
+from flow_studio_v4 import ALL_VALID_NODE_TYPES, TRIGGER_NODE_TYPES, compile_workflow_graph, emit_typed_event
 
 router = APIRouter(tags=["Workflow Designer"])
 Db = Annotated[Session, Depends(get_authorized_tenant_db)]
 
-NODE_TYPES = {
-    "TRIGGER",
-    "ACTION",
-    "DECISION",
-    "AI_AGENT",
-    "APPROVAL",
-    "INTEGRATION",
-    "DOCUMENT_AI",
-    "RULE",
-    "NOTIFICATION",
-    "TERMINAL",
-    "MCP_TOOL",
-    "PARALLEL_SPLIT",
-    "TRY_CATCH",
-    "FOR_EACH",
-    "DELAY",
-}
+NODE_TYPES = ALL_VALID_NODE_TYPES
 
 
 # ==============================================================================
@@ -63,6 +48,10 @@ class WorkflowNode(BaseModel):
     position: NodePosition = Field(default_factory=lambda: NodePosition(x=100.0, y=100.0))
     inputs: list[str] = Field(default_factory=list)
     outputs: list[str] = Field(default_factory=list)
+    comments: list[dict[str, Any]] = Field(default_factory=list)
+    comment: str | None = None
+    data: dict[str, Any] = Field(default_factory=dict)
+    model_config = {"extra": "allow"}
 
 
 class WorkflowEdge(BaseModel):
@@ -72,12 +61,16 @@ class WorkflowEdge(BaseModel):
     sourceHandle: str | None = None
     targetHandle: str | None = None
     label: str | None = None
+    data: dict[str, Any] = Field(default_factory=dict)
+    model_config = {"extra": "allow"}
 
 
 class WorkflowVariable(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
-    type: str = Field(default="string", description="string, number, boolean, json")
+    type: str = Field(default="string", description="string, number, boolean, json, SECRET_REF, etc.")
+    scope: str = Field(default="WORKFLOW", description="WORKFLOW, NODE, ENVIRONMENT")
     default_value: Any = None
+    secret_ref: str | None = None
     is_secret: bool = False
     description: str | None = None
 
@@ -86,7 +79,9 @@ class WorkflowDefinitionSchema(BaseModel):
     nodes: list[WorkflowNode] = Field(default_factory=list)
     edges: list[WorkflowEdge] = Field(default_factory=list)
     variables: list[WorkflowVariable] = Field(default_factory=list)
+    comments: list[dict[str, Any]] = Field(default_factory=list)
     metadata: dict[str, Any] = Field(default_factory=dict)
+    model_config = {"extra": "allow"}
 
 
 class WorkflowCreateIn(BaseModel):
@@ -136,7 +131,7 @@ def validate_workflow_graph(definition: dict[str, Any]) -> dict[str, Any]:
             warnings.append(f"Node {nid} has non-standard type '{ntype}'")
 
     # Rule 1: Must have at least one node and one TRIGGER
-    trigger_nodes = [nid for nid, ntype in node_types.items() if ntype == "TRIGGER"]
+    trigger_nodes = [nid for nid, ntype in node_types.items() if ntype in TRIGGER_NODE_TYPES]
     if not nodes:
         errors.append("Workflow must contain at least one node")
     elif not trigger_nodes:
@@ -162,7 +157,7 @@ def validate_workflow_graph(definition: dict[str, Any]) -> dict[str, Any]:
 
     # Rule 3: Reachability (Non-trigger nodes should have incoming edges)
     for nid, ntype in node_types.items():
-        if ntype != "TRIGGER" and not incoming_edges[nid]:
+        if ntype not in TRIGGER_NODE_TYPES and not incoming_edges[nid]:
             warnings.append(f"Node '{nid}' ({ntype}) is disconnected (no incoming transitions)")
 
     # Rule 4: Variable names validation
@@ -174,6 +169,98 @@ def validate_workflow_graph(definition: dict[str, Any]) -> dict[str, Any]:
         if vname in var_names:
             errors.append(f"Duplicate variable declaration: '{vname}'")
         var_names.add(vname)
+
+    # Rule 5: Universal Policy & Constraint Enforcement (Mandatory & Constrained tiers)
+    canvas_props = (definition.get("metadata") or {}).get("canvas_properties") or definition.get("canvas_properties") or {}
+
+    # 5.1 Mandatory Security Locks (L1 Organization)
+    if canvas_props.get("sensitive_data_redaction") is False:
+        errors.append("Mandatory security policy violation: sensitive_data_redaction cannot be disabled (L1 Organization Policy)")
+
+    # 5.2 Canvas-level Constraint Boundaries
+    if "max_retry_attempts" in canvas_props:
+        try:
+            m_retries = int(canvas_props["max_retry_attempts"])
+            if m_retries < 0 or m_retries > 5:
+                errors.append(f"Policy constraint violation: Canvas 'max_retry_attempts' must be between 0 and 5 (got {m_retries})")
+        except (ValueError, TypeError):
+            errors.append("Invalid 'max_retry_attempts': must be an integer")
+
+    if "default_activity_timeout" in canvas_props:
+        try:
+            m_timeout = int(canvas_props["default_activity_timeout"])
+            if m_timeout < 5 or m_timeout > 300:
+                errors.append(f"Policy constraint violation: Canvas 'default_activity_timeout' must be between 5 and 300 (got {m_timeout})")
+        except (ValueError, TypeError):
+            errors.append("Invalid 'default_activity_timeout': must be an integer")
+
+    # 5.3 Activity-level Overrides Validation
+    for node in nodes:
+        nid = node.get("id", "")
+        n_cfg = (node.get("data") or {}).get("config") or node.get("config") or {}
+        n_overrides = (n_cfg.get("inheritanceOverrides") or {}) if isinstance(n_cfg, dict) else {}
+
+        # Check mandatory override attempts
+        if n_cfg.get("sensitive_data_redaction") is False or n_overrides.get("sensitive_data_redaction") is False:
+            errors.append(f"Node '{nid}' violates mandatory security policy: sensitive_data_redaction cannot be disabled")
+
+        # Check constrained retry attempts
+        node_retry = n_cfg.get("max_attempts") or n_cfg.get("max_retry_attempts") or n_overrides.get("max_retry_attempts")
+        if node_retry is not None:
+            try:
+                nr = int(node_retry)
+                if nr < 0 or nr > 5:
+                    errors.append(f"Node '{nid}' violates policy constraints: 'max_retry_attempts' must be between 0 and 5 (got {nr})")
+            except (ValueError, TypeError):
+                errors.append(f"Node '{nid}' has invalid 'max_retry_attempts'")
+
+        # Check constrained timeout
+        node_timeout = n_cfg.get("timeout_seconds") or n_overrides.get("timeout_seconds")
+        if node_timeout is not None:
+            try:
+                nt = int(node_timeout)
+                if nt < 5 or nt > 300:
+                    errors.append(f"Node '{nid}' violates policy constraints: 'timeout_seconds' must be between 5 and 300 (got {nt})")
+            except (ValueError, TypeError):
+                errors.append(f"Node '{nid}' has invalid 'timeout_seconds'")
+
+    # Rule 6: Canonical Scope Ownership & Containment Integrity
+    # Validates parentContainerId, regionId, circular containment, and boundary isolation
+    for node in nodes:
+        nid = node.get("id", "")
+        p_id = (node.get("data") or {}).get("parentContainerId") or node.get("parentContainerId")
+        if p_id and p_id != "root":
+            # 6.1 Orphan check: parent container must exist in graph
+            if p_id not in node_ids:
+                errors.append(f"Node '{nid}' references non-existent parent container '{p_id}'")
+            else:
+                # 6.2 Circular containment check
+                curr_ancestor = p_id
+                visited_ancestors = {nid}
+                while curr_ancestor and curr_ancestor != "root":
+                    if curr_ancestor in visited_ancestors:
+                        errors.append(f"Circular scope containment detected: '{nid}' is contained within its own descendant chain via '{curr_ancestor}'")
+                        break
+                    visited_ancestors.add(curr_ancestor)
+                    p_node = next((n for n in nodes if n.get("id") == curr_ancestor), None)
+                    if p_node:
+                        curr_ancestor = (p_node.get("data") or {}).get("parentContainerId") or p_node.get("parentContainerId")
+                    else:
+                        break
+
+                # 6.3 Region membership validation for multi-region scopes
+                parent_node = next((n for n in nodes if n.get("id") == p_id), None)
+                if parent_node:
+                    parent_type = str((parent_node.get("data") or {}).get("nodeType") or parent_node.get("type", "")).upper()
+                    region = (node.get("data") or {}).get("regionId") or (node.get("data") or {}).get("region") or node.get("regionId") or node.get("region")
+                    if "TRY_CATCH" in parent_type and region:
+                        valid_try_catch_regions = {"TRY", "CATCH", "FINALLY"}
+                        if str(region).upper() not in valid_try_catch_regions:
+                            errors.append(f"Node '{nid}' has invalid region '{region}' for Try / Catch Scope '{p_id}' (Must be TRY, CATCH, or FINALLY)")
+                    elif "RETRY" in parent_type and region:
+                        valid_retry_regions = {"ACTION", "CONDITION"}
+                        if str(region).upper() not in valid_retry_regions:
+                            warnings.append(f"Node '{nid}' has non-standard region '{region}' for Retry Scope '{p_id}'")
 
     return {
         "is_valid": len(errors) == 0,
@@ -462,6 +549,12 @@ def save_workflow_draft(
     db.flush()
 
     validation = validate_workflow_graph(def_dict)
+    mandatory_errors = [e for e in validation.get("errors", []) if "mandatory security policy" in e.lower()]
+    if mandatory_errors:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail={"message": "Draft rejected: Violates mandatory organization security policies", "errors": mandatory_errors},
+        )
 
     return {
         "id": str(wf.id),
@@ -538,6 +631,13 @@ def publish_workflow(
     if not ver:
         raise HTTPException(status_code=400, detail="No version found to publish")
 
+    # FS-15 Gate: Unreviewed Process Capture flows cannot be published directly to production
+    if (ver.definition or {}).get("metadata", {}).get("capture_review_required") is True:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Cannot publish Process Capture workflow before human designer review is approved",
+        )
+
     # Graph must be valid before publishing
     val = validate_workflow_graph(ver.definition)
     if not val["is_valid"]:
@@ -546,17 +646,42 @@ def publish_workflow(
             detail={"message": "Cannot publish invalid workflow graph", "errors": val["errors"]},
         )
 
+    compiled = compile_workflow_graph(
+        db=db,
+        tenant_id=tenant_id,
+        workflow_id=wf.id,
+        version=ver.version,
+        definition=ver.definition,
+        actor_id=actor_id,
+        persist=True,
+    )
+    if not compiled["is_valid"]:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail={"message": "Compiler rejected workflow graph", "diagnostics": compiled["diagnostics"]},
+        )
+
     ver.status = "PUBLISHED"
     ver.change_summary = body.change_summary
     wf.status = "PUBLISHED"
     wf.updated_at = datetime.now(UTC)
     db.flush()
 
+    emit_typed_event(
+        db,
+        tenant_id,
+        "flow.published",
+        {"workflow_id": str(wf.id), "version": ver.version, "plan_sha256": compiled["plan_sha256"]},
+        wf.id,
+    )
+
     return {
         "id": str(wf.id),
         "version": ver.version,
         "status": ver.status,
         "change_summary": ver.change_summary,
+        "plan_sha256": compiled["plan_sha256"],
+        "signature": compiled["signature"],
         "published_at": wf.updated_at.isoformat(),
     }
 
@@ -593,6 +718,7 @@ def list_workflow_versions(
             "version": v.version,
             "status": v.status,
             "change_summary": v.change_summary,
+            "definition": v.definition,
             "created_at": v.created_at.isoformat(),
         }
         for v in versions

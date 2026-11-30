@@ -249,7 +249,7 @@ export default function ApprovalsInbox({
       case 'LOW':
         return '#3b82f6'
       default:
-        return '#94a3b8'
+        return 'var(--text-secondary)'
     }
   }
 
@@ -286,8 +286,8 @@ export default function ApprovalsInbox({
                   onClick={() => setActiveTab('Inbox')}
                   style={{
                     border: 'none',
-                    background: activeTab === 'Inbox' ? 'rgba(255,255,255,0.1)' : 'transparent',
-                    color: activeTab === 'Inbox' ? '#f8fafc' : '#94a3b8',
+                    background: activeTab === 'Inbox' ? 'var(--interactive-active)' : 'transparent',
+                    color: activeTab === 'Inbox' ? 'var(--text-primary)' : 'var(--text-secondary)',
                     padding: '3px 9px',
                     borderRadius: 6,
                     fontSize: 12,
@@ -302,8 +302,8 @@ export default function ApprovalsInbox({
                   onClick={() => setActiveTab('Rules')}
                   style={{
                     border: 'none',
-                    background: activeTab === 'Rules' ? 'rgba(255,255,255,0.1)' : 'transparent',
-                    color: activeTab === 'Rules' ? '#f8fafc' : '#94a3b8',
+                    background: activeTab === 'Rules' ? 'var(--interactive-active)' : 'transparent',
+                    color: activeTab === 'Rules' ? 'var(--text-primary)' : 'var(--text-secondary)',
                     padding: '3px 9px',
                     borderRadius: 6,
                     fontSize: 12,
@@ -317,7 +317,7 @@ export default function ApprovalsInbox({
 
               {projects.length > 0 && !propProjectId && activeTab === 'Rules' && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <span style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>PROJECT:</span>
+                  <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>PROJECT:</span>
                   <select
                     aria-label="Select project"
                     value={selectedProjectId || ''}
@@ -325,7 +325,7 @@ export default function ApprovalsInbox({
                       setSelectedProjectId(e.target.value)
                       setSelectedRule(null)
                     }}
-                    style={{ fontSize: 11, background: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', color: '#cbd5e1', borderRadius: 4, padding: '2px 6px', cursor: 'pointer' }}
+                    style={{ fontSize: 11, background: 'var(--surface-elevated)', border: '1px solid var(--border-main)', color: 'var(--text-primary)', borderRadius: 4, padding: '2px 6px', cursor: 'pointer' }}
                   >
                     {projects.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -353,13 +353,13 @@ export default function ApprovalsInbox({
           )}
 
           {activeTab === 'Inbox' && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.03)', padding: '4px 8px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.06)' }}>
-              <Filter size={13} color="#94a3b8" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'var(--bg-element)', padding: '4px 8px', borderRadius: 8, border: '1px solid var(--border-main)' }}>
+              <Filter size={13} color="var(--text-secondary)" />
               <select
                 aria-label="Filter tasks by status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                style={{ background: 'transparent', border: 'none', color: '#cbd5e1', fontSize: 12, cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: 'var(--text-primary)', fontSize: 12, cursor: 'pointer' }}
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PENDING">Pending Only</option>
@@ -386,12 +386,12 @@ export default function ApprovalsInbox({
         <div style={{ display: 'grid', gridTemplateColumns: '400px 1fr', gap: 14, flex: 1, minHeight: 0 }}>
           {/* Left Tasks List */}
           <aside className="glass" style={{ padding: 14, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <h3 style={{ fontSize: 12, margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+            <h3 style={{ fontSize: 12, margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
               Pending Tasks ({tasks.length})
             </h3>
 
             {tasks.length === 0 ? (
-              <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
+              <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-secondary)', fontSize: 13 }}>
                 No approval tasks in this inbox view.
               </div>
             ) : (
@@ -409,9 +409,9 @@ export default function ApprovalsInbox({
                       gap: 6,
                       padding: 12,
                       borderRadius: 10,
-                      border: isSelected ? '1px solid #fde047' : '1px solid rgba(255,255,255,0.06)',
-                      background: isSelected ? 'rgba(234, 179, 8, 0.1)' : 'rgba(255,255,255,0.02)',
-                      color: '#f8fafc',
+                      border: isSelected ? '1px solid #fde047' : '1px solid var(--border-main)',
+                      background: isSelected ? 'rgba(234, 179, 8, 0.1)' : 'var(--bg-element)',
+                      color: 'var(--text-primary)',
                       cursor: 'pointer',
                       textAlign: 'left',
                       transition: 'all 0.15s',
@@ -434,7 +434,7 @@ export default function ApprovalsInbox({
                       </span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 11, color: '#94a3b8' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 11, color: 'var(--text-secondary)' }}>
                       <span>Role: {task.required_role}</span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                         <Clock size={11} /> {new Date(task.created_at).toLocaleDateString()}
@@ -450,7 +450,7 @@ export default function ApprovalsInbox({
           <main className="glass" style={{ padding: 18, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
             {selectedTask ? (
               <>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 14 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-main)', paddingBottom: 14 }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>{selectedTask.title}</h3>
@@ -468,7 +468,7 @@ export default function ApprovalsInbox({
                       </span>
                     </div>
                     {selectedTask.description && (
-                      <p style={{ margin: '6px 0 0 0', fontSize: 13, color: '#94a3b8' }}>{selectedTask.description}</p>
+                      <p style={{ margin: '6px 0 0 0', fontSize: 13, color: 'var(--text-secondary)' }}>{selectedTask.description}</p>
                     )}
                   </div>
 
@@ -497,16 +497,16 @@ export default function ApprovalsInbox({
 
                 {/* Audit & Linked Run details */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
-                  <div style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <small style={{ color: '#64748b', fontSize: 11 }}>Required Authority</small>
+                  <div style={{ padding: 10, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                    <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>Required Authority</small>
                     <div style={{ fontWeight: 600, fontSize: 13, marginTop: 2 }}>{selectedTask.required_role}</div>
                   </div>
-                  <div style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <small style={{ color: '#64748b', fontSize: 11 }}>Linked Workflow Run</small>
+                  <div style={{ padding: 10, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                    <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>Linked Workflow Run</small>
                     <div style={{ fontWeight: 600, fontSize: 13, marginTop: 2 }}>{selectedTask.run_id ? selectedTask.run_id.slice(0, 8) : 'Standalone'}</div>
                   </div>
-                  <div style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <small style={{ color: '#64748b', fontSize: 11 }}>SLA Target</small>
+                  <div style={{ padding: 10, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                    <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>SLA Target</small>
                     <div style={{ fontWeight: 600, fontSize: 13, marginTop: 2 }}>
                       {selectedTask.sla_deadline ? new Date(selectedTask.sla_deadline).toLocaleTimeString() : 'Standard'}
                     </div>
@@ -515,7 +515,7 @@ export default function ApprovalsInbox({
 
                 {/* Task Context Payload */}
                 <div>
-                  <h4 style={{ fontSize: 13, margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+                  <h4 style={{ fontSize: 13, margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                     Request Data Payload
                   </h4>
                   <pre
@@ -535,19 +535,19 @@ export default function ApprovalsInbox({
 
                 {/* Resolution Audit if completed */}
                 {selectedTask.resolved_at && (
-                  <div style={{ padding: 12, borderRadius: 8, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <h4 style={{ fontSize: 13, margin: '0 0 6px 0', color: '#94a3b8' }}>Resolution Audit Trail</h4>
-                    <p style={{ margin: 0, fontSize: 12, color: '#cbd5e1' }}>
+                  <div style={{ padding: 12, borderRadius: 8, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
+                    <h4 style={{ fontSize: 13, margin: '0 0 6px 0', color: 'var(--text-secondary)' }}>Resolution Audit Trail</h4>
+                    <p style={{ margin: 0, fontSize: 12, color: 'var(--text-primary)' }}>
                       <strong>Notes:</strong> {selectedTask.resolution_notes || 'No resolution notes entered'}
                     </p>
-                    <small style={{ color: '#64748b', fontSize: 11, display: 'block', marginTop: 4 }}>
+                    <small style={{ color: 'var(--text-muted)', fontSize: 11, display: 'block', marginTop: 4 }}>
                       Resolved at {new Date(selectedTask.resolved_at).toLocaleString()}
                     </small>
                   </div>
                 )}
               </>
             ) : (
-              <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>
+              <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-secondary)' }}>
                 Select an approval task to view details and action resolution.
               </div>
             )}
@@ -558,11 +558,11 @@ export default function ApprovalsInbox({
         <div style={{ display: 'grid', gridTemplateColumns: '380px 1fr', gap: 14, flex: 1, minHeight: 0 }}>
           {/* Rules List */}
           <aside className="glass" style={{ padding: 14, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <h3 style={{ fontSize: 12, margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+            <h3 style={{ fontSize: 12, margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
               Decision Tables ({rules.length})
             </h3>
             {rules.length === 0 ? (
-              <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
+              <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-secondary)', fontSize: 13 }}>
                 No business rules found in this project.
               </div>
             ) : (
@@ -582,15 +582,15 @@ export default function ApprovalsInbox({
                       gap: 4,
                       padding: 12,
                       borderRadius: 10,
-                      border: isSelected ? '1px solid #3b82f6' : '1px solid rgba(255,255,255,0.06)',
-                      background: isSelected ? 'rgba(59, 130, 246, 0.1)' : 'rgba(255,255,255,0.02)',
-                      color: '#f8fafc',
+                      border: isSelected ? '1px solid #3b82f6' : '1px solid var(--border-main)',
+                      background: isSelected ? 'rgba(59, 130, 246, 0.1)' : 'var(--bg-element)',
+                      color: 'var(--text-primary)',
                       cursor: 'pointer',
                       textAlign: 'left',
                     }}
                   >
                     <strong style={{ fontSize: 13 }}>{rule.name}</strong>
-                    <div style={{ fontSize: 11, color: '#94a3b8', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ fontSize: 11, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 8 }}>
                       <Table size={12} /> {rule.rule_type} · v{rule.version}
                     </div>
                   </button>
@@ -603,25 +603,25 @@ export default function ApprovalsInbox({
           <main className="glass" style={{ padding: 18, borderRadius: 14, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
             {selectedRule ? (
               <>
-                <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 12 }}>
+                <div style={{ borderBottom: '1px solid var(--border-main)', paddingBottom: 12 }}>
                   <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>{selectedRule.name}</h3>
-                  <small style={{ color: '#94a3b8', fontSize: 12 }}>{selectedRule.description || 'Deterministic Decision Matrix'}</small>
+                  <small style={{ color: 'var(--text-secondary)', fontSize: 12 }}>{selectedRule.description || 'Deterministic Decision Matrix'}</small>
                 </div>
 
                 {/* Table Schema Preview */}
                 <div>
-                  <h4 style={{ fontSize: 13, margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: '#94a3b8' }}>
+                  <h4 style={{ fontSize: 13, margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: 0.8, color: 'var(--text-secondary)' }}>
                     Conditions & Actions Structure
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                     <div>
-                      <small style={{ fontSize: 11, color: '#64748b' }}>Conditions Schema</small>
-                      <pre style={{ margin: '4px 0 0 0', padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 11, color: '#cbd5e1', maxHeight: 180, overflowY: 'auto' }}>
+                      <small style={{ fontSize: 11, color: 'var(--text-muted)' }}>Conditions Schema</small>
+                      <pre style={{ margin: '4px 0 0 0', padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 11, color: 'var(--text-primary)', maxHeight: 180, overflowY: 'auto' }}>
                         {JSON.stringify(selectedRule.conditions_schema, null, 2)}
                       </pre>
                     </div>
                     <div>
-                      <small style={{ fontSize: 11, color: '#64748b' }}>Actions Output Schema</small>
+                      <small style={{ fontSize: 11, color: 'var(--text-muted)' }}>Actions Output Schema</small>
                       <pre style={{ margin: '4px 0 0 0', padding: 10, borderRadius: 8, background: 'rgba(0,0,0,0.3)', fontSize: 11, color: '#4ade80', maxHeight: 180, overflowY: 'auto' }}>
                         {JSON.stringify(selectedRule.actions_schema, null, 2)}
                       </pre>
@@ -630,7 +630,7 @@ export default function ApprovalsInbox({
                 </div>
 
                 {/* Interactive Simulator */}
-                <div style={{ padding: 14, borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ padding: 14, borderRadius: 10, background: 'var(--bg-element)', border: '1px solid var(--border-main)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <SlidersHorizontal size={16} color="#3b82f6" />
@@ -647,7 +647,7 @@ export default function ApprovalsInbox({
                     </button>
                   </div>
 
-                  <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Input Payload (JSON)
                     <textarea
                       rows={4}
@@ -657,11 +657,11 @@ export default function ApprovalsInbox({
                       style={{
                         width: '100%',
                         background: 'rgba(0,0,0,0.3)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        border: '1px solid var(--border-main)',
                         borderRadius: 8,
                         padding: 8,
-                        color: '#f8fafc',
-                        fontFamily: 'monospace',
+                        color: 'var(--text-primary)',
+                        fontFamily: 'var(--font-mono)',
                         fontSize: 12,
                         marginTop: 4,
                       }}
@@ -679,7 +679,7 @@ export default function ApprovalsInbox({
                 </div>
               </>
             ) : (
-              <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>
+              <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-secondary)' }}>
                 Select a business rule to inspect decision tables and run evaluation tests.
               </div>
             )}
@@ -704,7 +704,7 @@ export default function ApprovalsInbox({
             <h3 style={{ margin: '0 0 8px 0', fontSize: 16 }}>
               {resolveModal === 'APPROVED' ? 'Approve Task Request' : 'Reject Task Request'}
             </h3>
-            <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 14px 0' }}>
+            <p style={{ fontSize: 12, color: 'var(--text-secondary)', margin: '0 0 14px 0' }}>
               Confirm your governance decision. This action is audited and permanently recorded in the immutable compliance journal.
             </p>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12 }}>
@@ -716,11 +716,11 @@ export default function ApprovalsInbox({
                 value={resolutionNotes}
                 onChange={(e) => setResolutionNotes(e.target.value)}
                 style={{
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'var(--bg-element)',
+                  border: '1px solid var(--border-main)',
                   borderRadius: 8,
                   padding: 8,
-                  color: '#f8fafc',
+                  color: 'var(--text-primary)',
                 }}
               />
             </label>

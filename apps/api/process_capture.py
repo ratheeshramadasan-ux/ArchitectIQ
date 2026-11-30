@@ -1339,6 +1339,36 @@ def create_policy_rule(
         return {"id": str(rule.id), "rule_name": rule.rule_name, "status": "CREATED"}
 
 
+@router.delete("/admin/policies/{rule_id}", status_code=status.HTTP_200_OK)
+def delete_policy_rule(
+    rule_id: UUID,
+    identity: Annotated[VerifiedIdentity, Depends(get_verified_identity)],
+) -> dict[str, Any]:
+    with SessionLocal() as db:
+        rule = db.scalar(select(CapturePolicyRule).where(CapturePolicyRule.id == rule_id))
+        if not rule:
+            raise HTTPException(status_code=404, detail="Policy rule not found")
+        if rule.tier_level == "PLATFORM" or rule.is_mandatory:
+            raise HTTPException(status_code=403, detail="Platform mandatory policy rules cannot be removed")
+
+        rule_name = rule.rule_name
+        tenant_id = rule.tenant_id
+        db.delete(rule)
+        db.commit()
+
+        log_capture_audit(
+            db,
+            actor_email=identity.subject,
+            action="CAPTURE_POLICY_RULE_DELETED",
+            target_type="POLICY_RULE",
+            target_id=str(rule_id),
+            tenant_id=tenant_id,
+            details={"rule_name": rule_name},
+        )
+
+        return {"id": str(rule_id), "status": "DELETED"}
+
+
 @router.get("/profiles")
 def list_capture_profiles(
     tenant_id: UUID | None = None,

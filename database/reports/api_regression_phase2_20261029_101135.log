@@ -1,0 +1,17 @@
+PASS | DATABASE_URL | redirected to architectiq_api_test as architectiq
+PASS | APP_DATABASE_URL | redirected to architectiq_api_test as architectiq_app
+PASS | IAM_DATABASE_URL | redirected to architectiq_api_test as architectiq_iam_login
+PASS | AUDIT_DATABASE_URL | redirected to architectiq_api_test as architectiq_audit_writer
+PASS | outbound_tcp_guard | Only Docker Postgres IP and port 5432 permitted for Python socket connections; subprocesses not covered
+PASS | sql_identity_DATABASE_URL | architectiq_api_test / architectiq
+PASS | sql_identity_APP_DATABASE_URL | architectiq_api_test / architectiq_app
+PASS | sql_identity_IAM_DATABASE_URL | architectiq_api_test / architectiq_iam_login
+PASS | sql_identity_AUDIT_DATABASE_URL | architectiq_api_test / architectiq_audit_writer
+PASS | schema | M180 / 76 tables / 59 RLS / 12 capture tables / 83 policies
+PASS | app_role_rls | Application role does not bypass RLS; tenant negative tests still pending
+PASS | api_entrypoint | main
+PASS | openapi | 175 paths, 223 operations
+BLOCKED | pytest_execution | No tests executed: destructive fixtures and subprocess/external side effects not yet audited
+BLOCKED | cross_tenant_behavior | Requires dedicated two-tenant fixtures and negative read/write assertions
+BLOCKED | http_functional_coverage | Requires vetted TestClient fixture and endpoint-specific assertions
+JSON_REPORT=[{"check": "DATABASE_URL", "status": "PASS", "detail": "redirected to architectiq_api_test as architectiq"}, {"check": "APP_DATABASE_URL", "status": "PASS", "detail": "redirected to architectiq_api_test as architectiq_app"}, {"check": "IAM_DATABASE_URL", "status": "PASS", "detail": "redirected to architectiq_api_test as architectiq_iam_login"}, {"check": "AUDIT_DATABASE_URL", "status": "PASS", "detail": "redirected to architectiq_api_test as architectiq_audit_writer"}, {"check": "outbound_tcp_guard", "status": "PASS", "detail": "Only Docker Postgres IP and port 5432 permitted for Python socket connections; subprocesses not covered"}, {"check": "sql_identity_DATABASE_URL", "status": "PASS", "detail": "architectiq_api_test / architectiq"}, {"check": "sql_identity_APP_DATABASE_URL", "status": "PASS", "detail": "architectiq_api_test / architectiq_app"}, {"check": "sql_identity_IAM_DATABASE_URL", "status": "PASS", "detail": "architectiq_api_test / architectiq_iam_login"}, {"check": "sql_identity_AUDIT_DATABASE_URL", "status": "PASS", "detail": "architectiq_api_test / architectiq_audit_writer"}, {"check": "schema", "status": "PASS", "detail": "M180 / 76 tables / 59 RLS / 12 capture tables / 83 policies"}, {"check": "app_role_rls", "status": "PASS", "detail": "Application role does not bypass RLS; tenant negative tests still pending"}, {"check": "api_entrypoint", "status": "PASS", "detail": "main"}, {"check": "openapi", "status": "PASS", "detail": "175 paths, 223 operations"}, {"check": "pytest_execution", "status": "BLOCKED", "detail": "No tests executed: destructive fixtures and subprocess/external side effects not yet audited"}, {"check": "cross_tenant_behavior", "status": "BLOCKED", "detail": "Requires dedicated two-tenant fixtures and negative read/write assertions"}, {"check": "http_functional_coverage", "status": "BLOCKED", "detail": "Requires vetted TestClient fixture and endpoint-specific assertions"}]
